@@ -1,0 +1,1486 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div style="max-width:1120px;margin:0 auto 14px;padding:8px 14px;background:var(--color-panel,#fff);border:1px solid var(--color-border-line,#dde1e8);border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:12px;flex-wrap:wrap;"><a href="index.html" style="color:#2563eb;text-decoration:none;font-weight:600;">← 返回股市四大核心研究首页</a><span style="color:var(--color-fg-muted,#64748b);">云端交互看板 · 数据更新至 2026-12-07</span></div>
+<title>AI 融资链仪表盘（2026-12-07 实时更新）</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one reading column, cards for charts, tables scroll inside their own frame */
+:root{
+  --color-bg:#f6f7f9; --color-panel:#ffffff; --color-fg:#1c2230; --color-fg-muted:#5a6478; --color-border-line:#dde1e8;
+  --color-ok:#1f8a5b; --color-warn:#b7791f; --color-bad:#c2413a;
+  --s0:#2f5fd0; --s1:#7b4fc9; --s2:#1b9aa8; --s3:#c0571f; --s4:#b03f86;
+  --cds-chart-muted:#a9b1bf; --cds-chart-grid:#e9ecf1; --cds-chart-axis:#c3c9d3; --cds-chart-reference:#7d8697;
+  --cds-text-secondary:#5a6478; --cds-surface-popover:#ffffff; --cds-border:#d3d8e0; --cds-shadow-popover:0 6px 20px rgba(20,30,50,.14);
+  --font-anthropic-sans:"Inter","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --font-anthropic-serif:"Source Serif 4","Songti SC","Noto Serif SC","SimSun",Georgia,serif;
+  --cds-font-size-caption:.8125rem; --cds-font-size-body:.9375rem; --cds-font-size-heading:1.1875rem; --cds-font-size-title:1.875rem; --cds-font-weight-medium:600;
+  --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:14px; --cds-gap-lg:20px; --cds-gap-xl:32px; --cds-pad-lg:16px; --cds-radius:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --color-bg:#12151b; --color-panel:#1a1f27; --color-fg:#e6e9ef; --color-fg-muted:#9aa3b2; --color-border-line:#2c333f;
+  --color-ok:#43b884; --color-warn:#d9a441; --color-bad:#e8675f; --s0:#6f97f0; --s1:#a787e6; --s2:#46c1cd; --s3:#ef8f55; --s4:#e07ab8;
+  --cds-chart-muted:#5d6676; --cds-chart-grid:#252b35; --cds-chart-axis:#3a4250; --cds-chart-reference:#8c95a5;
+  --cds-text-secondary:#9aa3b2; --cds-surface-popover:#222833; --cds-border:#353d4a; --cds-shadow-popover:0 6px 20px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --color-bg:#12151b; --color-panel:#1a1f27; --color-fg:#e6e9ef; --color-fg-muted:#9aa3b2; --color-border-line:#2c333f;
+  --color-ok:#43b884; --color-warn:#d9a441; --color-bad:#e8675f; --s0:#6f97f0; --s1:#a787e6; --s2:#46c1cd; --s3:#ef8f55; --s4:#e07ab8;
+  --cds-chart-muted:#5d6676; --cds-chart-grid:#252b35; --cds-chart-axis:#3a4250; --cds-chart-reference:#8c95a5;
+  --cds-text-secondary:#9aa3b2; --cds-surface-popover:#222833; --cds-border:#353d4a; --cds-shadow-popover:0 6px 20px rgba(0,0,0,.5); color-scheme:dark}
+body{background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+#dash-root{max-width:1080px;margin:0 auto}
+.dash-select{font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 10px}
+.dash-select:focus-visible{outline:2px solid var(--s0);outline-offset:2px}
+.aid-foot a{color:var(--s0)}
+
+.aid{display:flex;flex-direction:column;gap:var(--cds-gap-xl);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.aid h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;text-wrap:balance}
+.aid h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;text-wrap:balance}
+.aid h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.aid-lead{font-size:var(--cds-font-size-body);line-height:1.6;max-width:70ch;margin:var(--cds-gap-sm) 0 0}
+.aid-sub,.aid-asof,.aid-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5;margin:var(--cds-gap-xs) 0 0}
+.aid-sec{display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.aid-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.aid-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.aid-tile{display:flex;flex-direction:column;gap:var(--cds-gap-xs);border-top-width:3px}
+.aid-tile.bad{border-top-color:var(--color-bad)}.aid-tile.warn{border-top-color:var(--color-warn)}.aid-tile.ok{border-top-color:var(--color-ok)}
+.aid-tile .l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.aid-tile .v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.aid-tile .v small{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-left:4px}
+.aid-tile .n{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.aid-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.aid-chart{position:relative;min-height:180px;width:100%}
+.aid-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.aid-chart text{font-family:var(--font-anthropic-sans);fill:var(--color-fg);font-variant-numeric:tabular-nums}
+.aid-chart text.m{fill:var(--cds-text-secondary);font-size:11px}
+.aid-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);line-height:1.45;max-width:260px;z-index:5;white-space:normal}
+.aid-tip .t2{color:var(--cds-text-secondary)}
+.aid-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.aid-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.aid-legend i.bad{background:var(--color-bad)}.aid-legend i.warn{background:var(--color-warn)}.aid-legend i.ok{background:var(--color-ok)}.aid-legend i.ref{background:var(--cds-chart-muted)}
+.aid-legend i.cur{background:var(--color-fg)}.aid-legend i.line{width:3px;height:14px;border-radius:0;background:var(--cds-chart-muted)}.aid-legend i.peak{width:3px;height:14px;border-radius:0;background:var(--color-bad)}
+.aid-tw{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.aid-table{border-collapse:collapse;width:100%;min-width:720px;font-size:var(--cds-font-size-caption);line-height:1.5}
+.aid-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:8px 12px;border-bottom:1px solid var(--color-border-line);background:var(--color-panel)}
+.aid-table td{padding:8px 12px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.aid-table tr:last-child td{border-bottom:0}
+.aid-table td:first-child{font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.aid-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;white-space:nowrap;border:1px solid currentColor}
+.aid-pill.bad{color:var(--color-bad)}.aid-pill.warn{color:var(--color-warn)}.aid-pill.ok{color:var(--color-ok)}
+.aid-foot summary{cursor:pointer;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.aid-foot p{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.6;max-width:75ch}
+.aid-hs{overflow-x:auto;position:relative}
+.aid-net{min-width:660px}
+.aid-gantt{min-width:600px}
+.aid-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-sm)}
+.aid-table td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.aid-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.aid-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
+.aid-grid2>*{min-width:0}
+.aid-list{margin:0;padding-left:1.1em;display:grid;gap:8px;font-size:var(--cds-font-size-body);line-height:1.6;max-width:68ch}
+.aid-list b{font-weight:var(--cds-font-weight-medium)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script id="aid-data" type="application/json">{"credit": "name,measure,bp,tier\nCoreWeave,5 年期 CDS（峰值破 1530）,1350,red\n甲骨文,5 年期 CDS（12 月初新高）,385,red\nMeta Hyperion SPV,债券对美债利差,225,green\n甲骨文（一年前）,5 年期 CDS,76,ref", "capex": "company,capex_2026_low,capex_2026_high,q3_fcf,note\n亚马逊,2200,2200,-335,\n谷歌,1950,2050,-91,\n微软,1700,1700,196,按财年\nMeta,1350,1450,-21,\n甲骨文,700,700,,FY27 财年；全年自由现金流预计约 -237 亿\n", "openai": "item,low,high,kind\n2026 年收入（预测）,360,360,收入\n2026 年 3 月融资,1220,1220,融资\n2026–2030 年累计现金缺口,2780,2780,缺口\n算力采购承诺（报道口径）,6650,8560,承诺\n", "valuation": "metric,unit,current_low,current_high,ref_label,ref_value,peak_label,peak_value,scale_min,scale_max\n纳指100 远期市盈率,倍,18,22,近 5 年中位,24,,,0,40\n标普500 席勒市盈率,倍,38.0,38.0,长期平均,17.5,2000 年顶点,44,0,50\n英伟达市盈率（估算）,倍,15,15,过去多年常见,30,,,0,40\n股票相对国债溢价,个百分点,-0.5,0.6,过去 20 年平均,3,,,-1,4", "debt": "borrower,tier,signal,problem,can_borrow\nCoreWeave,危险,债券收益率 15.5～16% 以上；5 年 CDS 超 1289bp,Q3 净利息 8.5 亿、净亏损约 7.1 亿；两大客户占收入约 65%；2027 年有到期高峰,能借但很贵，靠客户预付款\n其他新兴算力公司（Nebius 等）,危险,Nebius 2034 年债价创新低；9 月放弃发行高收益债,产能过剩和融资成本上升,发债窗口基本关闭\nOpenAI,危险,无公开债券；估值报道 8500 亿～1.4 万亿美元,支出远超收入，现有资金预计 2028 年用完,靠股权融资和 IPO\n甲骨文,高风险,评级 BBB-（负面）；5 年 CDS 约 316bp,先借钱建数据中心，OpenAI 2027 年才付款,还能借，但降级会触发被动抛售\n数据中心项目债、私募信贷,观察,高收益数据中心债约 456 亿；11 月银行不愿再接新单,不透明；上半年 BDC 赎回约 127 亿，多家限制赎回,收紧中\nMeta（含 Hyperion SPV）,能借,SPV 债约 273 亿、A+、美债 +225bp,债务在表外，但 Meta 担保租金和残值,能\nSpaceX/xAI,能借,250 亿投资级债认购峰值 890 亿,靠 SpaceX 信用；xAI 本身大幅亏损,能\n谷歌、亚马逊、微软,能借,投资级（微软 AAA）；亚马逊 250 亿债需多给 18～21bp,自由现金流转负（微软除外）,能，最稳的一环\n", "watch": "indicator,current,alarm,cadence,status\nCoreWeave 债券与 CDS,债息 15–16% / CDS 1200–1530bp（股价 $46.4）,持续 >18–20% 或无法再融资,每周,接近警报\n甲骨文 5 年 CDS 和评级,385bp（新高），BBB-（股价 $94.15）,降为垃圾级，或 CDS 破 400–500bp,每周,已逼近警报\n巨头新发债溢价,多数高于发行时，中位 +22bp,大笔发行大幅让利或推迟,有大笔发行时,观察\nOpenAI / Anthropic 变现与解禁,Anthropic 12-15~2-2 解禁；OpenAI 距目标低 20%,增速跌破 30% 或削减算力承诺,12 月中起,重点跟踪\n私募信贷、BDC 赎回,Q3 赎回积压约 82 亿；HYG 跌至 76.31 逼近 52 周低点,新的赎回门槛、数据中心贷款违约,每周/每月,预警逼近\n巨头资本开支指引,2026 约 8200 亿；2027 预期 1.1–1.3 万亿,任何一家下调 2027 年计划,1 月底财报,未触发\n巨头自由现金流,Q3 除微软外均为负,微软也转负；折旧压低利润,每季度,观察\n英伟达股价与应收周转,12-07 盘中 $129.2（-6.9%）；应收周转 64 天,跌破前低 $125.5 或周转继续拉长,每日/每季,承压观察\nDRAM 合约价与美光,Q4 合约价涨幅收窄至 +10–15%；MU 12-07 $662.4（-8.9%）,DRAM 合约价环比转负,12 月中旬美光财报,重点跟踪\n10 年期美债与美联储,10Y 5.02% / DFII10 2.95%；12-09 议息定价加息 25bp,继续鹰派或 10Y 突破 5.5%,12-09 议息、12-10 CPI,临近窗口", "contracts": "id,from,to,kind,amount,start,end,binding,note\nc1,OpenAI,甲骨文,付款,3000,2027,2031,已签合同,约 5 年；约占甲骨文 6380 亿积压订单的一半\nc2,OpenAI,微软,付款,2500,2025,2030,已签承诺,期限未披露；按分析师估计约 6 年\nc3,OpenAI,AWS,付款,380,2025,2032,已签合同,7 年；据报道后来重新谈判（扩容金额未核实）\nc4,OpenAI,CoreWeave,付款,224,2025,2029,已签合同,三份合同：119 + 40 + 65 亿\nc5,OpenAI,Cerebras,付款,100,2026,2028,已签合同,金额为下限；期限据报道\nc6,OpenAI,AMD,付款,,2026,2030,首 1GW 有约束力,最多 6GW；金额未披露；AMD 用认股权证让利\nc7,OpenAI,博通,付款,,2026,2029,条款书,10GW 定制芯片；据报道首期约 180 亿要微软包销约四成\nc8,3月轮投资人,OpenAI,投资,1220,2026,2026,已到账,2026 年 3 月融资；估值 8520 亿\nc9,英伟达,OpenAI,投资,300,2026,2026,已投,黄仁勋称可能是最后一笔\nc10,英伟达,开发商与私募信贷,担保,1050,2026,2046,已签,俄亥俄园区 20 年租约担保上限；OpenAI 不付租金才赔\nc11,甲骨文,开发商与私募信贷,租约,2880,2027,2045,已签,尚未入资产负债表的租约承诺（8 月 31 日）\nc12,甲骨文,债券持有人,债务,1180,2026,2046,存量,长期负债；约七成在 2030 年后到期\nc13,CoreWeave,银行与贷款方,债务,470,2026,2030,存量,18 个月内约 106 亿到期\nc14,软银,银行与贷款方,贷款,400,2026,2027,存量,过桥贷款 2027 年 3 月到期；据报道已提前还 259 亿\nc15,软银,银行与贷款方,贷款,100,2026,2028,存量,以 OpenAI 股权质押；有估值条款\nc16,软银,OpenAI,投资,,2026,2026,已投,主要出资人；金额含在 3 月轮内\n", "dependency": "payee,payer,contract,per_year,needs,buffer,if_default\n甲骨文,OpenAI,3000 亿 / 2027–2031,600,OpenAI 从 2027 年起每年约付 600 亿；它 2026 年全年收入才约 360 亿,自己 2027 年自由现金流预计 −360 亿；另有 2880 亿租约要付,合同约占积压订单一半；落空则机房空置但租金照付，评级可能跌入垃圾级\nCoreWeave,OpenAI,224 亿 / 至 2029,50,OpenAI 按时付款；有一笔 26 亿贷款以 OpenAI 合同为抵押,负债约 470 亿；18 个月内约 106 亿到期；三季度净利息约 8.5 亿,收入一断就无法借新还旧，可能违约，抵押的 GPU 被折价处置\n微软,OpenAI,2500 亿 / 约 2025–2030,420,OpenAI 持续购买 Azure 服务,三季度自由现金流约 +196 亿，扛得住,云收入增长放慢；持有的约 27% OpenAI 股权缩水\nAWS,OpenAI,380 亿 / 2025–2032,54,OpenAI 持续购买,亚马逊体量大,影响有限\n开发商与私募信贷,甲骨文（最终靠 OpenAI）,2880 亿租约；Abilene 园区 150 亿合资,,甲骨文按 15–20 年付租金,项目债以租约为抵押,租户付不出则项目债违约，私募信贷基金减值并出现赎回\n软银,OpenAI 的估值,过桥贷款余额约 141 亿（2027 年 3 月到期）+ 约 100 亿质押贷款,,OpenAI 估值不能大跌：质押贷款有估值条款,评级 BB+（垃圾级最高一档）,估值大跌就要追加抵押或被迫卖股\n英伟达,OpenAI 按时付租金,俄亥俄租约担保上限 1050 亿,,只要 OpenAI 按时付租金就不用赔,现金充足；至今未赔付,OpenAI 断租时由英伟达代付，再向 OpenAI 追偿\nOpenAI,收入增长 + 新融资,2026–2030 年累计缺口约 2780 亿,,收入要从 2026 年约 360 亿涨到 2030 年 3500 亿（每年约 +76%）,3 月融资 1220 亿；上市可能推迟到 2027 年,融资断了就只能缩减或重谈合同：这是整条链的起点\n", "years": "year,openai_fcf,coreweave_due,oracle_due,softbank_due,note\n2026,-250,44,,,CoreWeave 为下半年到期额\n2027,-570,62,101,141,甲骨文含约 51 亿浮息贷款；软银为过桥贷款余额\n2028,-850,,42.5,100,软银为质押贷款（约 2 年期）\n2029,-510,,77.5,,\n2030,390,,,,OpenAI 计划首次转正\n", "chain": "step,when,what,who,amount,signal\n1,2026 年底–2027 年,Anthropic 破发后，OpenAI 上市估值被压缩或推迟，新融资变少,OpenAI,2027 年约需 570 亿,Anthropic 能否回到 83 美元；OpenAI 老股转让价格\n2,2027 年,OpenAI 缩减或重谈算力合同、拖延付款,甲骨文、CoreWeave、Cerebras、AMD、博通,已披露合同合计超过 3300 亿,供应商财报里来自 OpenAI 的收入和应收账款\n3,2027 年,CoreWeave 借不到新钱偿还到期债,CoreWeave 的银行和贷款方,2027 年到期约 62 亿；总负债约 470 亿,CoreWeave 债券收益率超过 20%\n4,2027–2028 年,甲骨文被降为垃圾级，融资成本跳升，还要付 2880 亿租约,甲骨文债券持有人、数据中心开发商,长期负债约 1180 亿 + 租约 2880 亿,甲骨文 CDS 超过 500 基点\n5,2027–2028 年,数据中心项目债和私募信贷出现违约，基金遭遇赎回,私募信贷基金、保险公司、养老金,数据中心融资缺口中约 8000 亿靠私募信贷,BDC 赎回申请和净值折价\n6,同期,软银质押贷款触发估值条款；英伟达担保可能被调用,软银、放贷银行、英伟达,质押贷款约 100 亿；担保上限 1050 亿,软银 CDS；英伟达担保披露\n7,2027–2028 年,巨头削减资本开支，芯片和存储订单下滑,英伟达、AMD、美光、博通（纳指权重最大的一批）,—,存储现货价格；英伟达收入指引\n8,随后,利润下调叠加估值倍数下调，信用收紧拖累经济,整个纳指和实体经济,—,失业率和萨姆规则\n", "ndx": "company,group,weight,light,heavy,crisis\n英伟达,直接,8.36,40,60,70\n微软,直接,5.78,25,40,55\n美光,直接,5.04,50,70,80\nAMD,直接,4.19,45,65,75\n谷歌（两类股）,连带,5.93,15,30,45\n亚马逊,连带,4.08,15,30,45\nMeta,连带,3.27,20,35,50\n苹果,其他,7.38,10,20,35\n其他成分股,其他,55.97,10,20,35\n", "payments": "company,metric,value,unit,period,note\nCoreWeave,三季度收入,36.6,亿美元,2026 年三季度,同比 +168%\nCoreWeave,积压订单,1325,亿美元,9 月 30 日,OpenAI 和 Meta 本季都加了单\nCoreWeave,2026 全年收入指引（中值）,131.5,亿美元,2026 年,指引 130–133 亿\nCoreWeave,24 个月内确认比例,26,%,截至 9 月 30 日,25–48 个月 38%；48 个月以后 36%\nCoreWeave,前两大客户收入占比,54,%,2026 年三季度,30% + 24%；据第三方整理\n甲骨文,一季度收入,193,亿美元,FY27 一季度（至 8 月 31 日）,同比 +30%\n甲骨文,云基础设施收入,74,亿美元,FY27 一季度,同比 +121%\n甲骨文,剩余履约义务（积压订单）,6640,亿美元,8 月 31 日,不按客户披露；OpenAI 约占四成半到一半（第三方估计）\n甲骨文,一季度自由现金流,-50,亿美元,FY27 一季度,经营现金流 230 亿，资本开支更多\n甲骨文,36 个月内确认比例,50,%,管理层口径,\n", "credit2": "indicator,status,value,compare,date,note\nCoreWeave 2032 年债券收益率,危险,约 15%–16%,票息 9.625%,12 月初,5Y CDS 维持 1200–1500+ bp（峰值破 1530bp），隐含违约率 >65%\n甲骨文 2031/2036 年债券收益率,高风险,8.47%（长债破 8.9%）,10 月仅 7.24%,12 月初,信用利差显著走阔，股价 12-07 跌至 $94.15 创 3 个月新低\n甲骨文 5 年期 CDS,危险,384.87 基点,11 月 316bp / 年初 145bp,12 月初,刷新历史极值，逼近 400bp 警报线（BBB- 评级承压）\n非交易型 BDC 三季度赎回申请,高风险,138 亿（净值的 11.5%）,19 家合计,三季度,只兑付了约四成\n未兑付的赎回积压,高风险,约 82 亿,二季度约 98 亿,三季度末,积压略降，但仍很高\n黑石 BCRED,高风险,申请约 10%，只兑付 5%,一季度破例兑付 7%,三季度,最大的私募信贷基金也在限流\nBlue Owl 科技收入基金（OTIC）,危险,只兑付申请的 12.8%,一季度申请高达 40.7%,三季度,重仓科技和数据中心贷款\n按比例兑付的非交易型 BDC,高风险,10 家里有 7 家,—,11 月 7 日,说明赎回压力是普遍的", "macro": "item,value,unit,note\n联邦基金利率上限,4.0,%,目标区间 3.75%–4.00%，9 月 16 日起\n12 月加息概率,96,%,12-09 议息市场已充分定价加息 25bp（94%–100%）\nCPI 同比（11 月预估）,3.73,%,10 月环比 +0.4%（缺官方同比），克利夫兰联储预估 11 月 3.73%（12-10 公布）\n十年期国债收益率,5.02,%,2026-12-07 实时（DFII10 实际利率 2.95%）", "fedcuts": "episode,start,end\n2001 年互联网泡沫,6.5,1.75\n2007–2008 年金融危机,5.25,0.25\n2020 年疫情,1.75,0.25\n现在：如果降到零,4.0,0.25\n", "aidemand": "item,value,unit,source\nAI 占 IT 预算（之前）,5,%,BCG 2026 调查\nAI 占 IT 预算（2026）,17,%,BCG 2026 调查\n同等能力价格每年下降（低）,5,倍,Epoch AI 2026 年 2 月\n同等能力价格每年下降（高）,13,倍,Epoch AI（约每季度 −47%）\n市场平均 token 价格（5 月底）,2.04,美元/百万 token,市场价格指数\n市场平均 token 价格（8 月初）,1.17,美元/百万 token,市场价格指数\nOpenAI 2026 年收入,360,亿美元,FT 报道的内部计划\nOpenAI 2030 年收入目标,3500,亿美元,FT 报道的内部计划\n", "pe_scn": "name,g,erp,ten_y,payout,current_pe\n市场很乐观：风险溢价 3%,5,3,5.15,0.7,23.26\n风险溢价回到平均 4%,5,4,5.15,0.7,23.26\n市场恐慌：风险溢价 5%,5,5,5.15,0.7,23.26\n衰退：增速 3% + 溢价 5%,3,5,5.15,0.7,23.26\n", "me": "item,value,note\n货币基金,761586,港元\n现金,109966,港元；其中美元现金 14029\n腾讯,168700,港元；500 股 @ 337.40\nDRAM 现货,81029,港元；300 股，美元市值 10338\n谷歌,42631,港元；20 股，美元市值 5439\n美元兑港元,7.838,按账户美元与港元总资产换算\nQQQ 看跌期权行权价,605,卖出 1 张 12 月 18 日到期\n", "me_scn": "scenario,qqq,drop\n现在（QQQ 638）,638,0\nQQQ 550 + 个股跌 20%,550,20\nQQQ 500 + 个股跌 35%,500,35\nQQQ 400 + 个股跌 55%,400,55\n", "rev_path": "year,company,value,lo,hi,kind,source\n2025,Anthropic,46,,,实际,招股书\n2025,OpenAI,131,,,实际,The Information\n2026,Anthropic,530,500,560,估计,前三季度已确认 332；四季度按 10 月年化收入推算约 200\n2026,OpenAI,330,300,360,计划,前三季度约 224；内部计划 300–360\n2027,Anthropic,1365,1230,1500,预测,分析师 1230–1500；公司年初旧预测 550\n2027,OpenAI,620,,,计划,内部计划（The Information）\n2028,Anthropic,1950,1900,2000,预测,路透社引述内部预测\n2028,OpenAI,,,,未披露,\n2030,Anthropic,,,,未披露,\n2030,OpenAI,3500,2800,3500,计划,2 月 2800，后上调到 3500（FT）\n", "rev_mix": "company,part,value,basis\nAnthropic,按用量付费（API、Claude Code、云平台）,131,2026 上半年已确认收入（招股书）\nAnthropic,订阅,32,2026 上半年已确认收入（招股书）\nOpenAI,ChatGPT 订阅,220,8 月年化收入（二手估计）\nOpenAI,API,120,8 月年化收入（二手估计）\nOpenAI,Sora、广告、授权,60,8 月年化收入（二手估计）\n谷歌,搜索,633,2026 三季度收入（财报）\n谷歌,云,307,2026 三季度收入（财报）\n谷歌,订阅、平台和设备,143,2026 三季度收入（财报）\n谷歌,YouTube 广告,112,2026 三季度收入（财报）\n谷歌,广告联盟和其他,81,2026 三季度收入（财报）\n微软,Azure 云,332,FY27 一季度（7–9 月）收入（财报）\n微软,Office 365 等其他企业云,307,FY27 一季度（7–9 月）收入（财报）\n微软,其他企业软件授权,129,FY27 一季度（7–9 月）收入（财报）\n微软,个人和设备（Windows、Xbox、搜索）,155,FY27 一季度（7–9 月）收入（财报）\n亚马逊,自营网店,685,2026 三季度收入（财报）\n亚马逊,第三方卖家服务,465,2026 三季度收入（财报）\n亚马逊,AWS 云,460,2026 三季度收入（财报）\n亚马逊,广告,196,2026 三季度收入（财报）\n亚马逊,会员订阅、实体店和其他,213,2026 三季度收入（财报）\n", "oai_ads": "year,value\n2026,25\n2027,110\n2028,250\n2029,530\n2030,1000\n", "rev_kpi": "item,value,unit,source\nAnthropic 年化收入,810,亿美元,招股书修订稿，10 月 31 日；最近 28 天 × 13\nAnthropic 按季度年化,680,亿美元,三季度实际收入 × 4\nAnthropic 三季度收入,170,亿美元,招股书修订稿\nAnthropic 三季度同比,1127,%,招股书修订稿\nAnthropic 毛利率,85,%,前三季度，不含训练成本\nOpenAI 年化收入,500,亿美元,9 月底，FT；扣掉微软分成后的净收入\nOpenAI 年化收入（总额口径）,690,亿美元,FT 按 Anthropic 记账方式换算约 680–700\nOpenAI 年底年化目标,700,亿美元,彭博 10 月 8 日\nOpenAI 2026–2030 自由现金流,-2780,亿美元,内部计划\nChatGPT 市场份额,46.4,%,Sensor Tower，5 月底\n谷歌三季度收入,1276,亿美元,财报，10 月 28 日\n谷歌三季度同比,25,%,财报\n谷歌云三季度同比,103,%,财报\n谷歌三季度自由现金流,-91,亿美元,经营现金流 423 − 资本开支 514\n微软季度收入,923,亿美元,FY27 一季度（7–9 月），财报\n微软季度同比,19,%,财报\nAzure 同比,48,%,财报；上一季 42%\n亚马逊三季度收入,2019,亿美元,财报，10 月 29 日\n亚马逊三季度同比,12,%,财报\nAWS 同比,39,%,财报；近五年最快\n亚马逊广告同比,11,%,财报\n", "rev_cmp": "metric,anthropic,openai,google,microsoft,amazon\n最新季度收入,170 亿（三季度，总额口径）,约 100 亿（三季度，净额口径）,1276 亿（三季度）,923 亿（7–9 月）,2019 亿（三季度）\n最新季度同比,+1127%,约 +190%,+25%（云 +103%，搜索 +12%）,+19%（Azure +48%）,+12%（AWS +39%，广告 +11%）\n收入主要来源,企业和开发者按用量付费，占 80%,普通用户订阅，占一半以上,搜索广告约一半，云约四分之一,企业云和软件，Azure 约占三分之一,网店和卖家服务约六成，AWS 约四分之一\n盈利,二季度首次经营盈利 9.7 亿；毛利率约 85%,一季度经营利润率约 −122%,云经营利润率 36%；整体高盈利,经营利润 459 亿，利润率约 50%,经营利润 281 亿，利润率 13.9%，其中 AWS 178 亿\n现金流,前三季度据报道已转正,2026 年约 −250 亿，2030 年才转正,三季度 −91 亿（资本开支太大）,自由现金流 186 亿，同比 −27%（单一来源）,过去 12 个月 −424 亿（资本开支太大）\n客户集中,前五大客户约占 21%,未披露,分散,OpenAI 是最大单一客户（推算）,Anthropic 是 AWS 最大 AI 客户\n未来的赌注,企业用量继续高速增长,广告做到 1000 亿，每周用户 27.5 亿,云积压订单 5610 亿，2026 资本开支 1950–2050 亿,商业积压订单 6770 亿（+73%）；下季资本开支超 500 亿,AWS 积压订单 5780 亿；2026 资本开支约 2200 亿\n数字可信度,财报（招股书）,媒体报道、二手估计,财报,财报,财报\n", "q_rev": "company,q,i,value,basis\nAnthropic,25Q1,1,3.8,实际\nAnthropic,25Q2,2,7.9,实际\nAnthropic,25Q3,3,13.8,实际\nAnthropic,25Q4,4,20.4,实际\nAnthropic,26Q1,5,46.9,实际\nAnthropic,26Q2,6,116,实际\nAnthropic,26Q3,7,169.5,实际\nOpenAI,25Q1,1,19,推算\nOpenAI,25Q2,2,27,推算\nOpenAI,25Q3,3,34,推算\nOpenAI,25Q4,4,51,推算\nOpenAI,26Q1,5,57,报道\nOpenAI,26Q2,6,67,报道\nOpenAI,26Q3,7,100,报道\n", "q_target": "company,target,label\nAnthropic,1365,2027 年分析师预测中值\nOpenAI,620,2027 年内部计划\n", "q_scn": "id,name,how\nhalve,增速每季减半,从最近一季的环比增速开始，每季减半\nflat15,每季稳定 +15%,相当于一年涨约 75%\nneed,达到 2027 年目标需要的,倒推每季要保持的环比增速\n", "anth_compute": "provider,amount,start,end,chip,note\n亚马逊,1100,2026.4,2036.3,Trainium,招股书；最多约 5GW\n谷歌,1111,2026.3,2033.6,TPU（博通代工）,招股书；2027 年起新增数 GW\n微软,314,2026.9,2033.4,英伟达 GPU,招股书；至少 314 亿，最多约 1GW\nSpaceX Colossus 1,,,,英伟达 GPU,5 月签约，300MW，22 万块 GPU；金额未披露\nFluidstack 自建,500,2026,2028,多种,2025 年 11 月宣布；按两年建成粗算\n", "oracle_ref": "item,value,unit,note\n甲骨文积压订单,6640,亿美元,FY27 一季度\n其中 OpenAI,3000,亿美元,约 5 年，2027 年起\nOpenAI 合同每年,600,亿美元,3000 ÷ 5\nOpenAI 合同电力,4.5,GW,星际之门协议\nAnthropic 2028 年收入预测,1950,亿美元,路透社引述内部预测\n算力占收入比例（假设）,40,%,假设，用来估 Anthropic 能花多少钱买算力\n", "oracle_scn": "scenario,need,who,result\nOpenAI 输给对手，用户转去 Claude 和 Gemini,需要,Anthropic、谷歌最可能接；Meta、xAI 也会抢,算力不闲置，但按市场价重签，甲骨文收入打折，股东和部分债权人亏钱，危机被大幅缓冲\n甲骨文自己融资断了，OpenAI 还在付钱,不相关,债权人把数据中心卖给微软、谷歌、Meta 或私募基金,OpenAI 继续用，换的是房东；甲骨文股票暴跌，产业链影响有限\nAI 需求整体降温（价格战、企业砍预算）,不需要,没人接——Anthropic 自己 2500 多亿的承诺都可能用不完,数据中心闲置，私募信贷和债券违约，按仪表盘前面的传导链一路传下去\n", "cloud_bk": "cloud,part,value,note\n谷歌云,Anthropic,1111,招股书：Anthropic 对谷歌的算力承诺\n谷歌云,其他客户,4499,积压订单 5610 − 上面一项\nAWS,Anthropic,1100,招股书：Anthropic 对亚马逊的算力承诺\nAWS,其他客户,4680,积压订单 5780 − 上面一项\n微软,OpenAI,2500,2025 年 10 月重组时 OpenAI 承诺新增购买 2500 亿 Azure\n微软,Anthropic,314,招股书：至少 314 亿\n微软,其他客户,3956,商业积压订单 6770 − 上面两项（含 Office 等软件合同）\n", "cloud_q": "cloud,rev,yoy,opm,capex,fcf\nAWS,460,39,39,773（亚马逊全公司）,−424（亚马逊过去 12 个月）\nAzure,332,48,未单独披露,452（微软全公司）,186（微软全公司）\n谷歌云,307,103,36,514（谷歌全公司）,−91（谷歌全公司）\n"}</script>
+<script>
+window.dash = (function () {
+  const raw = JSON.parse(document.getElementById('aid-data').textContent);
+  const sets = {};
+  Object.entries(raw).forEach(([k, t]) => {
+    const rows = d3.csvParse(t.replace(/^\ufeff/, ''));
+    rows.forEach((r) => { for (const c in r) if (r[c] === '') r[c] = null; });
+    sets[k] = rows;
+  });
+  const calcs = {}, cache = {}, draws = [];
+  function data(id) {
+    if (sets[id]) return { status: 'ok', data: sets[id], columns: sets[id].columns };
+    const c = calcs[id];
+    if (c) {
+      if (!(id in cache)) {
+        try { cache[id] = { status: 'ok', data: c.fn(...c.inputs.map((i) => data(i).data)) }; }
+        catch (e) { console.error(id, e); cache[id] = { status: 'error', data: null }; }
+      }
+      return cache[id];
+    }
+    return { status: 'missing', data: [] };
+  }
+  function runOne(d) { document.querySelectorAll('[data-draw="' + d.name + '"]').forEach((el) => { try { d.fn(el); } catch (e) { console.error(d.name, e); } }); }
+  function draw(name, fn) {
+    if (!fn) { draws.filter((d) => d.name === name).forEach(runOne); return; }
+    draws.push({ name, fn });
+  }
+  function runAll() { draws.forEach(runOne); }
+  let t = null, lastW = 0;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (document.documentElement.clientWidth !== lastW) { lastW = document.documentElement.clientWidth; runAll(); } }, 150); });
+  return { data, draw, calc: (id, o) => { calcs[id] = o; }, onData: (fn) => fn(), colors: ['var(--s0)', 'var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'], _run: () => { lastW = document.documentElement.clientWidth; runAll(); } };
+})();
+</script>
+<div id="dash-root">
+
+<div class="aid">
+  <header id="top">
+    <h1>AI 融资链仪表盘</h1>
+    <p class="aid-lead">最先承压的是借高息债建算力的公司：CoreWeave 的 5 年期违约保险价格已到 <b data-draw="lead-cw" data-source="credit" data-field="bp" data-where="name=CoreWeave">—</b> 个基点。科技巨头还能借钱，但除微软外三季度自由现金流都已转负。估值的关键不在倍数，而在 AI 利润能不能持续。</p>
+    <p class="aid-asof">数据截至 2026 年 11 月下旬，手工整理自公开报道和第三方汇总，口径不一，只看量级。金额单位：亿美元。</p>
+  </header>
+
+  <section class="aid-kpis" id="kpis">
+    <div class="aid-card aid-tile bad" id="kpi-cw">
+      <span class="l">CoreWeave 5 年期 CDS</span>
+      <span class="v"><span data-draw="k-cw" data-source="credit" data-field="bp" data-where="name=CoreWeave">—</span><small>基点</small></span>
+      <span class="n">市场按困境级别定价</span>
+    </div>
+    <div class="aid-card aid-tile warn" id="kpi-orcl">
+      <span class="l">甲骨文 5 年期 CDS</span>
+      <span class="v"><span data-draw="k-orcl" data-source="credit" data-field="bp" data-where="name=甲骨文">—</span><small>基点</small></span>
+      <span class="n">一年前约 <span data-draw="k-orcl-prev" data-source="credit" data-field="bp" data-where="name=甲骨文（一年前）">—</span> 基点；评级 BBB-</span>
+    </div>
+    <div class="aid-card aid-tile ok" id="kpi-capex">
+      <span class="l">四大巨头 2026 年资本开支</span>
+      <span class="v"><span data-draw="k-capex" data-source="capex_total">—</span><small>亿美元</small></span>
+      <span class="n">亚马逊、谷歌、微软、Meta 指引中值合计</span>
+    </div>
+    <div class="aid-card aid-tile bad" id="kpi-oai">
+      <span class="l">OpenAI 2026–2030 现金缺口</span>
+      <span class="v"><span data-draw="k-oai" data-source="openai" data-field="high" data-where="item=2026–2030 年累计现金缺口">—</span><small>亿美元</small></span>
+      <span class="n">2026 年收入预测仅 <span data-draw="k-oai-rev" data-source="openai" data-field="high" data-where="item=2026 年收入（预测）">—</span> 亿</span>
+    </div>
+    <div class="aid-card aid-tile warn" id="kpi-cape">
+      <span class="l">标普500 席勒市盈率</span>
+      <span class="v"><span data-draw="k-cape" data-source="valuation" data-field="current_low" data-where="metric=标普500 席勒市盈率">—</span><small>倍</small></span>
+      <span class="n">长期平均约 <span data-draw="k-cape-ref" data-source="valuation" data-field="ref_value" data-where="metric=标普500 席勒市盈率">—</span> 倍</span>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="credit">
+    <h2>信用市场给借款方的风险定价</h2>
+    <p class="aid-sub">5 年期违约保险（CDS）或债券对美债的利差，单位：基点。越长代表市场越担心违约。</p>
+    <div class="aid-legend"><span><i class="bad"></i>危险</span><span><i class="warn"></i>高风险</span><span><i class="ok"></i>还能借</span><span><i class="ref"></i>对照</span></div>
+    <div class="aid-card"><div class="aid-chart" data-draw="credit-chart" data-source="credit"></div></div>
+  </section>
+
+  <section class="aid-sec" id="hyper">
+    <h2>巨头：花出去的和赚回来的</h2>
+    <p class="aid-sub">资本开支按 2026 年指引，竖线为区间；自由现金流是第三季度单季，负数表示花的比赚的多。</p>
+    <div class="aid-two">
+      <div class="aid-card" id="capex-card">
+        <h3>2026 年资本开支指引（亿美元）</h3>
+        <div class="aid-chart" data-draw="capex-chart" data-source="capex"></div>
+      </div>
+      <div class="aid-card" id="fcf-card">
+        <h3>第三季度自由现金流（亿美元）</h3>
+        <div class="aid-chart" data-draw="fcf-chart" data-source="capex"></div>
+        <p class="aid-note">甲骨文没有单季数据，全年自由现金流预计约 −237 亿美元。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="openai">
+    <h2>OpenAI：整条链的命门</h2>
+    <p class="aid-sub">收入和融资，对比未来几年的现金缺口和已签的算力采购承诺。承诺金额报道口径不一，浅色部分是上限。</p>
+    <div class="aid-card"><div class="aid-chart" data-draw="openai-chart" data-source="openai"></div></div>
+  </section>
+
+  <section class="aid-sec" id="network">
+    <h2>谁欠谁：OpenAI 这条链的资金关系</h2>
+    <p class="aid-sub">从左往右是钱的方向：左边的钱流进 OpenAI，OpenAI 再付给中间这些供应商，供应商又欠着右边的债和租金。线越粗金额越大（亿美元），虚线是金额未披露或只是担保。把手指或鼠标放到线上可以看明细。</p>
+    <div class="aid-legend"><span><i class="ok"></i>流入 OpenAI 的投资</span><span><i class="c0"></i>OpenAI 要付的合同</span><span><i class="bad"></i>下游欠的债和租约</span><span><i class="warn"></i>担保</span></div>
+    <div class="aid-card"><div class="aid-hs"><div class="aid-chart aid-net" data-draw="net-chart" data-source="contracts"></div></div></div>
+  </section>
+
+  <section class="aid-sec" id="dependency">
+    <h2>要靠谁赚多少钱，才付得起订单</h2>
+    <p class="aid-sub">每一行：收款方指望谁付钱、每年大约要付多少、付不出来会怎样。每年金额是合同总额除以年数的粗算。</p>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="dependency" data-row-key="payee">
+        <thead><tr><th data-field="payee">收款方</th><th data-field="payer">靠谁付</th><th data-field="contract">合同或债务</th><th data-field="per_year">每年约（亿美元）</th><th data-field="needs">付款方要做到什么</th><th data-field="buffer">收款方自己的底子</th><th data-field="if_default">付不出会怎样</th></tr></thead>
+        <tbody data-draw="dep-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="timeline">
+    <h2>时间轴：付款和还债挤在 2027–2028 年</h2>
+    <p class="aid-sub">横条是每份合同、租约或债务的期限，红色区域是 2027–2028 年，竖线是今天。这两年 OpenAI 烧钱最多、甲骨文合同开始付款、软银和 CoreWeave 的债集中到期。</p>
+    <div class="aid-card"><div class="aid-hs"><div class="aid-chart aid-gantt" data-draw="gantt-chart" data-source="contracts"></div></div></div>
+    <div class="aid-two">
+      <div class="aid-card" id="burn-card">
+        <h3>OpenAI 每年自由现金流（亿美元）</h3>
+        <div class="aid-chart" data-draw="burn-chart" data-source="years"></div>
+        <p class="aid-note">来自媒体报道的 2026 年 2 月内部计划；7 月的新计划据报道 2030 年前都不转正。</p>
+      </div>
+      <div class="aid-card" id="due-card">
+        <h3>每年到期的债（亿美元）</h3>
+        <div class="aid-legend"><span><i class="c0"></i>CoreWeave</span><span><i class="c1"></i>甲骨文</span><span><i class="c2"></i>软银</span></div>
+        <div class="aid-chart" data-draw="due-chart" data-source="years due_by_year"></div>
+        <p class="aid-note">只算查到的到期额：CoreWeave 2028 年以后、甲骨文 2026 年的没查到。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="contagion">
+    <h2>如果违约：一步一步怎么传</h2>
+    <p class="aid-sub">按时间顺序。每一步写清楚受伤的是谁、涉及多少钱、最早能从哪个信号看出来。</p>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="chain" data-row-key="step">
+        <thead><tr><th data-field="step">步骤</th><th data-field="when">时间</th><th data-field="what">发生什么</th><th data-field="who">谁受伤</th><th data-field="amount">涉及金额</th><th data-field="signal">先看什么信号</th></tr></thead>
+        <tbody data-draw="chain-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="ndx">
+    <h2>传到纳指：可能跌多少</h2>
+    <p class="aid-sub">每家公司的指数权重乘以假设跌幅，加起来就是对纳指的拖累。权重来自纳斯达克 9 月 30 日的数据；各股跌幅是 Claude 设的情景假设，不是预测。博通的权重没查到，算在「其他成分股」里。</p>
+    <div class="aid-kpis">
+      <div class="aid-card aid-tile warn" id="kpi-light">
+        <span class="l">轻度：订单放缓</span>
+        <span class="v">−<span data-draw="n-light" data-source="ndx_impact" data-field="impact" data-where="scenario=轻度">—</span><small>%</small></span>
+        <span class="n">AI 资本开支增速下来，但没人违约</span>
+      </div>
+      <div class="aid-card aid-tile bad" id="kpi-heavy">
+        <span class="l">重度：OpenAI 缩减合同</span>
+        <span class="v">−<span data-draw="n-heavy" data-source="ndx_impact" data-field="impact" data-where="scenario=重度">—</span><small>%</small></span>
+        <span class="n">芯片和存储订单明显下滑</span>
+      </div>
+      <div class="aid-card aid-tile bad" id="kpi-crisis">
+        <span class="l">信用危机</span>
+        <span class="v">−<span data-draw="n-crisis" data-source="ndx_impact" data-field="impact" data-where="scenario=信用危机">—</span><small>%</small></span>
+        <span class="n">甲骨文降级、CoreWeave 违约、私募信贷赎回</span>
+      </div>
+    </div>
+    <div class="aid-card" id="ndx-card">
+      <div class="aid-row">
+        <h3>各成分股对纳指的拖累（百分点）</h3>
+        <select class="dash-select" id="ndx-scn" aria-label="选择情景"><option value="light">轻度</option><option value="heavy" selected>重度</option><option value="crisis">信用危机</option></select>
+      </div>
+      <div class="aid-legend"><span><i class="bad"></i>直接收 OpenAI 的钱</span><span><i class="warn"></i>连带受影响</span><span><i class="ref"></i>其他</span></div>
+      <div class="aid-chart" data-draw="ndx-chart" data-source="ndx ndx_contrib"></div>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="valuation">
+    <h2>估值：倍数不算贵，贵在利润能否持续</h2>
+    <p class="aid-sub">每一行用各自的刻度。黑色是现在的值或区间，灰线是历史参照，红线是 2000 年泡沫顶点。</p>
+    <div class="aid-legend"><span><i class="cur"></i>现在</span><span><i class="line"></i>历史参照</span><span><i class="peak"></i>2000 年顶点</span></div>
+    <div class="aid-card"><div class="aid-chart" data-draw="val-chart" data-source="valuation"></div></div>
+  </section>
+
+  <section class="aid-sec" id="debt">
+    <h2>债务体检</h2>
+    <p class="aid-sub">按市场信号、还款能力和客户集中度分级。</p>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="debt" data-row-key="borrower">
+        <thead><tr><th data-field="borrower">借款方</th><th data-field="tier">分级</th><th data-field="signal">市场信号</th><th data-field="problem">主要问题</th><th data-field="can_borrow">还能不能借</th></tr></thead>
+        <tbody data-draw="debt-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="watch">
+    <h2>观察清单</h2>
+    <p class="aid-sub">融资链断裂的信号通常先出现在债券和私募信贷市场，再传到股市。</p>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="watch" data-row-key="indicator">
+        <thead><tr><th data-field="indicator">看什么</th><th data-field="status">状态</th><th data-field="current">现在</th><th data-field="alarm">警报线</th><th data-field="cadence">多久看一次</th></tr></thead>
+        <tbody data-draw="watch-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="research">
+    <h2>投资前还要补的研究</h2>
+    <p class="aid-sub">下面几块分别回答：OpenAI 有没有在按时付钱、信用市场有没有先动、美联储能不能救、AI 需求够不够、估值合理在哪里、你自己扛不扛得住，三家 AI 公司谁在真赚钱、增长目标能不能兑现，以及甲骨文出事时有没有人接盘。</p>
+  </section>
+
+  <section class="aid-sec" id="r-pay">
+    <h3 class="aid-h">① OpenAI 实际付款进度</h3>
+    <p class="aid-sub">甲骨文和 CoreWeave 都不单独披露来自 OpenAI 的收入和应收账款，这本身就是盲点。能看到的是积压订单有多大、要多快变成收入。</p>
+    <div class="aid-kpis">
+      <div class="aid-card aid-tile bad" id="kpi-bx-cw">
+        <span class="l">CoreWeave 积压订单 ÷ 年收入</span>
+        <span class="v"><span data-draw="bx-cw" data-source="ramp" data-field="backlog_x" data-where="company=CoreWeave">—</span><small>倍</small></span>
+        <span class="n">前两大客户占收入 <span data-draw="cw-top2" data-source="payments" data-field="value" data-where="metric=前两大客户收入占比">—</span>%</span>
+      </div>
+      <div class="aid-card aid-tile warn" id="kpi-bx-orcl">
+        <span class="l">甲骨文积压订单 ÷ 年收入</span>
+        <span class="v"><span data-draw="bx-orcl" data-source="ramp" data-field="backlog_x" data-where="company=甲骨文">—</span><small>倍</small></span>
+        <span class="n">一季度自由现金流 <span data-draw="orcl-fcf" data-source="payments" data-field="value" data-where="metric=一季度自由现金流">—</span> 亿</span>
+      </div>
+    </div>
+    <div class="aid-card" id="ramp-card">
+      <h3>要按时交付，每年收入得涨到多少（亿美元）</h3>
+      <div class="aid-legend"><span><i class="ref"></i>现在的年收入</span><span><i class="c0"></i>积压订单按时变现需要的年收入</span></div>
+      <div class="aid-chart" data-draw="ramp-chart" data-source="ramp"></div>
+      <p class="aid-note">CoreWeave 按积压订单 26% 在 24 个月内确认，甲骨文按一半在 36 个月内确认，平均到每年粗算。甲骨文的年收入按一季度乘以 4。</p>
+    </div>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="payments" data-row-key="metric">
+        <thead><tr><th data-field="company">公司</th><th data-field="metric">指标</th><th data-field="value">数值</th><th data-field="unit">单位</th><th data-field="period">时间</th><th data-field="note">说明</th></tr></thead>
+        <tbody data-draw="pay-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="r-credit">
+    <h3 class="aid-h">② 信用市场：比股市先动的信号</h3>
+    <p class="aid-sub">债券收益率、违约保险和私募信贷基金的赎回，通常比股价更早反映违约风险。现在私募信贷的赎回压力已经很普遍。</p>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="credit2" data-row-key="indicator">
+        <thead><tr><th data-field="indicator">指标</th><th data-field="status">状态</th><th data-field="value">现在</th><th data-field="compare">对照</th><th data-field="date">时间</th><th data-field="note">说明</th></tr></thead>
+        <tbody data-draw="credit2-rows"></tbody>
+      </table>
+    </div>
+    <p class="aid-note">更正：上方卡片里 CoreWeave CDS 的数字，有报道指出可能是 2025 年 11 月的数据，11 月最新值没查到。</p>
+  </section>
+
+  <section class="aid-sec" id="r-fed">
+    <h3 class="aid-h">③ 美联储：跌下来还有没有救市空间</h3>
+    <p class="aid-sub">过去三次大跌，美联储都大幅降息托底。现在通胀还高，它还在加息，救市会来得更晚、更小。</p>
+    <div class="aid-kpis">
+      <div class="aid-card aid-tile warn" id="kpi-ff"><span class="l">联邦基金利率上限</span><span class="v"><span data-draw="m-ff" data-source="macro" data-field="value" data-where="item=联邦基金利率上限">—</span><small>%</small></span><span class="n">12 月加息概率约 <span data-draw="m-hike" data-source="macro" data-field="value" data-where="item=12 月加息概率">—</span>%</span></div>
+      <div class="aid-card aid-tile bad" id="kpi-cpi"><span class="l">CPI 同比（9 月）</span><span class="v"><span data-draw="m-cpi" data-source="macro" data-field="value" data-where="item=CPI 同比（9 月）">—</span><small>%</small></span><span class="n">远高于 2% 目标</span></div>
+      <div class="aid-card aid-tile bad" id="kpi-10y"><span class="l">十年期国债收益率</span><span class="v"><span data-draw="m-10y" data-source="macro" data-field="value" data-where="item=十年期国债收益率">—</span><small>%</small></span><span class="n">扣掉通胀后的实际利率约 <span data-draw="m-real" data-source="real_rate">—</span>%</span></div>
+    </div>
+    <div class="aid-card" id="fed-card">
+      <h3>历次危机美联储降了多少（百分点）</h3>
+      <div class="aid-chart" data-draw="fed-chart" data-source="fedcuts fed_cut"></div>
+      <p class="aid-note">利率越高，理论上能降的空间越大；但通胀高的时候降息会推高通胀，美联储会犹豫。</p>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="r-demand">
+    <h3 class="aid-h">④ AI 的真实付费需求</h3>
+    <p class="aid-sub">企业确实在加预算，但同等能力的价格每年跌好几倍。价格跌得比用量涨得快，收入就会缩水。</p>
+    <div class="aid-kpis">
+      <div class="aid-card aid-tile ok" id="kpi-it"><span class="l">AI 占 IT 预算</span><span class="v"><span data-draw="d-it" data-source="aidemand" data-field="value" data-where="item=AI 占 IT 预算（2026）">—</span><small>%</small></span><span class="n">之前只有 <span data-draw="d-it0" data-source="aidemand" data-field="value" data-where="item=AI 占 IT 预算（之前）">—</span>%（BCG）</span></div>
+      <div class="aid-card aid-tile warn" id="kpi-price"><span class="l">同等能力的价格每年下降</span><span class="v"><span data-draw="d-plo" data-source="aidemand" data-field="value" data-where="item=同等能力价格每年下降（低）">—</span>–<span data-draw="d-phi" data-source="aidemand" data-field="value" data-where="item=同等能力价格每年下降（高）">—</span><small>倍</small></span><span class="n">Epoch AI 估计</span></div>
+      <div class="aid-card aid-tile warn" id="kpi-oaig"><span class="l">OpenAI 收入每年要增长</span><span class="v"><span data-draw="d-g" data-source="oai_growth">—</span><small>%</small></span><span class="n">才能在 2030 年达到目标</span></div>
+      <div class="aid-card aid-tile bad" id="kpi-usage"><span class="l">所以用量每年要涨</span><span class="v"><span data-draw="d-u1" data-source="usage_need" data-field="usage" data-where="case=价格每年降 5 倍">—</span>–<span data-draw="d-u2" data-source="usage_need" data-field="usage" data-where="case=价格每年降 13 倍">—</span><small>倍</small></span><span class="n">= 收入增速 × 价格降幅</span></div>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="r-pe">
+    <h3 class="aid-h">⑤ 估值：纳指盈利增速降到 5% 时，合理市盈率是多少</h3>
+    <p class="aid-sub">合理市盈率 ≈ 分红回购比例 × (1 + 增速) ÷ (要求回报 − 增速)；要求回报 = 十年期国债收益率 + 股权风险溢价。灰线是纳指现在的远期市盈率（9 月 30 日）。结果对风险溢价非常敏感，只看方向。</p>
+    <div class="aid-card" id="pe-card"><div class="aid-chart" data-draw="pe-chart" data-source="pe_scn pe_out"></div></div>
+  </section>
+
+  <section class="aid-sec" id="r-me">
+    <h3 class="aid-h">⑥ 你自己的流动性</h3>
+    <p class="aid-sub">来自富途实盘账户 11 月 25 日的查询，美股价格是 11 月 24 日收盘。粗算：没计 DRAM 备兑看涨期权和 ANT 看跌期权，个股跌幅是假设。QQQ 跌破 605 时按被行权、用现金接货算。</p>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="me_out" data-row-key="scenario">
+        <thead><tr><th data-field="scenario">情景</th><th data-field="total">账户总值（港元）</th><th data-field="cash_after">接货后剩余现金（港元）</th><th data-field="put_loss">看跌期权亏损（港元）</th><th data-field="eq_after">个股市值（港元）</th></tr></thead>
+        <tbody data-draw="me-rows"></tbody>
+      </table>
+    </div>
+    <p class="aid-note">账户本身不用借钱，接 QQQ 的货靠货币基金就够，不会被券商强制卖出。能不能撑两年不卖，还取决于你的生活开支是不是要从这个账户里出。</p>
+  </section>
+
+  <section class="aid-sec" id="r-rev">
+    <h3 class="aid-h">⑦ Anthropic、OpenAI、谷歌、微软和亚马逊：收入结构和增长</h3>
+    <p class="aid-sub">Anthropic 和三家云巨头的数字来自财报；OpenAI 没上市，数字来自媒体转述。注意口径：Anthropic 通过云平台卖的收入按总额记账，OpenAI 报的是扣掉微软分成后的净额。对齐口径后，Anthropic 的收入仍然比 OpenAI 高约两三成。</p>
+    <div class="aid-kpis">
+      <div class="aid-card aid-tile ok" id="kpi-ant-rr"><span class="l">Anthropic 年化收入（10 月底）</span><span class="v"><span data-draw="rv-ant" data-source="rev_kpi" data-field="value" data-where="item=Anthropic 年化收入">—</span><small>亿美元</small></span><span class="n">按三季度实际收入年化只有 <span data-draw="rv-ant-q" data-source="rev_kpi" data-field="value" data-where="item=Anthropic 按季度年化">—</span> 亿</span></div>
+      <div class="aid-card aid-tile warn" id="kpi-oai-rr"><span class="l">OpenAI 年化收入（9 月底，净额）</span><span class="v"><span data-draw="rv-oai" data-source="rev_kpi" data-field="value" data-where="item=OpenAI 年化收入">—</span><small>亿美元</small></span><span class="n">按总额口径约 <span data-draw="rv-oai-g" data-source="rev_kpi" data-field="value" data-where="item=OpenAI 年化收入（总额口径）">—</span> 亿；年底目标 <span data-draw="rv-tgt" data-source="rev_kpi" data-field="value" data-where="item=OpenAI 年底年化目标">—</span> 亿</span></div>
+      <div class="aid-card aid-tile ok" id="kpi-goog"><span class="l">谷歌三季度收入</span><span class="v"><span data-draw="rv-g" data-source="rev_kpi" data-field="value" data-where="item=谷歌三季度收入">—</span><small>亿美元</small></span><span class="n">同比 +<span data-draw="rv-gy" data-source="rev_kpi" data-field="value" data-where="item=谷歌三季度同比">—</span>%，其中云 +<span data-draw="rv-gc" data-source="rev_kpi" data-field="value" data-where="item=谷歌云三季度同比">—</span>%</span></div>
+      <div class="aid-card aid-tile ok" id="kpi-msft"><span class="l">微软季度收入（7–9 月）</span><span class="v"><span data-draw="rv-m" data-source="rev_kpi" data-field="value" data-where="item=微软季度收入">—</span><small>亿美元</small></span><span class="n">同比 +<span data-draw="rv-my" data-source="rev_kpi" data-field="value" data-where="item=微软季度同比">—</span>%，其中 Azure +<span data-draw="rv-ma" data-source="rev_kpi" data-field="value" data-where="item=Azure 同比">—</span>%</span></div>
+      <div class="aid-card aid-tile warn" id="kpi-amzn"><span class="l">亚马逊三季度收入</span><span class="v"><span data-draw="rv-a" data-source="rev_kpi" data-field="value" data-where="item=亚马逊三季度收入">—</span><small>亿美元</small></span><span class="n">同比 +<span data-draw="rv-ay" data-source="rev_kpi" data-field="value" data-where="item=亚马逊三季度同比">—</span>%，AWS +<span data-draw="rv-aa" data-source="rev_kpi" data-field="value" data-where="item=AWS 同比">—</span>%，广告只 +<span data-draw="rv-aad" data-source="rev_kpi" data-field="value" data-where="item=亚马逊广告同比">—</span>%</span></div>
+      <div class="aid-card aid-tile bad" id="kpi-oai-share"><span class="l">ChatGPT 市场份额（5 月底）</span><span class="v"><span data-draw="rv-share" data-source="rev_kpi" data-field="value" data-where="item=ChatGPT 市场份额">—</span><small>%</small></span><span class="n">首次跌破一半；Gemini 28%，Claude 10%</span></div>
+    </div>
+    <div class="aid-card" id="yoy-card">
+      <h3>最新一季同比增速（%，对数刻度）</h3>
+      <div class="aid-chart" data-draw="yoy-chart" data-source="rev_kpi"></div>
+      <p class="aid-note">三朵云的增速排序是谷歌云 &gt; Azure &gt; AWS，规模正好反过来：AWS 一季 460 亿，Azure 332 亿，谷歌云 307 亿。三家都在加速，说明 AI 算力需求还在涨；但亚马逊的广告、微软的个人业务、谷歌的搜索都在放慢——老业务赚的钱越来越多地被拿去建数据中心。</p>
+      <p class="aid-note">谷歌体量是两家 AI 公司的近十倍，靠搜索赚的钱撑着资本开支；但三季度搜索增速从二季度的 17% 降到 12%，加上 514 亿的资本开支，自由现金流转负，财报后股价一天跌了 12.6%。</p>
+    </div>
+    <div class="aid-card" id="revpath-card">
+      <h3>全年收入：实际、计划和外界预测（亿美元）</h3>
+      <div class="aid-legend"><span><i class="c0"></i>Anthropic</span><span><i class="c1"></i>OpenAI</span><span><i class="line"></i>估计区间</span></div>
+      <div class="aid-chart" data-draw="revpath-chart" data-source="rev_path"></div>
+      <p class="aid-note">Anthropic 年初自己的旧预测是 2027 年 550 亿，今年就快到了；2027、2028 年用的是分析师和路透社报道的数字。OpenAI 2030 年的 3500 亿，等于每年涨约 76%。</p>
+    </div>
+    <div class="aid-card" id="mix-card">
+      <h3>收入从哪里来</h3>
+      <div class="aid-chart" data-draw="mix-chart" data-source="rev_mix"></div>
+      <p class="aid-note">五家口径不同，只看比例。微软和亚马逊收入里跟 AI 直接挂钩的主要是 Azure 和 AWS，分别约占三分之一和四分之一；亚马逊六成收入还是卖货。谷歌云的积压订单 5610 亿里，包括 Anthropic 签的约 1111 亿算力承诺，大约占五分之一（推算）——谷歌云的高增长，有一部分就是 Anthropic 带来的。</p>
+    </div>
+    <div class="aid-card" id="cloud-card">
+      <h3>三朵云：积压订单里有多少来自两家 AI 公司（亿美元）</h3>
+      <div class="aid-legend"><span><i class="c0"></i>Anthropic</span><span><i class="c1"></i>OpenAI</span><span><i style="background:var(--cds-chart-muted)"></i>其他客户</span></div>
+      <div class="aid-chart" data-draw="cloud-chart" data-source="cloud_bk"></div>
+      <p class="aid-note">积压订单是已经签约、还没确认的收入。两家 AI 公司的承诺按合同总额算，跟积压订单口径不完全一样，所以占比是推算；微软的 6770 亿还包含 Office 等软件合同，AI 占比被稀释。结论：<b>三朵云的未来收入都高度依赖 Anthropic 和 OpenAI</b>——谷歌云和 AWS 各约五分之一来自 Anthropic，微软约四成来自 OpenAI。任何一家 AI 公司出问题，都会直接打到对应云的增长上。</p>
+    </div>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="cloud_q" data-row-key="cloud">
+        <thead><tr><th data-field="cloud">云（最新一季）</th><th data-field="rev" class="num">收入（亿）</th><th data-field="yoy" class="num">同比 %</th><th data-field="opm" class="num">经营利润率 %</th><th data-field="capex">当季资本开支（亿）</th><th data-field="fcf">自由现金流（亿）</th></tr></thead>
+        <tbody data-draw="cloudq-rows"></tbody>
+      </table>
+    </div>
+    <div class="aid-card" id="ads-card">
+      <h3>OpenAI 计划的广告收入（亿美元）</h3>
+      <div class="aid-chart" data-draw="ads-chart" data-source="oai_ads"></div>
+      <p class="aid-note">这个计划假设 2030 年每周用户达到 27.5 亿；而今年 4 月它连 10 亿的目标都没达到。</p>
+    </div>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="rev_cmp" data-row-key="metric">
+        <thead><tr><th data-field="metric">指标</th><th data-field="anthropic">Anthropic</th><th data-field="openai">OpenAI</th><th data-field="google">谷歌</th><th data-field="microsoft">微软</th><th data-field="amazon">亚马逊</th></tr></thead>
+        <tbody data-draw="revcmp-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="r-q">
+    <h3 class="aid-h">⑧ 按季度看：增长目标能不能实现</h3>
+    <p class="aid-sub">把两家每个季度的收入排出来，再用三种增速假设推到 2027 年底，看离目标还差多少。实线是实际（OpenAI 2025 年各季度是按全年和同比倒推的），虚线是推演。</p>
+    <div class="aid-card" id="q-card">
+      <div class="aid-row"><h3>季度收入和 2027 年推演（亿美元）</h3>
+        <select class="dash-select" id="q-scn" aria-label="选择增速假设"><option value="halve" selected>增速每季减半</option><option value="flat15">每季稳定 +15%</option><option value="need">达到 2027 年目标需要的</option></select></div>
+      <div class="aid-legend"><span><i class="c0"></i>Anthropic</span><span><i class="c1"></i>OpenAI</span></div>
+      <div class="aid-chart" data-draw="q-chart" data-source="q_rev q_target"></div>
+    </div>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="q_proj" data-row-key="company">
+        <thead><tr><th data-field="company">公司</th><th data-field="last">最近一季环比</th><th data-field="target">2027 年目标</th><th data-field="halve">增速减半时 2027 年</th><th data-field="flat15">每季 +15% 时 2027 年</th><th data-field="need">要达标，每季需要</th></tr></thead>
+        <tbody data-draw="qproj-rows"></tbody>
+      </table>
+    </div>
+    <div class="aid-grid2">
+      <div class="aid-card">
+        <h3>Anthropic：难在算力，不在需求</h3>
+        <ul class="aid-list">
+          <li><b>增速在快速回落。</b>环比从一、二季度的 +130%、+147% 降到三季度的 +46%；按 10 月年化收入推算，四季度大约只有 +18%。</li>
+          <li><b>达到 2027 年 1365 亿，需要每季稳定 +21% 左右，连续五个季度。</b>如果增速每季减半，2027 年只有约 990 亿——仍是今年的近两倍，但比市场预期低三成。</li>
+          <li><b>需求面很强：</b>净收入留存约 900%，年付 10 万美元以上的客户一年从 950 家涨到 11900 家。企业把编程、客服、数据分析整块交给 AI，花钱跟着用量走。</li>
+          <li><b>真正的约束是算力：</b>3 月因为算力不够在高峰时段限流，5 月临时租下 SpaceX 的整个数据中心才放开。2027 年谷歌新增的 TPU 上线前，收入增速会被算力卡住。</li>
+          <li><b>风险：</b>前五大客户约占 21%；同等能力的价格每年跌 5–13 倍，客户一旦改用便宜模型，按用量收的钱会很快掉；招股书自己也说 85% 的毛利率不会一直保持。</li>
+        </ul>
+      </div>
+      <div class="aid-card">
+        <h3>OpenAI：2027 年能做到，2030 年很难</h3>
+        <ul class="aid-list">
+          <li><b>2027 年 620 亿并不难：</b>只要每季 +13% 左右。三季度刚涨了 49%，主要靠 Codex 编程工具、企业销售和广告测试。</li>
+          <li><b>难的是成本：</b>一季度每赚 1 美元要花 2.2 美元，经营利润率约 −122%。就算 2027 年收入达标，按计划那年还要烧 570 亿，而甲骨文等 6000 多亿的合同正从 2027 年开始收钱。</li>
+          <li><b>2030 年 3500 亿要连续三年每年涨约 70%：</b>从几百亿美元的体量这样涨，历史上没有公司做到过。其中 1000 亿要靠广告，需要每周 27.5 亿用户；现在是 9 亿左右，市场份额在被 Gemini 和 Claude 抢。</li>
+          <li><b>最大的结构问题：</b>一半以上收入来自普通用户订阅，这块最容易被谷歌（免费送 Gemini、绑定安卓和搜索）挤压；企业和编程市场又是 Anthropic 的强项。</li>
+          <li><b>年底的检验：</b>年化收入能不能从 500 亿（净额）冲到目标；做不到，投资人对 2030 年计划的信心会先动摇，随后是它的融资能力。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="aid-sec" id="r-orcl">
+    <h3 class="aid-h">⑨ 如果甲骨文暴雷，Anthropic 那一边能不能把算力接过去</h3>
+    <p class="aid-sub">结论先说：有可能接一部分，但只在“OpenAI 输给对手”这种情况下才会发生；接的是数据中心和芯片，不是原价的订单。它能让资产不闲置、缓冲违约链，救不了甲骨文的股东。</p>
+    <div class="aid-card" id="ac-card">
+      <h3>Anthropic 已经签下的算力（亿美元，按每年平均）</h3>
+      <div class="aid-chart" data-draw="ac-chart" data-source="anth_compute oracle_ref"></div>
+      <p class="aid-note">金额来自 Anthropic 招股书。按合同年限平均到每年，亚马逊、谷歌、微软三家加起来约 <span data-draw="ac-sum" data-source="anth_cpy">—</span> 亿/年（Fluidstack 自建按两年建成粗算，没算进去）；灰条是甲骨文给 OpenAI 的合同，每年约 600 亿——差不多是 Anthropic 现有全部算力承诺的两倍。</p>
+    </div>
+    <div class="aid-card" id="absorb-card">
+      <div class="aid-row"><h3>如果甲骨文给 OpenAI 的算力被别人接手</h3>
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <select class="dash-select" id="ab-share" aria-label="接手比例"><option value="0.25">接走 25%</option><option value="0.5" selected>接走 50%</option><option value="0.75">接走 75%</option><option value="1">全部接走</option></select>
+          <select class="dash-select" id="ab-price" aria-label="新价格"><option value="1">按原价</option><option value="0.8">打八折</option><option value="0.6" selected>打六折</option><option value="0.4">打四折</option></select>
+        </span></div>
+      <div class="aid-kpis" data-draw="absorb-kpis"></div>
+      <p class="aid-note">按“算力支出约占收入 40%”假设估 Anthropic 能花多少钱买算力。2028 年如果收入真到 1950 亿，它一年能买约 780 亿的算力，减去已签的约 310 亿，还有余力接下甲骨文这部分的大半；但在 2027 年以前，它的体量还吃不下。</p>
+    </div>
+    <div class="aid-tw">
+      <table class="aid-table" data-source="oracle_scn" data-row-key="scenario">
+        <thead><tr><th data-field="scenario">甲骨文为什么出事</th><th data-field="need">Anthropic 需要吗</th><th data-field="who">谁来接</th><th data-field="result">结果</th></tr></thead>
+        <tbody data-draw="oscn-rows"></tbody>
+      </table>
+    </div>
+    <div class="aid-grid2">
+      <div class="aid-card">
+        <h3>为什么说有可能</h3>
+        <ul class="aid-list">
+          <li>Anthropic 一直缺算力：今年 3 月限流，5 月几周内就租下了 SpaceX 的整座数据中心。</li>
+          <li>它已经在用英伟达芯片（通过微软和 SpaceX），甲骨文数据中心里主要是英伟达 GB200/GB300，技术上能用。</li>
+          <li>有先例：3 月甲骨文和 OpenAI 放弃扩建阿比林园区后，英伟达马上出面帮开发商找 Meta 接手。</li>
+          <li>数据中心最稀缺的是已经接好电网的电力；建好的园区不会白白闲置。</li>
+        </ul>
+      </div>
+      <div class="aid-card">
+        <h3>为什么接不全、也不会按原价</h3>
+        <ul class="aid-list">
+          <li>Anthropic 不会承接 OpenAI 的原合同，只会按当时的市场价重签——卖方急着出手，价格会被压低。</li>
+          <li>它和亚马逊、谷歌有最低消费承诺，这两家又是它的大股东，会争着让新增需求先用自家的云。</li>
+          <li>体量不够：甲骨文给 OpenAI 的合同每年约 600 亿，是 Anthropic 现在全部算力承诺的两倍。</li>
+          <li>谈判要几个月，期间甲骨文的债照样到期，先出事的是股票和债券价格。</li>
+          <li>如果甲骨文出事是因为 AI 需求整体降温，Anthropic 自己也会减速，那就没人接。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="aid-note">所以真正该盯的是：甲骨文出事时，Claude 和 Gemini 是在抢 OpenAI 的用户（需求还在，只是换了公司），还是大家的用量一起掉（需求本身在萎缩）。前一种情况，危机会被接盘缓冲；后一种，违约链会照前面的步骤传下去。</p>
+  </section>
+
+  <details class="aid-foot" id="notes">
+    <summary>数据说明</summary>
+    <p>所有数字由 Claude 根据 2026 年 11 月的公开报道和第三方汇总手工整理，多数没有核对原始财报。资本开支是公司指引，微软、甲骨文按财年；自由现金流各家口径不同；OpenAI 的数字来自媒体报道的内部文件；英伟达市盈率按三季度每股收益乘以 4 估算。这是固定快照，不会自动更新；所有数据都写在这个页面里。完整分析见文档「AI循环融资与估值研究」。</p>
+    <p>新增部分的来源：OpenAI 合同和担保（AIStockWire 合同追踪、Motley Fool、Phemex）；CoreWeave 债务和三季报（SEC 新闻稿、Stocktitan、US News）；甲骨文 FY27 一季报（公司新闻稿、ERP Today）；OpenAI 现金流计划（Yahoo Finance、The Decoder）；软银贷款（US News、ValueAdd）；BDC 赎回（PitchBook、FA Magazine、Wealth Management）；美联储和国债（centralbank.watch、Trading Economics）；AI 预算（BCG）；token 价格（Epoch AI）；纳指权重（纳斯达克 9 月 30 日指数资料）；纳指远期市盈率（Siblis Research）。纳指各股跌幅、风险溢价和账户情景都是假设。你的账户数据来自富途实盘账户只读查询。</p>
+  </details>
+</div>
+
+</div>
+<script>
+window.aid = (function () {
+  const C = { red: 'var(--color-bad)', yellow: 'var(--color-warn)', green: 'var(--color-ok)', ref: 'var(--cds-chart-muted)' };
+  const fmt = d3.format(',');
+  function tip(el) {
+    let t = el.querySelector(':scope > .aid-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'aid-tip'; el.appendChild(t); }
+    t.hidden = true;
+    return {
+      show(ev, a, b) {
+        t.replaceChildren();
+        const p1 = document.createElement('div'); p1.textContent = a; t.appendChild(p1);
+        if (b) { const p2 = document.createElement('div'); p2.className = 't2'; p2.textContent = b; t.appendChild(p2); }
+        t.hidden = false;
+        const r = el.getBoundingClientRect();
+        let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        const w = t.offsetWidth;
+        if (x + w > r.width) x = Math.max(0, ev.clientX - r.left - w - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  }
+  function status(el, d) {
+    if (d.status === 'ok') return true;
+    el.replaceChildren();
+    el.textContent = d.status === 'error' ? '这部分数据没有加载出来。' : '—';
+    return false;
+  }
+  function svg(el, W, H, label) {
+    el.replaceChildren();
+    return d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', label);
+  }
+  function labelWidth(sel, texts, size) {
+    const g = sel.append('g');
+    let m = 0;
+    texts.forEach((s) => { const t = g.append('text').attr('font-size', size).text(s); m = Math.max(m, t.node().getComputedTextLength()); });
+    g.remove();
+    return m;
+  }
+  function kpi(name, src, field, col, val) {
+    dash.draw(name, (el) => {
+      const d = dash.data(src);
+      if (d.status !== 'ok') { el.textContent = '—'; return; }
+      const r = d.data.find((x) => x[col] === val);
+      el.textContent = r ? fmt(+r[field]) : '—';
+    });
+  }
+  return { C, fmt, tip, status, svg, labelWidth, kpi };
+})();
+</script>
+
+<script>
+dash.calc('capex_total', {
+  inputs: ['capex'],
+  title: '四大巨头 2026 年资本开支合计',
+  description: '亚马逊、谷歌、微软、Meta 的 2026 年资本开支指引区间中值之和（亿美元），不含甲骨文。',
+  fn: (capex) => d3.sum(capex.filter((r) => r.company !== '甲骨文'), (r) => (+r.capex_2026_low + +r.capex_2026_high) / 2)
+});
+
+aid.kpi('lead-cw', 'credit', 'bp', 'name', 'CoreWeave');
+aid.kpi('k-cw', 'credit', 'bp', 'name', 'CoreWeave');
+aid.kpi('k-orcl', 'credit', 'bp', 'name', '甲骨文');
+aid.kpi('k-orcl-prev', 'credit', 'bp', 'name', '甲骨文（一年前）');
+aid.kpi('k-oai', 'openai', 'high', 'item', '2026–2030 年累计现金缺口');
+aid.kpi('k-oai-rev', 'openai', 'high', 'item', '2026 年收入（预测）');
+aid.kpi('k-cape', 'valuation', 'current_low', 'metric', '标普500 席勒市盈率');
+aid.kpi('k-cape-ref', 'valuation', 'ref_value', 'metric', '标普500 席勒市盈率');
+dash.draw('k-capex', (el) => {
+  const d = dash.data('capex_total');
+  el.textContent = d.status === 'ok' && d.data != null ? aid.fmt(Math.round(d.data)) : '—';
+});
+
+/* credit chart */
+dash.draw('credit-chart', (el) => {
+  const d = dash.data('credit');
+  if (!aid.status(el, d)) return;
+  const rows = d.data.slice().sort((a, b) => +b.bp - +a.bp);
+  const W = Math.max(320, el.clientWidth || 600), rowH = 46, H = rows.length * rowH + 8;
+  const s = aid.svg(el, W, H, '各借款方的违约保险价格或利差（基点）');
+  const lw = Math.min(W * 0.4, aid.labelWidth(s, rows.map((r) => r.name), 13) + 16);
+  const vw = aid.labelWidth(s, rows.map((r) => aid.fmt(+r.bp) + ' bp'), 12) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.bp)]).range([0, W - lw - vw]);
+  const tt = aid.tip(el);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 6, g = s.append('g');
+    g.append('text').attr('x', 0).attr('y', y + 14).attr('font-size', 13).text(r.name);
+    g.append('text').attr('class', 'm').attr('x', 0).attr('y', y + 30).text(r.measure);
+    g.append('rect').attr('x', lw).attr('y', y + 6).attr('height', 22).attr('rx', 3)
+      .attr('width', Math.max(2, x(+r.bp))).style('fill', aid.C[r.tier] || aid.C.ref)
+      .on('pointermove', (ev) => tt.show(ev, `${r.name}：${aid.fmt(+r.bp)} 基点`, r.measure))
+      .on('pointerleave', () => tt.hide());
+    g.append('text').attr('x', lw + Math.max(2, x(+r.bp)) + 8).attr('y', y + 22).attr('font-size', 12)
+      .attr('data-source', 'credit').attr('data-field', 'bp').attr('data-where', 'name=' + r.name)
+      .text(aid.fmt(+r.bp) + ' bp');
+  });
+});
+
+/* capex chart */
+dash.draw('capex-chart', (el) => {
+  const d = dash.data('capex');
+  if (!aid.status(el, d)) return;
+  const rows = d.data;
+  const W = Math.max(280, el.clientWidth || 400), rowH = 34, H = rows.length * rowH + 8;
+  const s = aid.svg(el, W, H, '2026 年资本开支指引，亿美元');
+  const lw = aid.labelWidth(s, rows.map((r) => r.company), 13) + 12;
+  const lab = (r) => r.capex_2026_low === r.capex_2026_high ? aid.fmt(+r.capex_2026_high) : `${aid.fmt(+r.capex_2026_low)}–${aid.fmt(+r.capex_2026_high)}`;
+  const vw = aid.labelWidth(s, rows.map(lab), 12) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.capex_2026_high)]).range([0, W - lw - vw]);
+  const tt = aid.tip(el);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 4, lo = +r.capex_2026_low, hi = +r.capex_2026_high, mid = (lo + hi) / 2, g = s.append('g');
+    g.append('text').attr('x', 0).attr('y', y + 18).attr('font-size', 13).text(r.company);
+    g.append('rect').attr('x', lw).attr('y', y + 6).attr('height', 18).attr('rx', 3).attr('width', x(mid))
+      .style('fill', r.company === '甲骨文' ? 'var(--cds-chart-muted)' : dash.colors[0])
+      .on('pointermove', (ev) => tt.show(ev, `${r.company}：${lab(r)} 亿美元`, r.note || '2026 年指引'))
+      .on('pointerleave', () => tt.hide());
+    if (hi > lo) g.append('line').attr('x1', lw + x(lo)).attr('x2', lw + x(hi)).attr('y1', y + 15).attr('y2', y + 15).style('stroke', 'var(--color-fg)').attr('stroke-width', 2);
+    g.append('text').attr('x', lw + x(hi) + 8).attr('y', y + 19).attr('font-size', 12)
+      .attr('data-source', 'capex').attr('data-field', 'capex_2026_high').attr('data-where', 'company=' + r.company).text(lab(r));
+  });
+});
+
+/* fcf chart */
+dash.draw('fcf-chart', (el) => {
+  const d = dash.data('capex');
+  if (!aid.status(el, d)) return;
+  const rows = d.data;
+  const W = Math.max(280, el.clientWidth || 400), rowH = 34, H = rows.length * rowH + 8;
+  const s = aid.svg(el, W, H, '第三季度自由现金流，亿美元');
+  const lw = aid.labelWidth(s, rows.map((r) => r.company), 13) + 12;
+  const vals = rows.filter((r) => r.q3_fcf !== null && r.q3_fcf !== '').map((r) => +r.q3_fcf);
+  const pad = 52;
+  const x = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))]).range([lw + pad, W - pad]);
+  s.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H).style('stroke', 'var(--cds-chart-axis)');
+  const tt = aid.tip(el);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 4, g = s.append('g');
+    g.append('text').attr('x', 0).attr('y', y + 18).attr('font-size', 13).text(r.company);
+    if (r.q3_fcf === null || r.q3_fcf === '') {
+      g.append('text').attr('class', 'm').attr('x', x(0) + 8).attr('y', y + 18).text('无单季数据');
+      return;
+    }
+    const v = +r.q3_fcf, neg = v < 0;
+    g.append('rect').attr('x', neg ? x(v) : x(0)).attr('width', Math.max(2, Math.abs(x(v) - x(0)))).attr('y', y + 6).attr('height', 18).attr('rx', 3)
+      .style('fill', neg ? 'var(--color-bad)' : 'var(--color-ok)')
+      .on('pointermove', (ev) => tt.show(ev, `${r.company}：${aid.fmt(v)} 亿美元`, neg ? '资本开支超过经营现金流' : '仍有正的自由现金流'))
+      .on('pointerleave', () => tt.hide());
+    g.append('text').attr('x', neg ? x(v) - 6 : x(v) + 6).attr('y', y + 19).attr('font-size', 12).attr('text-anchor', neg ? 'end' : 'start')
+      .attr('data-source', 'capex').attr('data-field', 'q3_fcf').attr('data-where', 'company=' + r.company).text(aid.fmt(v));
+  });
+});
+
+/* openai chart */
+dash.draw('openai-chart', (el) => {
+  const d = dash.data('openai');
+  if (!aid.status(el, d)) return;
+  const rows = d.data;
+  const col = { '收入': 'var(--color-ok)', '融资': dash.colors[0], '缺口': 'var(--color-bad)', '承诺': 'var(--color-warn)' };
+  const W = Math.max(320, el.clientWidth || 600), rowH = 40, H = rows.length * rowH + 8;
+  const s = aid.svg(el, W, H, 'OpenAI 的收入、融资、现金缺口和算力承诺，亿美元');
+  const lw = Math.min(W * 0.45, aid.labelWidth(s, rows.map((r) => r.item), 13) + 14);
+  const lab = (r) => r.low === r.high ? aid.fmt(+r.high) : `${aid.fmt(+r.low)}–${aid.fmt(+r.high)}`;
+  const vw = aid.labelWidth(s, rows.map(lab), 12) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.high)]).range([0, W - lw - vw]);
+  const tt = aid.tip(el);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 6, lo = +r.low, hi = +r.high, g = s.append('g');
+    g.append('text').attr('x', 0).attr('y', y + 18).attr('font-size', 13).text(r.item);
+    const c = col[r.kind] || dash.colors[0];
+    if (hi > lo) g.append('rect').attr('x', lw).attr('y', y + 4).attr('height', 22).attr('rx', 3).attr('width', x(hi)).style('fill', c).style('opacity', 0.35);
+    g.append('rect').attr('x', lw).attr('y', y + 4).attr('height', 22).attr('rx', 3).attr('width', Math.max(2, x(lo))).style('fill', c)
+      .on('pointermove', (ev) => tt.show(ev, `${r.item}：${lab(r)} 亿美元`, r.kind))
+      .on('pointerleave', () => tt.hide());
+    g.append('text').attr('x', lw + Math.max(2, x(hi)) + 8).attr('y', y + 20).attr('font-size', 12)
+      .attr('data-source', 'openai').attr('data-field', 'high').attr('data-where', 'item=' + r.item).text(lab(r));
+  });
+});
+
+/* valuation gauges */
+dash.draw('val-chart', (el) => {
+  const d = dash.data('valuation');
+  if (!aid.status(el, d)) return;
+  const rows = d.data;
+  const W = Math.max(320, el.clientWidth || 600), rowH = 78, H = rows.length * rowH + 4, L = 8, R = W - 8;
+  const s = aid.svg(el, W, H, '估值指标与历史参照对比');
+  rows.forEach((r, i) => {
+    const y = i * rowH, g = s.append('g');
+    const x = d3.scaleLinear().domain([+r.scale_min, +r.scale_max]).range([L, R]);
+    const lo = +r.current_low, hi = +r.current_high;
+    const cur = lo === hi ? `${lo} ${r.unit}` : `${lo}～${hi} ${r.unit}`;
+    g.append('text').attr('x', 0).attr('y', y + 16).attr('font-size', 13).text(r.metric);
+    g.append('text').attr('x', W).attr('y', y + 16).attr('font-size', 13).attr('text-anchor', 'end').attr('font-weight', 600)
+      .attr('data-source', 'valuation').attr('data-field', 'current_low').attr('data-where', 'metric=' + r.metric).text('现在 ' + cur);
+    const ty = y + 36;
+    g.append('line').attr('x1', L).attr('x2', R).attr('y1', ty).attr('y2', ty).style('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 6).attr('stroke-linecap', 'round');
+    if (+r.scale_min < 0) g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', ty - 8).attr('y2', ty + 8).style('stroke', 'var(--cds-chart-axis)');
+    g.append('text').attr('class', 'm').attr('x', L).attr('y', ty + 32).text(r.scale_min);
+    g.append('text').attr('class', 'm').attr('x', R).attr('y', ty + 32).attr('text-anchor', 'end').text(r.scale_max);
+    const rv = +r.ref_value;
+    g.append('line').attr('x1', x(rv)).attr('x2', x(rv)).attr('y1', ty - 11).attr('y2', ty + 11).style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 3);
+    g.append('text').attr('class', 'm').attr('x', x(rv)).attr('y', ty + 24).attr('text-anchor', 'middle')
+      .attr('data-source', 'valuation').attr('data-field', 'ref_value').attr('data-where', 'metric=' + r.metric).text(`${r.ref_label} ${rv}`);
+    if (r.peak_value !== null && r.peak_value !== '') {
+      const pv = +r.peak_value;
+      g.append('line').attr('x1', x(pv)).attr('x2', x(pv)).attr('y1', ty - 11).attr('y2', ty + 11).style('stroke', 'var(--color-bad)').attr('stroke-width', 3);
+      g.append('text').attr('class', 'm').attr('x', x(pv)).attr('y', ty - 14).attr('text-anchor', 'middle')
+        .attr('data-source', 'valuation').attr('data-field', 'peak_value').attr('data-where', 'metric=' + r.metric).text(`${r.peak_label} ${pv}`);
+    }
+    if (hi > lo) g.append('rect').attr('x', x(lo)).attr('width', x(hi) - x(lo)).attr('y', ty - 7).attr('height', 14).attr('rx', 7).style('fill', 'var(--color-fg)');
+    else g.append('circle').attr('cx', x(lo)).attr('cy', ty).attr('r', 7).style('fill', 'var(--color-fg)');
+  });
+});
+
+/* tables */
+dash.draw('debt-rows', (tb) => {
+  const d = dash.data('debt');
+  tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  const cls = { '危险': 'bad', '高风险': 'warn', '观察': 'warn', '能借': 'ok' };
+  d.data.forEach((r) => {
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = r.borrower;
+    const p = document.createElement('span'); p.className = 'aid-pill ' + (cls[r.tier] || ''); p.textContent = r.tier;
+    tr.insertCell().appendChild(p);
+    tr.insertCell().textContent = r.signal;
+    tr.insertCell().textContent = r.problem;
+    tr.insertCell().textContent = r.can_borrow;
+  });
+});
+dash.draw('watch-rows', (tb) => {
+  const d = dash.data('watch');
+  tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  const cls = { '接近警报': 'bad', '观察': 'warn', '未触发': 'ok' };
+  d.data.forEach((r) => {
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = r.indicator;
+    const p = document.createElement('span'); p.className = 'aid-pill ' + (cls[r.status] || ''); p.textContent = r.status;
+    tr.insertCell().appendChild(p);
+    tr.insertCell().textContent = r.current;
+    tr.insertCell().textContent = r.alarm;
+    tr.insertCell().textContent = r.cadence;
+  });
+});
+</script>
+
+<script>
+/* legend swatches and scenario select */
+(function () {
+  [['c0', 0], ['c1', 1], ['c2', 2]].forEach(([k, i]) => {
+    document.querySelectorAll('.aid-legend i.' + k).forEach((e) => { e.style.background = dash.colors[i]; });
+  });
+  window.aidScn = 'heavy';
+  document.querySelectorAll('#ndx-scn').forEach((s) => {
+    window.aidScn = s.value || 'heavy';
+    s.addEventListener('change', () => { window.aidScn = s.value; dash.draw('ndx-chart'); });
+  });
+})();
+
+window.aidKC = (k) => ({ '付款': dash.colors[0], '投资': 'var(--color-ok)', '担保': 'var(--color-warn)' }[k] || 'var(--color-bad)');
+window.aidNum = (v) => v !== null && v !== undefined && v !== '' && !isNaN(+v);
+
+/* calcs */
+dash.calc('due_by_year', {
+  inputs: ['years'],
+  title: '每年到期债务合计',
+  description: 'CoreWeave、甲骨文、软银查到的每年到期额之和（亿美元），查不到的按 0 计。',
+  fn: (years) => years.map((r) => ({ year: r.year, total: Math.round(((+r.coreweave_due || 0) + (+r.oracle_due || 0) + (+r.softbank_due || 0)) * 10) / 10 }))
+});
+dash.calc('ndx_impact', {
+  inputs: ['ndx'],
+  title: '三种情景下纳指的跌幅',
+  description: '每家成分股的权重乘以假设跌幅，加总得到对纳指的拖累（%）。',
+  fn: (ndx) => [['轻度', 'light'], ['重度', 'heavy'], ['信用危机', 'crisis']].map(([scenario, k]) => ({ scenario, impact: Math.round(d3.sum(ndx, (r) => +r.weight * +r[k] / 100) * 10) / 10 }))
+});
+dash.calc('ndx_contrib', {
+  inputs: ['ndx'],
+  title: '各成分股对纳指的拖累',
+  description: '权重乘以假设跌幅（百分点）。',
+  fn: (ndx) => ndx.map((r) => ({ company: r.company, light: Math.round(+r.weight * +r.light) / 100, heavy: Math.round(+r.weight * +r.heavy) / 100, crisis: Math.round(+r.weight * +r.crisis) / 100 }))
+});
+dash.calc('ramp', {
+  inputs: ['payments'],
+  title: '积压订单按时变现需要的年收入',
+  description: 'CoreWeave：积压订单 × 24 个月内确认比例 ÷ 2；甲骨文：积压订单 × 36 个月内确认比例 ÷ 3，年收入按一季度 × 4。',
+  fn: (payments) => {
+    const g = (c, m) => +((payments.find((r) => r.company === c && r.metric === m) || {}).value);
+    const cwNow = g('CoreWeave', '2026 全年收入指引（中值）'), cwLog = g('CoreWeave', '积压订单');
+    const orNow = g('甲骨文', '一季度收入') * 4, orLog = g('甲骨文', '剩余履约义务（积压订单）');
+    return [
+      { company: 'CoreWeave', now: cwNow, need: Math.round(cwLog * g('CoreWeave', '24 个月内确认比例') / 100 / 2), backlog_x: Math.round(cwLog / cwNow * 10) / 10 },
+      { company: '甲骨文', now: orNow, need: Math.round(orLog * g('甲骨文', '36 个月内确认比例') / 100 / 3), backlog_x: Math.round(orLog / orNow * 10) / 10 }
+    ];
+  }
+});
+dash.calc('real_rate', {
+  inputs: ['macro'],
+  title: '十年期实际利率',
+  description: '十年期国债收益率减去 CPI 同比（百分点）。',
+  fn: (macro) => {
+    const v = (n) => +((macro.find((r) => r.item === n) || {}).value);
+    return Math.round((v('十年期国债收益率') - v('CPI 同比（9 月）')) * 100) / 100;
+  }
+});
+dash.calc('fed_cut', {
+  inputs: ['fedcuts'],
+  title: '每次降息幅度',
+  description: '起点利率减去终点利率（百分点）。',
+  fn: (fedcuts) => fedcuts.map((r) => ({ episode: r.episode, cut: Math.round((+r.start - +r.end) * 100) / 100 }))
+});
+dash.calc('oai_growth', {
+  inputs: ['aidemand'],
+  title: 'OpenAI 需要的收入年增速',
+  description: '从 2026 年收入涨到 2030 年目标，4 年复合增速（%）。',
+  fn: (aidemand) => {
+    const v = (n) => +((aidemand.find((r) => r.item === n) || {}).value);
+    return Math.round((Math.pow(v('OpenAI 2030 年收入目标') / v('OpenAI 2026 年收入'), 1 / 4) - 1) * 100);
+  }
+});
+dash.calc('usage_need', {
+  inputs: ['aidemand'],
+  title: '用量每年需要增长的倍数',
+  description: '(1 + 收入年增速) × 同等能力价格每年下降的倍数。',
+  fn: (aidemand) => {
+    const v = (n) => +((aidemand.find((r) => r.item === n) || {}).value);
+    const g = Math.pow(v('OpenAI 2030 年收入目标') / v('OpenAI 2026 年收入'), 1 / 4);
+    return [
+      { case: '价格每年降 5 倍', usage: Math.round(g * v('同等能力价格每年下降（低）') * 10) / 10 },
+      { case: '价格每年降 13 倍', usage: Math.round(g * v('同等能力价格每年下降（高）') * 10) / 10 }
+    ];
+  }
+});
+dash.calc('pe_out', {
+  inputs: ['pe_scn'],
+  title: '合理市盈率情景',
+  description: '分红回购比例 × (1 + 增速) ÷ (十年期国债 + 风险溢价 − 增速)，并与现在的远期市盈率比较。',
+  fn: (pe_scn) => pe_scn.map((r) => {
+    const req = +r.ten_y + +r.erp;
+    const pe = Math.round(+r.payout * (1 + +r.g / 100) / ((req - +r.g) / 100) * 10) / 10;
+    return { name: r.name, pe, change: Math.round((pe / +r.current_pe - 1) * 100) };
+  })
+});
+dash.calc('me_out', {
+  inputs: ['me', 'me_scn'],
+  title: '账户压力测试',
+  description: '现金类 = 货币基金 + 现金；个股按假设跌幅；QQQ 低于行权价时按被行权接货计算亏损和剩余现金（港元）。',
+  fn: (me, me_scn) => {
+    const v = (n) => +((me.find((r) => r.item === n) || {}).value);
+    const cash = v('货币基金') + v('现金'), eq = v('腾讯') + v('DRAM 现货') + v('谷歌'), fx = v('美元兑港元'), K = v('QQQ 看跌期权行权价');
+    return me_scn.map((s) => {
+      const q = +s.qqq, eqAfter = eq * (1 - +s.drop / 100), putLoss = Math.max(0, K - q) * 100 * fx;
+      return { scenario: s.scenario, total: Math.round(cash + eqAfter - putLoss), cash_after: Math.round(q < K ? cash - K * 100 * fx : cash), put_loss: Math.round(putLoss), eq_after: Math.round(eqAfter) };
+    });
+  }
+});
+
+/* small number drawings */
+function aidOne(name, src, pick, fmt) {
+  dash.draw(name, (el) => {
+    const d = dash.data(src);
+    if (d.status !== 'ok' || d.data == null) { el.textContent = '—'; return; }
+    const v = pick(d.data);
+    el.textContent = aidNum(v) ? (fmt ? fmt(+v) : String(+v)) : '—';
+  });
+}
+const aidRow = (col, val, field) => (rows) => ((rows || []).find((r) => r[col] === val) || {})[field];
+aidOne('n-light', 'ndx_impact', aidRow('scenario', '轻度', 'impact'), (v) => v.toFixed(1));
+aidOne('n-heavy', 'ndx_impact', aidRow('scenario', '重度', 'impact'), (v) => v.toFixed(1));
+aidOne('n-crisis', 'ndx_impact', aidRow('scenario', '信用危机', 'impact'), (v) => v.toFixed(1));
+aidOne('bx-cw', 'ramp', aidRow('company', 'CoreWeave', 'backlog_x'));
+aidOne('bx-orcl', 'ramp', aidRow('company', '甲骨文', 'backlog_x'));
+aidOne('cw-top2', 'payments', aidRow('metric', '前两大客户收入占比', 'value'));
+aidOne('orcl-fcf', 'payments', aidRow('metric', '一季度自由现金流', 'value'));
+aidOne('m-ff', 'macro', aidRow('item', '联邦基金利率上限', 'value'), (v) => v.toFixed(2));
+aidOne('m-hike', 'macro', aidRow('item', '12 月加息概率', 'value'));
+aidOne('m-cpi', 'macro', aidRow('item', 'CPI 同比（9 月）', 'value'));
+aidOne('m-10y', 'macro', aidRow('item', '十年期国债收益率', 'value'));
+aidOne('m-real', 'real_rate', (x) => x);
+aidOne('d-it', 'aidemand', aidRow('item', 'AI 占 IT 预算（2026）', 'value'));
+aidOne('d-it0', 'aidemand', aidRow('item', 'AI 占 IT 预算（之前）', 'value'));
+aidOne('d-plo', 'aidemand', aidRow('item', '同等能力价格每年下降（低）', 'value'));
+aidOne('d-phi', 'aidemand', aidRow('item', '同等能力价格每年下降（高）', 'value'));
+aidOne('d-g', 'oai_growth', (x) => x);
+aidOne('d-u1', 'usage_need', aidRow('case', '价格每年降 5 倍', 'usage'));
+aidOne('d-u2', 'usage_need', aidRow('case', '价格每年降 13 倍', 'usage'));
+
+/* simple tables */
+function aidTable(name, src, cols, opts) {
+  opts = opts || {};
+  dash.draw(name, (tb) => {
+    const d = dash.data(src);
+    tb.replaceChildren();
+    if (d.status !== 'ok' || !Array.isArray(d.data)) return;
+    d.data.forEach((r) => {
+      const tr = tb.insertRow();
+      cols.forEach((c) => {
+        const td = tr.insertCell();
+        const v = r[c];
+        if (opts.pill && opts.pill[c]) {
+          const p = document.createElement('span'); p.className = 'aid-pill ' + (opts.pill[c][v] || ''); p.textContent = v == null ? '' : v; td.appendChild(p);
+        } else if (opts.num && opts.num.includes(c)) {
+          td.className = 'num'; td.textContent = aidNum(v) ? aid.fmt(+v) : '—';
+        } else td.textContent = v == null || v === '' ? '—' : v;
+      });
+    });
+  });
+}
+aidTable('dep-rows', 'dependency', ['payee', 'payer', 'contract', 'per_year', 'needs', 'buffer', 'if_default'], { num: ['per_year'] });
+aidTable('chain-rows', 'chain', ['step', 'when', 'what', 'who', 'amount', 'signal']);
+aidTable('pay-rows', 'payments', ['company', 'metric', 'value', 'unit', 'period', 'note'], { num: ['value'] });
+aidTable('credit2-rows', 'credit2', ['indicator', 'status', 'value', 'compare', 'date', 'note'], { pill: { status: { '危险': 'bad', '高风险': 'warn', '观察': 'warn', '还能借': 'ok' } } });
+aidTable('me-rows', 'me_out', ['scenario', 'total', 'cash_after', 'put_loss', 'eq_after'], { num: ['total', 'cash_after', 'put_loss', 'eq_after'] });
+
+/* network */
+dash.draw('net-chart', (el) => {
+  const d = dash.data('contracts');
+  if (!aid.status(el, d)) return;
+  const rows = d.data;
+  const ORDER = [['3月轮投资人', '英伟达', '软银'], ['OpenAI'], ['甲骨文', '微软', 'AWS', 'CoreWeave', 'Cerebras', 'AMD', '博通'], ['开发商与私募信贷', '债券持有人', '银行与贷款方']];
+  const names = [];
+  rows.forEach((r) => [r.from, r.to].forEach((n) => { if (!names.includes(n)) names.push(n); }));
+  const cols = ORDER.map((c) => c.filter((n) => names.includes(n)));
+  names.forEach((n) => { if (!ORDER.some((c) => c.includes(n))) cols[3].push(n); });
+  const W = Math.max(660, el.clientWidth || 660), nodeW = 118, nodeH = 30, top = 30;
+  const maxN = d3.max(cols, (c) => c.length), H = top + maxN * 50 + 6;
+  const s = aid.svg(el, W, H, 'OpenAI 资金关系网络：流入的投资、要付的合同、下游的债务和担保');
+  const gap = (W - nodeW * 4) / 3, pos = {};
+  const heads = ['钱从哪来', '中心', 'OpenAI 要付钱给谁', '他们又欠谁'];
+  cols.forEach((c, i) => {
+    s.append('text').attr('class', 'm').attr('x', i * (nodeW + gap) + nodeW / 2).attr('y', 14).attr('text-anchor', 'middle').text(heads[i]);
+    c.forEach((n, j) => { pos[n] = { x: i * (nodeW + gap), y: top + (j + 0.5) * (H - top) / c.length - nodeH / 2 }; });
+  });
+  const agg = d3.groups(rows, (r) => r.from + '|' + r.to).map(([, v]) => ({
+    from: v[0].from, to: v[0].to, kind: v[0].kind, rows: v,
+    amt: v.some((r) => aidNum(r.amount)) ? d3.sum(v, (r) => +r.amount || 0) : null
+  }));
+  const w = d3.scaleSqrt().domain([0, d3.max(agg, (a) => a.amt || 0) || 1]).range([1.5, 20]);
+  const tt = aid.tip(el);
+  const ge = s.append('g'), gl = s.append('g');
+  const bez = (x1, y1, x2, y2, t) => {
+    const mx = (x1 + x2) / 2, u = 1 - t;
+    return [u * u * u * x1 + 3 * u * u * t * mx + 3 * u * t * t * mx + t * t * t * x2, u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2];
+  };
+  agg.forEach((a) => {
+    const p1 = pos[a.from], p2 = pos[a.to];
+    if (!p1 || !p2) return;
+    const x1 = p1.x + nodeW, y1 = p1.y + nodeH / 2, x2 = p2.x, y2 = p2.y + nodeH / 2, mx = (x1 + x2) / 2;
+    const path = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+    const dashed = a.amt === null || a.kind === '担保';
+    ge.append('path').attr('d', path).attr('fill', 'none').style('stroke', aidKC(a.kind))
+      .attr('stroke-width', a.amt === null ? 1.5 : w(a.amt)).attr('stroke-opacity', 0.55).attr('stroke-dasharray', dashed ? '6 4' : null);
+    ge.append('path').attr('d', path).attr('fill', 'none').style('stroke', 'transparent').attr('stroke-width', Math.max(12, (a.amt ? w(a.amt) : 0) + 6))
+      .on('pointermove', (ev) => tt.show(ev, `${a.from} → ${a.to}`, a.rows.map((r) => `${r.kind} ${aidNum(r.amount) ? aid.fmt(+r.amount) + ' 亿' : '金额未披露'}（${r.start}–${r.end}）：${r.note}`).join('；')))
+      .on('pointerleave', () => tt.hide());
+    if (a.rows.length === 1 && a.amt !== null && a.amt >= 200) {
+      const span = Math.abs((p2.x - p1.x) / (nodeW + gap));
+      const [lx, ly] = bez(x1, y1, x2, y2, span > 1.5 ? 0.8 : 0.55);
+      gl.append('text').attr('x', lx).attr('y', ly + 4).attr('text-anchor', 'middle').attr('font-size', 11)
+        .style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').attr('stroke-width', 4)
+        .attr('data-source', 'contracts').attr('data-field', 'amount').attr('data-where', 'id=' + a.rows[0].id)
+        .text(aid.fmt(a.amt));
+    }
+  });
+  const gn = s.append('g');
+  Object.entries(pos).forEach(([n, p]) => {
+    gn.append('rect').attr('x', p.x).attr('y', p.y).attr('width', nodeW).attr('height', nodeH).attr('rx', 6)
+      .style('fill', 'var(--color-bg)').style('stroke', n === 'OpenAI' ? 'var(--color-fg)' : 'var(--color-border-line)').attr('stroke-width', n === 'OpenAI' ? 2 : 1);
+    gn.append('text').attr('x', p.x + nodeW / 2).attr('y', p.y + nodeH / 2 + 4).attr('text-anchor', 'middle').attr('font-size', 12)
+      .attr('font-weight', n === 'OpenAI' ? 600 : null).text(n);
+  });
+});
+
+/* gantt */
+dash.draw('gantt-chart', (el) => {
+  const d = dash.data('contracts');
+  if (!aid.status(el, d)) return;
+  const rows = d.data.filter((r) => r.kind !== '投资' && aidNum(r.start) && aidNum(r.end));
+  const W = Math.max(600, el.clientWidth || 600), rowH = 26, top = 26, H = top + rows.length * rowH + 4;
+  const s = aid.svg(el, W, H, '各合同、租约和债务的期限时间轴，2027–2028 年标红');
+  const lab = (r) => `${r.from} → ${r.to}`;
+  const lw = aid.labelWidth(s, rows.map(lab), 12) + 12;
+  const X0 = 2025, X1 = 2035;
+  const x = d3.scaleLinear().domain([X0, X1]).range([lw, W - 96]);
+  s.append('rect').attr('x', x(2027)).attr('width', x(2029) - x(2027)).attr('y', top - 6).attr('height', H - top + 6).style('fill', 'var(--color-bad)').style('opacity', 0.1);
+  const step = W < 700 ? 2 : 1;
+  for (let y = X0; y <= X1; y += step) {
+    s.append('line').attr('x1', x(y)).attr('x2', x(y)).attr('y1', top - 6).attr('y2', H).style('stroke', 'var(--cds-chart-grid)');
+    s.append('text').attr('class', 'm').attr('x', x(y)).attr('y', 12).attr('text-anchor', 'middle').text(y === X1 ? `${y}+` : y);
+  }
+  const now = new Date(), tn = now.getUTCFullYear() + now.getUTCMonth() / 12;
+  s.append('line').attr('x1', x(tn)).attr('x2', x(tn)).attr('y1', top - 8).attr('y2', H).style('stroke', 'var(--color-fg)').attr('stroke-width', 1.5);
+  s.append('text').attr('class', 'm').attr('x', x(tn) + 4).attr('y', top - 10).text('今天');
+  const tt = aid.tip(el);
+  rows.forEach((r, i) => {
+    const y = top + i * rowH, a = +r.start, b = Math.min(+r.end + 1, X1), g = s.append('g');
+    g.append('text').attr('x', 0).attr('y', y + 16).attr('font-size', 12).text(lab(r));
+    g.append('rect').attr('x', x(a)).attr('width', Math.max(3, x(b) - x(a))).attr('y', y + 5).attr('height', 16).attr('rx', 3)
+      .style('fill', aidKC(r.kind)).style('opacity', aidNum(r.amount) ? 0.85 : 0.4)
+      .on('pointermove', (ev) => tt.show(ev, `${lab(r)}：${aidNum(r.amount) ? aid.fmt(+r.amount) + ' 亿美元' : '金额未披露'}`, `${r.kind}，${r.start}–${r.end}；${r.note}`))
+      .on('pointerleave', () => tt.hide());
+    const tx = g.append('text').attr('x', x(b) + 6).attr('y', y + 17).attr('font-size', 11);
+    if (aidNum(r.amount)) tx.attr('data-source', 'contracts').attr('data-field', 'amount').attr('data-where', 'id=' + r.id).text(aid.fmt(+r.amount));
+    else tx.attr('class', 'm').text('未披露');
+    if (+r.end + 1 > X1) g.append('text').attr('class', 'm').attr('x', W).attr('y', y + 17).attr('text-anchor', 'end').text('至 ' + r.end);
+  });
+});
+
+/* OpenAI yearly free cash flow */
+dash.draw('burn-chart', (el) => {
+  const d = dash.data('years');
+  if (!aid.status(el, d)) return;
+  const rows = d.data;
+  const W = Math.max(260, el.clientWidth || 360), H = 220, top = 22, bot = 24;
+  const s = aid.svg(el, W, H, 'OpenAI 2026 到 2030 年每年自由现金流，亿美元');
+  const x = d3.scaleBand().domain(rows.map((r) => String(r.year))).range([8, W - 8]).padding(0.3);
+  const vals = rows.map((r) => +r.openai_fcf);
+  const y = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))]).nice().range([H - bot, top]);
+  s.append('line').attr('x1', 0).attr('x2', W).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+  const tt = aid.tip(el);
+  rows.forEach((r) => {
+    const v = +r.openai_fcf, xx = x(String(r.year)), neg = v < 0;
+    s.append('rect').attr('x', xx).attr('width', x.bandwidth()).attr('y', neg ? y(0) : y(v)).attr('height', Math.max(2, Math.abs(y(v) - y(0)))).attr('rx', 3)
+      .style('fill', neg ? 'var(--color-bad)' : 'var(--color-ok)')
+      .on('pointermove', (ev) => tt.show(ev, `${r.year} 年：${aid.fmt(v)} 亿美元`, r.note || (neg ? '烧钱' : '转正')))
+      .on('pointerleave', () => tt.hide());
+    s.append('text').attr('x', xx + x.bandwidth() / 2).attr('y', neg ? y(v) + 14 : y(v) - 5).attr('text-anchor', 'middle').attr('font-size', 11)
+      .attr('data-source', 'years').attr('data-field', 'openai_fcf').attr('data-where', 'year=' + r.year).text(aid.fmt(v));
+    s.append('text').attr('class', 'm').attr('x', xx + x.bandwidth() / 2).attr('y', neg ? y(0) - 6 : H - 6).attr('text-anchor', 'middle').text(r.year);
+  });
+});
+
+/* debt maturities by year */
+dash.draw('due-chart', (el) => {
+  const d = dash.data('years'), t = dash.data('due_by_year');
+  if (!aid.status(el, d)) return;
+  const rows = d.data, totals = t.status === 'ok' && Array.isArray(t.data) ? t.data : [];
+  const keys = [['coreweave_due', 'CoreWeave', 0], ['oracle_due', '甲骨文', 1], ['softbank_due', '软银', 2]];
+  const W = Math.max(260, el.clientWidth || 360), H = 220, top = 22, bot = 24;
+  const s = aid.svg(el, W, H, '2026 到 2030 年每年到期的债务，亿美元');
+  const x = d3.scaleBand().domain(rows.map((r) => String(r.year))).range([8, W - 8]).padding(0.3);
+  const sum = (r) => d3.sum(keys, ([k]) => +r[k] || 0);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, sum) || 1]).nice().range([H - bot, top]);
+  s.append('line').attr('x1', 0).attr('x2', W).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+  const tt = aid.tip(el);
+  rows.forEach((r) => {
+    const xx = x(String(r.year));
+    let acc = 0;
+    keys.forEach(([k, name, ci]) => {
+      const v = +r[k] || 0;
+      if (!v) return;
+      s.append('rect').attr('x', xx).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(1, y(acc) - y(acc + v)))
+        .style('fill', dash.colors[ci])
+        .on('pointermove', (ev) => tt.show(ev, `${r.year} 年 ${name}：${aid.fmt(v)} 亿美元`, r.note || ''))
+        .on('pointerleave', () => tt.hide());
+      acc += v;
+    });
+    const tr = totals.find((q) => String(q.year) === String(r.year));
+    const lt = s.append('text').attr('x', xx + x.bandwidth() / 2).attr('y', y(acc) - 5).attr('text-anchor', 'middle').attr('font-size', 11);
+    if (tr && tr.total > 0) lt.attr('data-source', 'due_by_year').attr('data-field', 'total').attr('data-where', 'year=' + r.year).text(aid.fmt(tr.total));
+    else lt.attr('class', 'm').text('未查到');
+    s.append('text').attr('class', 'm').attr('x', xx + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(r.year);
+  });
+});
+
+/* nasdaq contribution */
+dash.draw('ndx-chart', (el) => {
+  const d = dash.data('ndx'), c = dash.data('ndx_contrib');
+  if (!aid.status(el, d)) return;
+  if (c.status !== 'ok' || !Array.isArray(c.data)) { el.textContent = '—'; return; }
+  const k = window.aidScn || 'heavy';
+  const rows = d.data.map((r) => ({ r, v: +((c.data.find((q) => q.company === r.company) || {})[k]) || 0 })).sort((a, b) => b.v - a.v);
+  const W = Math.max(300, el.clientWidth || 500), rowH = 40, H = rows.length * rowH + 6;
+  const s = aid.svg(el, W, H, '各成分股对纳指跌幅的拖累，单位百分点');
+  const lw = Math.min(W * 0.4, aid.labelWidth(s, rows.map((o) => o.r.company), 13) + 16);
+  const vw = aid.labelWidth(s, ['00.00 个百分点'], 12) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (o) => o.v) || 1]).range([0, W - lw - vw]);
+  const col = { '直接': 'var(--color-bad)', '连带': 'var(--color-warn)' };
+  const tt = aid.tip(el);
+  rows.forEach(({ r, v }, i) => {
+    const y = i * rowH + 4, g = s.append('g');
+    g.append('text').attr('x', 0).attr('y', y + 14).attr('font-size', 13).text(r.company);
+    g.append('text').attr('class', 'm').attr('x', 0).attr('y', y + 30)
+      .attr('data-source', 'ndx').attr('data-field', 'weight').attr('data-where', 'company=' + r.company).text(`权重 ${r.weight}%`);
+    g.append('rect').attr('x', lw).attr('y', y + 6).attr('height', 20).attr('rx', 3).attr('width', Math.max(2, x(v)))
+      .style('fill', col[r.group] || 'var(--cds-chart-muted)')
+      .on('pointermove', (ev) => tt.show(ev, `${r.company}：拖累 ${v.toFixed(2)} 个百分点`, `权重 ${r.weight}% × 假设跌幅 ${r[k]}%`))
+      .on('pointerleave', () => tt.hide());
+    g.append('text').attr('x', lw + Math.max(2, x(v)) + 8).attr('y', y + 20).attr('font-size', 12)
+      .attr('data-source', 'ndx_contrib').attr('data-field', k).attr('data-where', 'company=' + r.company).text(`${v.toFixed(2)} 个百分点`);
+  });
+});
+
+/* revenue ramp */
+dash.draw('ramp-chart', (el) => {
+  const d = dash.data('ramp');
+  if (d.status !== 'ok' || !Array.isArray(d.data)) { el.replaceChildren(); el.textContent = d.status === 'error' ? '这部分数据没有加载出来。' : '—'; return; }
+  const rows = d.data;
+  const W = Math.max(300, el.clientWidth || 500), rowH = 64, H = rows.length * rowH + 6;
+  const s = aid.svg(el, W, H, '现在的年收入与积压订单按时变现需要的年收入，亿美元');
+  const lw = aid.labelWidth(s, rows.map((r) => r.company), 13) + 16;
+  const vw = aid.labelWidth(s, ['0,000'], 12) + 14;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.now, r.need)) || 1]).range([0, W - lw - vw]);
+  const tt = aid.tip(el);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 4, g = s.append('g');
+    g.append('text').attr('x', 0).attr('y', y + 26).attr('font-size', 13).text(r.company);
+    [['now', 'var(--cds-chart-muted)', '现在的年收入'], ['need', dash.colors[0], '按时变现需要的年收入']].forEach(([f, c, nm], j) => {
+      const yy = y + 4 + j * 26, v = +r[f];
+      g.append('rect').attr('x', lw).attr('y', yy).attr('height', 20).attr('rx', 3).attr('width', Math.max(2, x(v))).style('fill', c)
+        .on('pointermove', (ev) => tt.show(ev, `${r.company} ${nm}：${aid.fmt(v)} 亿美元`, f === 'need' ? `约是现在的 ${(r.need / r.now).toFixed(2)} 倍` : ''))
+        .on('pointerleave', () => tt.hide());
+      g.append('text').attr('x', lw + Math.max(2, x(v)) + 8).attr('y', yy + 15).attr('font-size', 12)
+        .attr('data-source', 'ramp').attr('data-field', f).attr('data-where', 'company=' + r.company).text(aid.fmt(v));
+    });
+  });
+});
+
+/* fed cuts */
+dash.draw('fed-chart', (el) => {
+  const d = dash.data('fedcuts'), c = dash.data('fed_cut');
+  if (!aid.status(el, d)) return;
+  const cuts = c.status === 'ok' && Array.isArray(c.data) ? c.data : [];
+  const rows = d.data;
+  const W = Math.max(300, el.clientWidth || 500), rowH = 44, H = rows.length * rowH + 6;
+  const s = aid.svg(el, W, H, '历次危机美联储的降息幅度，以及现在降到零的空间');
+  const lw = Math.min(W * 0.45, aid.labelWidth(s, rows.map((r) => r.episode), 13) + 16);
+  const vw = aid.labelWidth(s, ['0.00 个点'], 12) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.start - +r.end) || 1]).range([0, W - lw - vw]);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 4, g = s.append('g'), cr = cuts.find((q) => q.episode === r.episode), v = cr ? +cr.cut : +r.start - +r.end;
+    const isNow = String(r.episode).startsWith('现在');
+    g.append('text').attr('x', 0).attr('y', y + 14).attr('font-size', 13).text(r.episode);
+    g.append('text').attr('class', 'm').attr('x', 0).attr('y', y + 30)
+      .attr('data-source', 'fedcuts').attr('data-field', 'start').attr('data-where', 'episode=' + r.episode).text(`${(+r.start).toFixed(2)}% → ${(+r.end).toFixed(2)}%`);
+    g.append('rect').attr('x', lw).attr('y', y + 6).attr('height', 20).attr('rx', 3).attr('width', Math.max(2, x(v)))
+      .style('fill', isNow ? 'var(--color-warn)' : dash.colors[0]).style('opacity', isNow ? 0.6 : 1);
+    const t = g.append('text').attr('x', lw + Math.max(2, x(v)) + 8).attr('y', y + 20).attr('font-size', 12).text(`${v.toFixed(2)} 个点`);
+    if (cr) t.attr('data-source', 'fed_cut').attr('data-field', 'cut').attr('data-where', 'episode=' + r.episode);
+  });
+});
+
+/* fair P/E */
+dash.draw('pe-chart', (el) => {
+  const d = dash.data('pe_scn'), c = dash.data('pe_out');
+  if (!aid.status(el, d)) return;
+  if (c.status !== 'ok' || !Array.isArray(c.data)) { el.textContent = '—'; return; }
+  const rows = c.data, cur = +d.data[0].current_pe;
+  const W = Math.max(300, el.clientWidth || 500), rowH = 40, top = 24, H = top + rows.length * rowH + 4;
+  const s = aid.svg(el, W, H, '不同风险溢价和增速下纳指的合理市盈率，与现在比较');
+  const lw = Math.min(W * 0.45, aid.labelWidth(s, rows.map((r) => r.name), 13) + 16);
+  const vw = aid.labelWidth(s, ['00.0 倍（−00%）'], 12) + 12;
+  const x = d3.scaleLinear().domain([0, Math.max(cur, d3.max(rows, (r) => r.pe)) * 1.05]).range([0, W - lw - vw]);
+  s.append('line').attr('x1', lw + x(cur)).attr('x2', lw + x(cur)).attr('y1', top - 4).attr('y2', H).style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2).attr('stroke-dasharray', '4 3');
+  s.append('text').attr('class', 'm').attr('x', lw + x(cur)).attr('y', 14).attr('text-anchor', 'middle')
+    .attr('data-source', 'pe_scn').attr('data-field', 'current_pe').attr('data-row', '0').text(`现在 ${cur} 倍`);
+  rows.forEach((r, i) => {
+    const y = top + i * rowH, g = s.append('g');
+    g.append('text').attr('x', 0).attr('y', y + 19).attr('font-size', 13).text(r.name);
+    g.append('rect').attr('x', lw).attr('y', y + 6).attr('height', 20).attr('rx', 3).attr('width', Math.max(2, x(r.pe)))
+      .style('fill', r.change < -30 ? 'var(--color-bad)' : r.change < -10 ? 'var(--color-warn)' : dash.colors[0]);
+    g.append('text').attr('x', lw + Math.max(2, x(r.pe)) + 8).attr('y', y + 20).attr('font-size', 12)
+      .attr('data-source', 'pe_out').attr('data-field', 'pe').attr('data-where', 'name=' + r.name)
+      .text(`${r.pe} 倍（${r.change > 0 ? '+' : r.change < 0 ? '−' : ''}${Math.abs(r.change)}%）`);
+  });
+});
+
+/* ⑦ Anthropic / OpenAI / Google revenue */
+aidOne('rv-ant', 'rev_kpi', aidRow('item', 'Anthropic 年化收入', 'value'));
+aidOne('rv-ant-q', 'rev_kpi', aidRow('item', 'Anthropic 按季度年化', 'value'));
+aidOne('rv-oai', 'rev_kpi', aidRow('item', 'OpenAI 年化收入', 'value'));
+aidOne('rv-oai-g', 'rev_kpi', aidRow('item', 'OpenAI 年化收入（总额口径）', 'value'));
+aidOne('rv-tgt', 'rev_kpi', aidRow('item', 'OpenAI 年底年化目标', 'value'));
+aidOne('rv-g', 'rev_kpi', aidRow('item', '谷歌三季度收入', 'value'), (v) => aid.fmt(v));
+aidOne('rv-gy', 'rev_kpi', aidRow('item', '谷歌三季度同比', 'value'));
+aidOne('rv-gc', 'rev_kpi', aidRow('item', '谷歌云三季度同比', 'value'));
+aidOne('rv-m', 'rev_kpi', aidRow('item', '微软季度收入', 'value'));
+aidOne('rv-my', 'rev_kpi', aidRow('item', '微软季度同比', 'value'));
+aidOne('rv-ma', 'rev_kpi', aidRow('item', 'Azure 同比', 'value'));
+aidOne('rv-a', 'rev_kpi', aidRow('item', '亚马逊三季度收入', 'value'), (v) => aid.fmt(v));
+aidOne('rv-ay', 'rev_kpi', aidRow('item', '亚马逊三季度同比', 'value'));
+aidOne('rv-aa', 'rev_kpi', aidRow('item', 'AWS 同比', 'value'));
+aidOne('rv-aad', 'rev_kpi', aidRow('item', '亚马逊广告同比', 'value'));
+aidOne('rv-share', 'rev_kpi', aidRow('item', 'ChatGPT 市场份额', 'value'));
+aidTable('revcmp-rows', 'rev_cmp', ['metric', 'anthropic', 'openai', 'google', 'microsoft', 'amazon']);
+aidTable('cloudq-rows', 'cloud_q', ['cloud', 'rev', 'yoy', 'opm', 'capex', 'fcf'], { num: ['rev', 'yoy', 'opm'] });
+aidTable('oscn-rows', 'oracle_scn', ['scenario', 'need', 'who', 'result'], { pill: { need: { '需要': 'ok', '不相关': 'warn', '不需要': 'bad' } } });
+
+const aidCo = { Anthropic: 0, OpenAI: 1, '谷歌': 2, '微软': 3, '亚马逊': 4 };
+
+dash.draw('yoy-chart', (el) => {
+  const rows = [
+    ['Anthropic', 1127, 0, '招股书'], ['OpenAI', 190, 1, '彭博：三季度收入约是去年同期的三倍'],
+    ['谷歌云', 103, 2, '财报'], ['谷歌整体', 25, 2, '财报'], ['谷歌搜索', 12, 2, '财报'], ['YouTube 广告', 9, 2, '财报'],
+    ['Azure', 48, 3, '财报'], ['微软整体', 19, 3, '财报'], ['AWS', 39, 4, '财报'], ['亚马逊整体', 12, 4, '财报'], ['亚马逊广告', 11, 4, '财报']
+  ];
+  const W = Math.max(300, el.clientWidth || 500), rowH = 30, H = rows.length * rowH + 4;
+  const s = aid.svg(el, W, H, '最新一季同比增速比较，对数刻度');
+  const lw = aid.labelWidth(s, rows.map((r) => r[0]), 13) + 14, vw = aid.labelWidth(s, ['+0,000%'], 12) + 12;
+  const x = d3.scaleLog().domain([5, 1500]).range([0, W - lw - vw]);
+  rows.forEach(([n, v, c, src], i) => {
+    const y = i * rowH + 4;
+    s.append('text').attr('x', 0).attr('y', y + 15).attr('font-size', 13).text(n);
+    s.append('rect').attr('x', lw).attr('y', y + 2).attr('height', 18).attr('rx', 3).attr('width', Math.max(2, x(v))).style('fill', dash.colors[c]);
+    const t = s.append('text').attr('x', lw + x(v) + 8).attr('y', y + 15).attr('font-size', 12).text('+' + aid.fmt(v) + '%');
+    if (n === 'Anthropic') t.attr('data-source', 'rev_kpi').attr('data-field', 'value').attr('data-where', 'item=Anthropic 三季度同比');
+    if (n === '谷歌云') t.attr('data-source', 'rev_kpi').attr('data-field', 'value').attr('data-where', 'item=谷歌云三季度同比');
+    if (n === 'Azure') t.attr('data-source', 'rev_kpi').attr('data-field', 'value').attr('data-where', 'item=Azure 同比');
+    if (n === 'AWS') t.attr('data-source', 'rev_kpi').attr('data-field', 'value').attr('data-where', 'item=AWS 同比');
+    if (n === '谷歌整体') t.attr('data-source', 'rev_kpi').attr('data-field', 'value').attr('data-where', 'item=谷歌三季度同比');
+  });
+});
+
+dash.draw('revpath-chart', (el) => {
+  const d = dash.data('rev_path');
+  if (!aid.status(el, d)) return;
+  const rows = d.data, years = [...new Set(rows.map((r) => r.year))];
+  const W = Math.max(300, el.clientWidth || 500), barH = 18, grpH = barH * 2 + 22, H = years.length * grpH + 4;
+  const s = aid.svg(el, W, H, 'Anthropic 与 OpenAI 各年全年收入：实际、计划和预测，亿美元');
+  const lw = aid.labelWidth(s, ['2030 年'], 13) + 14, vw = aid.labelWidth(s, ['0,000（未披露）'], 12) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(+r.hi || 0, +r.value || 0)) || 1]).range([0, W - lw - vw]);
+  const tt = aid.tip(el);
+  years.forEach((yr, i) => {
+    const y0 = i * grpH + 4, g = s.append('g');
+    g.append('text').attr('x', 0).attr('y', y0 + barH + 4).attr('font-size', 13).text(yr + ' 年');
+    ['Anthropic', 'OpenAI'].forEach((co, j) => {
+      const r = rows.find((q) => q.year === yr && q.company === co); if (!r) return;
+      const yy = y0 + j * (barH + 2);
+      if (!aidNum(r.value)) { g.append('text').attr('class', 'm').attr('x', lw + 4).attr('y', yy + 13).text(co + '：未披露'); return; }
+      const v = +r.value;
+      g.append('rect').attr('x', lw).attr('y', yy).attr('height', barH).attr('rx', 3).attr('width', Math.max(2, x(v)))
+        .style('fill', dash.colors[aidCo[co]]).style('opacity', r.kind === '实际' ? 1 : 0.7)
+        .on('pointermove', (ev) => tt.show(ev, `${yr} 年 ${co}：${aid.fmt(v)} 亿美元（${r.kind}）`, r.source || ''))
+        .on('pointerleave', () => tt.hide());
+      if (aidNum(r.lo) && aidNum(r.hi)) {
+        g.append('line').attr('x1', lw + x(+r.lo)).attr('x2', lw + x(+r.hi)).attr('y1', yy + barH / 2).attr('y2', yy + barH / 2).style('stroke', 'var(--color-fg)').attr('stroke-width', 1.5);
+        [r.lo, r.hi].forEach((b) => g.append('line').attr('x1', lw + x(+b)).attr('x2', lw + x(+b)).attr('y1', yy + 4).attr('y2', yy + barH - 4).style('stroke', 'var(--color-fg)').attr('stroke-width', 1.5));
+      }
+      const end = Math.max(x(v), aidNum(r.hi) ? x(+r.hi) : 0);
+      g.append('text').attr('x', lw + Math.max(2, end) + 8).attr('y', yy + 13).attr('font-size', 12)
+        .attr('data-source', 'rev_path').attr('data-field', 'value').attr('data-where', `year=${yr},company=${co}`)
+        .text(`${aid.fmt(v)}（${r.kind}）`);
+    });
+  });
+});
+
+dash.draw('mix-chart', (el) => {
+  const d = dash.data('rev_mix');
+  if (!aid.status(el, d)) return;
+  const groups = d3.groups(d.data, (r) => r.company);
+  const W = Math.max(300, el.clientWidth || 500), narrow = W < 520;
+  const H = groups.reduce((a, [, v]) => a + 52 + v.length * 20 + 14 + (narrow ? 16 : 0), 0);
+  const s = aid.svg(el, W, H, '五家公司的收入构成比例');
+  const tt = aid.tip(el);
+  let y = 0;
+  groups.forEach(([co, parts]) => {
+    const tot = d3.sum(parts, (p) => +p.value), x = d3.scaleLinear().domain([0, tot]).range([0, W]);
+    const g = s.append('g'), base = dash.colors[aidCo[co]];
+    g.append('text').attr('x', 0).attr('y', y + 14).attr('font-size', 13).attr('font-weight', 600).text(co);
+    g.append('text').attr('class', 'm').attr('x', narrow ? 0 : W).attr('y', y + (narrow ? 30 : 14)).attr('text-anchor', narrow ? 'start' : 'end').text(parts[0].basis);
+    if (narrow) y += 16;
+    let acc = 0;
+    parts.forEach((p, k) => {
+      const v = +p.value, op = [1, 0.72, 0.5, 0.34, 0.22][k] || 0.2;
+      g.append('rect').attr('x', x(acc)).attr('y', y + 22).attr('width', Math.max(1, x(v) - 2)).attr('height', 22).attr('rx', 3).style('fill', base).style('opacity', op)
+        .on('pointermove', (ev) => tt.show(ev, `${co} · ${p.part}`, `${aid.fmt(v)} 亿美元，占 ${Math.round(v / tot * 100)}%`)).on('pointerleave', () => tt.hide());
+      const ly = y + 52 + k * 20 + 12;
+      g.append('rect').attr('x', 0).attr('y', ly - 10).attr('width', 12).attr('height', 12).attr('rx', 3).style('fill', base).style('opacity', op);
+      g.append('text').attr('x', 18).attr('y', ly).attr('font-size', 12)
+        .attr('data-source', 'rev_mix').attr('data-field', 'value').attr('data-where', `company=${co},part=${p.part}`)
+        .text(`${p.part}：${aid.fmt(v)} 亿，${Math.round(v / tot * 100)}%`);
+      acc += v;
+    });
+    y += 52 + parts.length * 20 + 14;
+  });
+});
+
+dash.draw('cloud-chart', (el) => {
+  const d = dash.data('cloud_bk');
+  if (!aid.status(el, d)) return;
+  const groups = d3.groups(d.data, (r) => r.cloud);
+  const W = Math.max(300, el.clientWidth || 500), rowH = 54, H = groups.length * rowH + 4;
+  const s = aid.svg(el, W, H, '三朵云的积压订单中来自 Anthropic 和 OpenAI 的部分');
+  const tt = aid.tip(el);
+  const lw = aid.labelWidth(s, groups.map((g) => g[0]), 13) + 14, vw = aid.labelWidth(s, ['0,000'], 12) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(groups, ([, v]) => d3.sum(v, (r) => +r.value)) || 1]).range([0, W - lw - vw]);
+  const col = (p) => p === 'Anthropic' ? dash.colors[0] : p === 'OpenAI' ? dash.colors[1] : 'var(--cds-chart-muted)';
+  groups.forEach(([cl, parts], i) => {
+    const y = i * rowH + 4, tot = d3.sum(parts, (r) => +r.value);
+    s.append('text').attr('x', 0).attr('y', y + 17).attr('font-size', 13).text(cl);
+    let acc = 0;
+    parts.forEach((p) => {
+      const v = +p.value;
+      s.append('rect').attr('x', lw + x(acc)).attr('y', y + 4).attr('height', 20).attr('width', Math.max(1, x(v) - 2)).attr('rx', 3).style('fill', col(p.part))
+        .on('pointermove', (ev) => tt.show(ev, `${cl} · ${p.part}：${aid.fmt(v)} 亿`, p.note)).on('pointerleave', () => tt.hide());
+      acc += v;
+    });
+    s.append('text').attr('x', lw + x(tot) + 8).attr('y', y + 18).attr('font-size', 12).text(aid.fmt(tot));
+    const ai = parts.filter((p) => p.part !== '其他客户');
+    s.append('text').attr('class', 'm').attr('x', lw).attr('y', y + 42)
+      .attr('data-source', 'cloud_bk').attr('data-field', 'value').attr('data-where', `cloud=${cl}`)
+      .text(ai.map((p) => `${p.part} ${aid.fmt(+p.value)} 亿，约 ${Math.round(+p.value / tot * 100)}%`).join('；'));
+  });
+});
+
+dash.draw('ads-chart', (el) => {
+  const d = dash.data('oai_ads');
+  if (!aid.status(el, d)) return;
+  const rows = d.data, W = Math.max(300, el.clientWidth || 500), rowH = 30, H = rows.length * rowH + 4;
+  const s = aid.svg(el, W, H, 'OpenAI 计划的广告收入，2026 到 2030 年，亿美元');
+  const lw = aid.labelWidth(s, ['2030 年'], 13) + 14, vw = aid.labelWidth(s, ['0,000'], 12) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.value) || 1]).range([0, W - lw - vw]);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 4, v = +r.value;
+    s.append('text').attr('x', 0).attr('y', y + 15).attr('font-size', 13).text(r.year + ' 年');
+    s.append('rect').attr('x', lw).attr('y', y + 2).attr('height', 18).attr('rx', 3).attr('width', Math.max(2, x(v))).style('fill', dash.colors[1]).style('opacity', i === 0 ? 1 : 0.7);
+    s.append('text').attr('x', lw + Math.max(2, x(v)) + 8).attr('y', y + 15).attr('font-size', 12)
+      .attr('data-source', 'oai_ads').attr('data-field', 'value').attr('data-where', 'year=' + r.year).text(aid.fmt(v));
+  });
+});
+
+/* ⑧ quarterly projection */
+function aidProject(base, lastG, mode, g) {
+  const out = []; let v = base, gg = lastG;
+  for (let k = 0; k < 5; k++) {
+    if (mode === 'halve') { gg = gg / 2; v = v * (1 + gg); } else { v = v * (1 + g); }
+    out.push(v);
+  }
+  return out; // 26Q4, 27Q1..27Q4
+}
+const aidSum27 = (p) => p[1] + p[2] + p[3] + p[4];
+function aidNeedG(base, target) {
+  let lo = -0.5, hi = 2;
+  for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (aidSum27(aidProject(base, 0, 'flat', m)) < target) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+dash.calc('q_proj', {
+  inputs: ['q_rev', 'q_target'],
+  description: '每家公司：最近一季环比；三种增速假设下 2027 年全年收入（亿美元）；达到 2027 年目标需要的每季环比增速（%）。',
+  fn: (q, t) => ['Anthropic', 'OpenAI'].map((co) => {
+    const rs = q.filter((r) => r.company === co).sort((a, b) => a.i - b.i);
+    const base = +rs[rs.length - 1].value, prev = +rs[rs.length - 2].value, lastG = base / prev - 1;
+    const target = +((t.find((r) => r.company === co) || {}).target);
+    const need = aidNeedG(base, target);
+    return {
+      company: co, last: Math.round(lastG * 100) + '%', target: aid.fmt(target),
+      halve: aid.fmt(Math.round(aidSum27(aidProject(base, lastG, 'halve')))),
+      flat15: aid.fmt(Math.round(aidSum27(aidProject(base, 0, 'flat', 0.15)))),
+      need: '+' + Math.round(need * 100) + '%',
+      _lastG: lastG, _need: need, _base: base
+    };
+  })
+});
+aidTable('qproj-rows', 'q_proj', ['company', 'last', 'target', 'halve', 'flat15', 'need']);
+
+window.aidQScn = 'halve';
+document.querySelectorAll('#q-scn').forEach((s) => { window.aidQScn = s.value || 'halve'; s.addEventListener('change', () => { window.aidQScn = s.value; dash.draw('q-chart'); }); });
+dash.draw('q-chart', (el) => {
+  const d = dash.data('q_rev'), p = dash.data('q_proj');
+  if (!aid.status(el, d)) return;
+  const proj = p.status === 'ok' && Array.isArray(p.data) ? p.data : [];
+  const mode = window.aidQScn || 'halve';
+  const labels = ['25Q1', '25Q2', '25Q3', '25Q4', '26Q1', '26Q2', '26Q3', '26Q4', '27Q1', '27Q2', '27Q3', '27Q4'];
+  const series = ['Anthropic', 'OpenAI'].map((co) => {
+    const act = d.data.filter((r) => r.company === co).sort((a, b) => a.i - b.i).map((r) => ({ q: r.q, v: +r.value, basis: r.basis }));
+    const pr = proj.find((r) => r.company === co);
+    let fut = [];
+    if (pr) fut = mode === 'halve' ? aidProject(pr._base, pr._lastG, 'halve') : aidProject(pr._base, 0, 'flat', mode === 'flat15' ? 0.15 : pr._need);
+    return { co, act, fut: fut.map((v, k) => ({ q: labels[7 + k], v })) };
+  });
+  const W = Math.max(300, el.clientWidth || 500), H = 300, m = { t: 16, r: 64, b: 28, l: 44 };
+  const s = aid.svg(el, W, H, '两家公司季度收入实际值和 2027 年推演，亿美元');
+  const x = d3.scalePoint().domain(labels).range([m.l, W - m.r]);
+  const maxV = d3.max(series, (sr) => d3.max([...sr.act, ...sr.fut], (o) => o.v)) || 1;
+  const y = d3.scaleLinear().domain([0, maxV * 1.08]).nice().range([H - m.b, m.t]);
+  y.ticks(5).forEach((t) => {
+    s.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
+    s.append('text').attr('class', 'm').attr('x', m.l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').text(aid.fmt(t));
+  });
+  const step = W < 520 ? 2 : 1;
+  labels.forEach((l, k) => { if (k % step === 0) s.append('text').attr('class', 'm').attr('x', x(l)).attr('y', H - 8).attr('text-anchor', 'middle').text(l); });
+  s.append('line').attr('x1', x('26Q3')).attr('x2', x('26Q3')).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+  s.append('text').attr('class', 'm').attr('x', x('26Q3') + 4).attr('y', m.t + 8).text('推演 →');
+  const line = d3.line().x((o) => x(o.q)).y((o) => y(o.v));
+  const tt = aid.tip(el);
+  series.forEach((sr) => {
+    const c = dash.colors[aidCo[sr.co]];
+    s.append('path').attr('d', line(sr.act)).style('fill', 'none').style('stroke', c).attr('stroke-width', 2.5);
+    const last = sr.act[sr.act.length - 1];
+    if (sr.fut.length) s.append('path').attr('d', line([last, ...sr.fut])).style('fill', 'none').style('stroke', c).attr('stroke-width', 2).attr('stroke-dasharray', '6 4');
+    sr.act.forEach((o) => s.append('circle').attr('cx', x(o.q)).attr('cy', y(o.v)).attr('r', 3.5).style('fill', o.basis === '推算' ? 'var(--color-panel)' : c).style('stroke', c).attr('stroke-width', 1.5)
+      .on('pointermove', (ev) => tt.show(ev, `${sr.co} ${o.q}：${aid.fmt(Math.round(o.v * 10) / 10)} 亿美元`, o.basis)).on('pointerleave', () => tt.hide()));
+    sr.fut.forEach((o) => s.append('circle').attr('cx', x(o.q)).attr('cy', y(o.v)).attr('r', 3).style('fill', 'var(--color-panel)').style('stroke', c).attr('stroke-width', 1.5)
+      .on('pointermove', (ev) => tt.show(ev, `${sr.co} ${o.q}（推演）：${aid.fmt(Math.round(o.v))} 亿美元`, '')).on('pointerleave', () => tt.hide()));
+    const end = sr.fut.length ? sr.fut[sr.fut.length - 1] : last;
+    s.append('text').attr('x', x(end.q) + 6).attr('y', y(end.v) + 4).attr('font-size', 12).style('fill', c).text(aid.fmt(Math.round(end.v)));
+  });
+});
+
+/* ⑨ Oracle -> Anthropic absorption */
+dash.calc('anth_cpy', {
+  inputs: ['anth_compute'],
+  description: '亚马逊、谷歌、微软三份算力承诺按合同年限平均到每年的金额之和（亿美元/年）。',
+  fn: (rows) => Math.round(d3.sum(rows.filter((r) => ['亚马逊', '谷歌', '微软'].includes(r.provider)), (r) => +r.amount / (+r.end - +r.start)))
+});
+aidOne('ac-sum', 'anth_cpy', (x) => x, (v) => aid.fmt(v));
+
+dash.draw('ac-chart', (el) => {
+  const d = dash.data('anth_compute'), o = dash.data('oracle_ref');
+  if (!aid.status(el, d)) return;
+  const ref = o.status === 'ok' ? +((o.data.find((r) => r.item === 'OpenAI 合同每年') || {}).value) : null;
+  const rows = d.data.map((r) => ({ name: r.provider, v: aidNum(r.amount) ? +r.amount / (+r.end - +r.start) : null, r }));
+  if (ref) rows.push({ name: '对照：甲骨文给 OpenAI', v: ref, ref: true });
+  const W = Math.max(300, el.clientWidth || 500), rowH = 40, H = rows.length * rowH + 4;
+  const s = aid.svg(el, W, H, 'Anthropic 各家算力承诺按每年平均，对照甲骨文给 OpenAI 的合同，亿美元每年');
+  const lw = Math.min(W * 0.42, aid.labelWidth(s, rows.map((r) => r.name), 13) + 14), vw = aid.labelWidth(s, ['000 亿/年'], 12) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v || 0) || 1]).range([0, W - lw - vw]);
+  const tt = aid.tip(el);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 4;
+    s.append('text').attr('x', 0).attr('y', y + 14).attr('font-size', 13).text(r.name);
+    if (r.r) s.append('text').attr('class', 'm').attr('x', 0).attr('y', y + 30).text(r.r.chip);
+    if (r.v == null) { s.append('text').attr('class', 'm').attr('x', lw + 4).attr('y', y + 18).text('金额未披露'); return; }
+    s.append('rect').attr('x', lw).attr('y', y + 4).attr('height', 20).attr('rx', 3).attr('width', Math.max(2, x(r.v)))
+      .style('fill', r.ref ? 'var(--cds-chart-muted)' : dash.colors[0])
+      .on('pointermove', (ev) => tt.show(ev, `${r.name}：约 ${Math.round(r.v)} 亿/年`, r.r ? `总额 ${aid.fmt(+r.r.amount)} 亿；${r.r.note}` : '3000 亿 ÷ 5 年')).on('pointerleave', () => tt.hide());
+    const t = s.append('text').attr('x', lw + Math.max(2, x(r.v)) + 8).attr('y', y + 18).attr('font-size', 12).text(Math.round(r.v) + ' 亿/年');
+    if (r.ref) t.attr('data-source', 'oracle_ref').attr('data-field', 'value').attr('data-where', 'item=OpenAI 合同每年');
+  });
+});
+
+function aidAbsorbDraw() { dash.draw('absorb-kpis'); }
+document.querySelectorAll('#ab-share,#ab-price').forEach((s) => s.addEventListener('change', aidAbsorbDraw));
+dash.draw('absorb-kpis', (el) => {
+  const o = dash.data('oracle_ref'), c = dash.data('anth_cpy');
+  el.replaceChildren();
+  if (o.status !== 'ok') { el.textContent = '—'; return; }
+  const v = (n) => +((o.data.find((r) => r.item === n) || {}).value);
+  const share = +((document.getElementById('ab-share') || {}).value || 0.5), price = +((document.getElementById('ab-price') || {}).value || 0.6);
+  const yearly = v('OpenAI 合同每年'), cpy = c.status === 'ok' ? +c.data : null;
+  const rec = yearly * share * price, lost = yearly - rec;
+  const spare = v('Anthropic 2028 年收入预测') * v('算力占收入比例（假设）') / 100 - (cpy || 0);
+  const tiles = [
+    ['甲骨文每年还能收回', Math.round(rec), '亿美元', `原合同每年 ${aid.fmt(yearly)} 亿`, rec / yearly >= 0.6 ? 'ok' : rec / yearly >= 0.35 ? 'warn' : 'bad'],
+    ['甲骨文每年少收', Math.round(lost), '亿美元', `少了 ${Math.round(lost / yearly * 100)}%`, lost / yearly <= 0.4 ? 'warn' : 'bad'],
+    ['相当于 Anthropic 现有算力承诺的', cpy ? (yearly * share * price / cpy).toFixed(1) : '—', '倍', `现有约 ${cpy ? aid.fmt(cpy) : '—'} 亿/年`, ''],
+    ['Anthropic 2028 年还能多花', Math.round(spare), '亿美元/年', '按收入 1950 亿、算力占 40% 假设', spare >= rec ? 'ok' : 'warn']
+  ];
+  tiles.forEach(([l, val, u, n, cls]) => {
+    const t = document.createElement('div'); t.className = 'aid-card aid-tile ' + cls;
+    t.innerHTML = `<span class="l"></span><span class="v"><span></span><small></small></span><span class="n"></span>`;
+    t.querySelector('.l').textContent = l; t.querySelector('.v span').textContent = typeof val === 'number' ? aid.fmt(val) : val;
+    t.querySelector('.v small').textContent = u; t.querySelector('.n').textContent = n;
+    el.appendChild(t);
+  });
+});
+</script>
+
+<script>dash._run();</script>
+
+</body></html>
