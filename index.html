@@ -3,96 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>美股四大核心研究 · 云端看板</title>
+<title>美股五层闭环决策驾驶舱</title>
 <style>
 :root{
-  --bg:#f4f6fa; --panel:#ffffff; --fg:#111827; --muted:#5b6475; --line:#e2e8f0;
-  --accent:#2563eb; --accent-bg:#eff6ff; --bad:#dc2626; --bad-bg:#fef2f2;
-  --warn:#d97706; --warn-bg:#fffbeb; --ok:#059669; --code:#f1f5f9;
+  --bg:#f3f6fb; --panel:#ffffff; --fg:#0f172a; --muted:#5b667a; --line:#e2e8f0;
+  --accent:#2563eb; --accent-bg:#eff6ff;
+  --bad:#dc2626; --bad-bg:#fef2f2; --bad-bd:#fecaca;
+  --warn:#d97706; --warn-bg:#fffbeb; --warn-bd:#fde68a;
+  --ok:#059669; --ok-bg:#ecfdf5; --ok-bd:#a7f3d0;
+  --code:#f1f5f9;
 }
 @media (prefers-color-scheme: dark){:root{
-  --bg:#0d1117; --panel:#161b22; --fg:#e6edf3; --muted:#8b949e; --line:#30363d;
-  --accent:#58a6ff; --accent-bg:#16243a; --bad:#f85149; --bad-bg:#2c1619;
-  --warn:#d29922; --warn-bg:#2a2212; --ok:#3fb950; --code:#21262d;
+  --bg:#0b0f17; --panel:#151b26; --fg:#e6edf3; --muted:#94a3b8; --line:#283244;
+  --accent:#60a5fa; --accent-bg:#172540;
+  --bad:#f87171; --bad-bg:#2d1519; --bad-bd:#5c232a;
+  --warn:#fbbf24; --warn-bg:#2b2110; --warn-bd:#594318;
+  --ok:#34d399; --ok-bg:#0f2922; --ok-bd:#1d5443;
+  --code:#1e2636;
 }}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Inter",sans-serif;line-height:1.6}
-.wrap{max-width:1160px;margin:0 auto;padding:24px 16px 64px}
-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:1.55rem;letter-spacing:-.01em}
-.sub{margin:4px 0 0;font-size:.86rem;color:var(--muted)}
-.badge-time{font-size:.8rem;padding:5px 10px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;margin-bottom:26px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
-.kpi .kl{font-size:.76rem;color:var(--muted)}
-.kpi .kv{font-size:1.45rem;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Inter",sans-serif;line-height:1.58}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 72px}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.sub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.top-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.time-pill{font-size:.78rem;padding:5px 11px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:600}
+.banner{border-radius:14px;padding:16px 18px;margin-bottom:20px;border:1.5px solid var(--warn-bd);background:var(--warn-bg)}
+.banner.ok{border-color:var(--ok-bd);background:var(--ok-bg)}
+.banner.bad{border-color:var(--bad-bd);background:var(--bad-bg)}
+.banner-tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.banner-title{font-size:1.15rem;font-weight:750;margin:3px 0 6px}
+.banner-desc{font-size:.9rem;margin:0;line-height:1.65}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:11px;margin-bottom:24px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.kpi .kl{font-size:.75rem;color:var(--muted);font-weight:600}
+.kpi .kv{font-size:1.4rem;font-weight:750;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .kpi.bad .kv{color:var(--bad)}
 .kpi.warn .kv{color:var(--warn)}
-.kpi .ks{font-size:.76rem;color:var(--muted)}
-h2{font-size:1.05rem;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:.15s}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.pill{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:600;margin-bottom:6px}
-.card h3{margin:0 0 6px;font-size:1.02rem}
-.metric{font-size:.8rem;font-weight:600;color:var(--warn);margin:0 0 6px}
-.card p{margin:0;font-size:.84rem;color:var(--muted)}
-.actions{display:flex;gap:8px;padding-top:10px;border-top:1px dashed var(--line)}
-.btn{font-size:.83rem;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none;cursor:pointer;font-weight:500}
+.kpi.ok .kv{color:var(--ok)}
+.kpi .ks{font-size:.75rem;color:var(--muted)}
+.layer{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.layer-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.layer-title{font-size:1.06rem;font-weight:700;margin:0;display:flex;align-items:center;gap:8px}
+.layer-num{font-size:.73rem;padding:2px 8px;border-radius:6px;background:var(--accent-bg);color:var(--accent);font-weight:700}
+.btn{font-size:.81rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:4px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(2px);display:none;justify-content:center;align-items:center;padding:14px;z-index:100}
+.btn:hover{opacity:.92}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:650;color:var(--muted);white-space:nowrap}
+tr.cur td{background:var(--accent-bg);font-weight:600}
+.tag{display:inline-block;font-size:.73rem;padding:2px 8px;border-radius:999px;font-weight:650;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+.tag.bad{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-bd)}
+.tag.warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:12px}
+.mini-card{border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:var(--bg)}
+.mini-card h4{margin:0 0 6px;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.mini-card .mv{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.mini-card p{margin:0;font-size:.8rem;color:var(--muted)}
+.scn-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.scn{flex:1;min-width:230px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:.82rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(2px);display:none;justify-content:center;align-items:center;padding:14px;z-index:100}
 .modal.open{display:flex}
-.reader{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:min(900px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
-.reader-head{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.reader-body{padding:18px 22px 32px;overflow-y:auto;font-size:.93rem;line-height:1.72}
-.reader-body h1{font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:0}
-.reader-body h2{font-size:1.12rem;color:var(--accent);margin:1.3em 0 .5em}
-.reader-body h3{font-size:1rem;margin:1.1em 0 .4em}
-.reader-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.84rem;display:block;overflow-x:auto}
-.reader-body th,.reader-body td{border:1px solid var(--line);padding:6px 9px;text-align:left}
-.reader-body th{background:var(--code)}
-.reader-body blockquote{margin:.8em 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--accent-bg);border-radius:0 8px 8px 0}
-.reader-body code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.86em}
-footer{margin-top:40px;font-size:.78rem;color:var(--muted);text-align:center}
+.reader{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:min(940px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.reader-head{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.reader-body{padding:18px 22px 32px;overflow-y:auto;font-size:.92rem;line-height:1.7}
+.reader-body h1,.reader-body h2{color:var(--accent)}
+.reader-body table{display:block;overflow-x:auto}
+footer{margin-top:32px;text-align:center;font-size:.78rem;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>📊 美股四大核心研究 · 云端看板</h1>
-      <p class="sub">纳指抄底与周期位置 · 半导体/AI 融资链 · 阶段性触底 6 指标 · 市场杠杆率（纯公开研究脱敏版）</p>
+      <h1>🧭 美股五层闭环决策驾驶舱</h1>
+      <p class="sub">战略周期罗盘 → 利率估值锚 → 半导体/AI 信用链 → 6+3 触底信号 → 分阶段攻防执行手册</p>
     </div>
-    <span class="badge-time">最新同步：2026-12-07 23:30</span>
+    <div class="top-btns">
+      <span class="time-pill" id="updTime"></span>
+      <button class="btn" onclick="openFullDoc()">📄 阅读完整总纲文档</button>
+    </div>
   </header>
 
+  <div id="banner" class="banner"></div>
   <section class="kpis" id="kpis"></section>
 
-  <h2>📈 交互式深度看板（支持手机 / 电脑直接操作图表）</h2>
-  <section class="grid" id="dashGrid"></section>
+  <!-- 第一层 -->
+  <section class="layer">
+    <div class="layer-head">
+      <h2 class="layer-title"><span class="layer-num">第一层</span> 大周期与四维杠杆定性（战略罗盘 · 决定顺风/逆风模式）</h2>
+      <a class="btn primary" id="linkCycle" href="#">打开《股市：纳指周期位置》完整交互图表 →</a>
+    </div>
+    <div class="grid3" id="layer1Cards"></div>
+  </section>
 
-  <h2>📄 四大核心研究报告（页内直接排版阅读）</h2>
-  <section class="grid" id="docGrid"></section>
+  <!-- 第二层 -->
+  <section class="layer">
+    <div class="layer-head">
+      <h2 class="layer-title"><span class="layer-num">第二层</span> 利率-估值锚与 QQQ 点位推演矩阵（Forward PE × EPS × 10Y ERP）</h2>
+      <span style="font-size:.8rem;color:var(--muted)">解决“跌到哪里才算便宜” · 利率 >5% 紧缩期严控单批上限</span>
+    </div>
+    <div class="tw"><table id="valTable"></table></div>
+  </section>
 
-  <footer>仅作公开市场数据与历史统计框架整理，不构成投资建议。</footer>
+  <!-- 第三层 -->
+  <section class="layer">
+    <div class="layer-head">
+      <h2 class="layer-title"><span class="layer-num">第三层</span> 半导体 / AI 融资链与板块轮动雷达（主矛盾与情景切换）</h2>
+      <a class="btn primary" id="linkAifin" href="#">打开《AI & 半导体融资链》专题深潜 →</a>
+    </div>
+    <div class="grid3" id="aiGrid"></div>
+    <div class="scn-bar" id="scnBar"></div>
+  </section>
+
+  <!-- 第四层 -->
+  <section class="layer">
+    <div class="layer-head">
+      <h2 class="layer-title"><span class="layer-num">第四层</span> 阶段性触底「6 左赔率 + 3 右胜率」实时亮灯计分板</h2>
+      <span style="font-size:.8rem;color:var(--muted)">左侧看恐慌与出清深度 · 右侧看期限退烧与硬衰退排雷</span>
+    </div>
+    <div class="grid2">
+      <div class="tw"><table id="leftSigTable"></table></div>
+      <div class="tw"><table id="rightSigTable"></table></div>
+    </div>
+  </section>
+
+  <!-- 第五层 -->
+  <section class="layer">
+    <div class="layer-head">
+      <h2 class="layer-title"><span class="layer-num">第五层</span> 全周期攻防操作手册 & 近期关键催化日历（买、卖、止盈、熔断闭环）</h2>
+      <span style="font-size:.8rem;color:var(--muted)">已废除紧缩期 -8% 机械买现货旧规，统一执行双轨触发与反弹减仓保护</span>
+    </div>
+    <div class="tw" style="margin-bottom:16px">
+      <table>
+        <thead>
+          <tr><th>阶段</th><th>解锁触发条件</th><th>风险仓位上限</th><th>标准入场动作</th><th>买后止盈 / 备兑 / 防二次探底闭环</th></tr>
+        </thead>
+        <tbody id="playbookRows"></tbody>
+      </table>
+    </div>
+    <div class="tw"><table id="eventTable"></table></div>
+  </section>
+
+  <footer>仅作量化周期信号与预设规则框架跟踪，不构成个性化投资建议。</footer>
 </div>
 
 <div class="modal" id="modal">
   <div class="reader">
     <div class="reader-head">
-      <strong id="mTitle"></strong>
-      <button class="btn primary" id="mClose">关闭</button>
+      <strong>美股五层闭环决策总纲</strong>
+      <button class="btn primary" onclick="document.getElementById('modal').classList.remove('open')">关闭</button>
     </div>
     <div class="reader-body" id="mBody"></div>
   </div>
 </div>
 
-<script id="site-data" type="application/json">{"updated": "2026-12-07 23:30", "kpis": [{"label": "QQQ 实时 / 距高点", "val": "646.31", "sub": "-14.92%（^NDX -15.02%）", "tone": "warn"}, {"label": "纳指周期综合分", "val": "-25.2%", "sub": "中性偏冷（过冷线 -30%）· CAPE 38.0", "tone": "neutral"}, {"label": "AI 信用警报（ORCL CDS）", "val": "385 bp", "sub": "创历史新高 · CRWV 1200–1530bp", "tone": "bad"}, {"label": "阶段性触底清单", "val": "0 / 6", "sub": "VIX 22.49 · DFII10 2.95% · HYG 预警", "tone": "warn"}, {"label": "FINRA 杠杆 / GDP", "val": "~4.4%", "sub": "历史 99 分位 · Z.1 券商融资 +46.6%", "tone": "bad"}], "dashboards": [{"id": "cycle", "file": "cycle.html", "tag": "支柱一 · 周期位置", "title": "股市：纳指周期位置", "metric": "综合分 -25.2% · CAPE 38.0", "desc": "1971–2026 纳指长期冷热度评分、CAPE 分位，以及美联储 Z.1 券商融资与居民持股杠杆图表。"}, {"id": "dip8", "file": "dip8.html", "tag": "支柱一 · 抄底研究", "title": "股市：纳指 8% 抄底研究", "metric": "QQQ 646.31 (-14.92%) · VIX 22.49", "desc": "跌满 8% 后分档阶梯计算器、2005 年以来逐轮历史复盘、反弹概率与 13 项底部信号表。"}, {"id": "ai-fin", "file": "ai-financing.html", "tag": "支柱二 · 半导体/AI 融资链", "title": "AI & 半导体融资链仪表盘", "metric": "ORCL 5Y CDS 385bp · CRWV 1200–1530bp", "desc": "CoreWeave / 甲骨文信用利差、四大云厂商 Capex 与现金流缺口、私募信贷 BDC 赎回监控。"}], "docs": [{"id": "core", "tag": "总纲", "title": "股市四大核心研究总纲", "desc": "纳指抄底/周期、半导体 AI 融资链、6 指标触底清单、美股杠杆率四维框架实时汇总。", "content": "# 股市四大核心研究总纲（精简强化版）\n\n> 更新日期：2026-12-07 22:55（北京时间，含周一美股盘中实时行情 ）  \n> 说明：已物理清理所有过时或证伪的支线回测（高频涨跌阈值、月末再平衡、开源 skill 降级版、候选 P / RSI_VIX 审计、DRAM 旧方案等）。后续大势研究**严格围绕以下四大核心支柱**持续拉取 OpenD / 实时数据更新。\n\n---\n\n## 支柱一：纳指研究（抄底研究 + 周期位置）\n\n### 1. 股市：纳指周期位置\n- **核心入口**：\n  - 交互看板：`Claude_Archive/3_artifacts/股市：纳指周期位置/本地查看.html`\n  - 原始方法论纪要：`Claude_Archive/置顶对话_纳指周期位置分析.md`\n- **分析框架（三层定位法）**：\n  1. **慢变量定状态**：区分「冲击型急跌（如 2025-04）」与「紧缩/衰退型熊市（如 2022）」；叠加 Shiller CAPE 与长期趋势冷热度评分（低于 `-30%` 进入过冷区）。\n  2. **快变量定赔率**：VIX、AAII 情绪、宽度极值等快变量决定当下赔率是否向买方倾斜。\n  3. **反转信号定胜率**：VIX 期限结构恢复正常、市场宽度冲刺、高收益债利差收敛。\n\n### 2. 股市_纳指抄底研究\n- **核心入口**：\n  - 交互看板：`股市/纳指抄底_Claude文档恢复/纳指8%抄底研究_本地查看.html`（含买卖阶梯计算器、2005 以来逐轮复盘、13 项底部信号表）\n  - 数据与摘要：`股市/纳指抄底_Claude文档恢复/股市_纳指抄底研究_数据与摘要(2026-11-20).md`\n  - 20% 相似度研究：`股市/纳指抄底_Claude文档恢复/纳指跌满20%_和历史哪几次最像.md`\n  - 15%/20% 底层汇总：`股市/纳指抄底_Claude文档恢复/纳指15_20_抄底_数据汇总.txt`、`纳指跌满15%之后_页面代码.html`\n  - 刷新计算脚本与历史库：`股市/results/执行版/`、`股市/results/涨跌规律/`、`股市/data/`\n- **最新实时状态（2026-12-07 22:45）**：\n  - 本轮高点 QQQ `759.66` / ^NDX `31,224.47`（10-06），前低 QQQ `608.45`（11-20）；12-07 盘中 QQQ **`646.31`**（距高点 **`-14.92%`**）、^NDX **`26,533.23`**（**`-15.02%`**）、^IXIC **`23,910.03`**。\n  - **周期综合分**：`2026-12` 已降至 **`-25.2%`**（基线修正后 **`-20.1%`**，CAPE ~**`38.0`**），仍为「中性」但距 `-30%` 过冷线仅剩 4.8 个百分点。\n  - **统计红线**：单日 QQQ 涨 `>6%` 后历史 5 轮大跌首涨 **100% 回踩**（中位 `-7.8%`）；未收盘站稳颈线的双底 **73%（8/11）跌破前低**；形态像 2025，大背景更近 2022。\n\n---\n\n## 支柱二：半导体与 AI 融资链条研究\n\n- **核心入口**：\n  - 交互仪表盘：`Claude_Archive/3_artifacts/AI 融资链仪表盘.html`\n  - 循环融资结构图：`股市/纳指抄底_Claude文档恢复/images/AI循环融资图解.png`\n  - 宏观情景与推演：`股市/_claude记忆/market-outlook-2026-12-06.md`\n- **核心产业逻辑**：\n  1. **需求真实，但回报滞后**：终端 AI 收入（~$100–200B）远落后于资本开支（2026 约 `$820B`，2027 预计 `$1.1–1.3T`）。\n  2. **风险传导在边缘债务链**：高杠杆集中于 **Neoclouds（CoreWeave）、甲骨文（Oracle）及 OpenAI 算力承诺链**；现金流充沛的巨头可通过削减 Capex 自救，硬件/算力供应商（NVDA/AVGO/MU）承压更重。\n- **三大情景权重**：B 资本开支消化 + 边缘出清（**50%**，QQQ 530–580 → 460–530，2027 下半年见底）/ A 软着陆（**20%**）/ C 衰退信用传染（**25%**，340–420）。\n- **最新实时状态（2026-12-07）**：\n  - **信用警报升级**：**甲骨文 5Y CDS 创纪录飙至 `384.87bp`**（2031 债息 8.47%，长债破 8.9%，ORCL `$94.15` 创 3 月新低）；CoreWeave 5Y CDS `1,200–1,530bp`（CRWV `$46.43`）。\n  - **供应商 vs 巨头分化**：12-07 盘中 NVDA `$129.22`（-6.9%）、MU `$662.43`（-8.9%）、AVGO `$305.69`（-3.6%），而 GOOG 逆势 +1.1% 至 `$284.92`。\n\n---\n\n## 支柱三：阶段性触底指标研究（哪些指标满足才算阶段性触底）\n\n- **核心入口**：`股市/_claude记忆/qqq-put-plan-and-bottom-watch.md` · `qqq-bottom-watch` 技能\n- **6 项核心见底指标清单（截至 2026-12-07 22:45，当前 0/6 触发）**：\n\n| 频率 | 指标 | 阶段性见底 / 触底信号 | 最新读数 | 状态 |\n|---|---|---|---|---|\n| 每日 | **VIX / VXN** | **VIX ≥ 35** / **VXN ≥ 40** | VIX **22.49** / VXN **30.33**（12-04） | 未触发 |\n| 每日 | **10Y TIPS 实际利率（DFII10）** | 自 ~2.90% **明确掉头向下** | **2.95%**（12-03；10Y 名义 **5.02%**） | 未触发 |\n| 每周（五） | **$NDTH（纳指100 200日线上占比）** | **< 20%** | **48.51%**（12-04） | 未触发 |\n| 每周（五） | **HYG（高收益债 ETF）** | 随 AI 借款方明显下跌、利差见顶收敛 | **76.31**（距 52 周高点 **-5.92%**，紧贴 52 周低点 76.19） | **预警逼近** |\n| 每月 | **FINRA 融资余额 YoY** | **同比转负** | +22% YoY（10 月，距峰值 -3.6%） | 未触发 |\n| 每月 | **BofA FMS 基金经理现金比例** | **> 5%** | 3.6%（11 月，偏乐观区） | 未触发 |\n\n- **执行纪律**：第一批仅在 **`VIX 收盘 ≥ 35`** 考虑卖 1 张 QQQ ~580P（每批 1 张）；第二批须等 **FINRA 同比转负 + 信用见顶 + 美联储转向且无深度衰退（萨姆规则未触发）**。\n\n---\n\n## 支柱四：市场杠杆率研究（脆弱度与去杠杆进度）\n\n- **核心入口**：[美股杠杆率研究与跟踪.md](美股杠杆率研究与跟踪.md) · `股市：纳指周期位置/本地查看.html`（第三章《杠杆与资金》）\n- **核心四维读数（截至 2026-12-07）**：\n  1. **FINRA 融资余额（月频）**：10 月 **`$1.448T`**（+22% YoY，距 6 月峰值 `$1.502T` 仅 -3.6%）；**融资余额 / 名义 GDP 达 `~4.38%–4.4%`**（历史 99 分位，远超 2000 年 3.0% 和 2021 年 3.6%）。\n  2. **美联储 Z.1 券商融资与家庭持股（季频）**：2026-Q2 券商对客户融资同比 **`+46.6%`**（危险线 ≥ 30%），家庭直接持股占金融资产 **`34.0%`**（危险线 ≥ 21%）——**2026 Q3 Z.1 报告将于 `2026-12-10` 发布，届时直接刷新！**\n  3. **表外私募信贷（BDC）与信用杠杆**：Q3 未兑付赎回积压 `$8.2B`（7/10 限流，Blue Owl OTIC 仅兑付 12.8%）；ORCL CDS `385bp` / CRWV `1,200–1,530bp`。\n  4. **宏观主权债务约束**：全球债务 `>$365T`、美债净利息占 GDP `~3.2%`，制约危机时的政策托底空间。\n\n---\n\n## 近期关键数据与宏观日历\n- **`12-09`**：FOMC 议息（加息 25bp 定价 94%–100%）\n- **`12-10`**：美国 11 月 CPI（克利夫兰联储预估 3.73%）+ **美联储 2026 Q3 Z.1 杠杆率报告发布**\n- **`12-15 ~ 2-2`**：Anthropic 限售解禁\n- **12 月第 3 周**：**FINRA 11 月融资余额发布**\n- **2027 年 1 月末–2 月初**：四大云厂商 2027 Capex 指引"}, {"id": "leverage", "tag": "支柱四 · 杠杆率", "title": "美股杠杆率研究与跟踪", "desc": "FINRA 融资占 GDP ~4.4%（99 分位）、美联储 Z.1 券商融资 +46.6%、家庭持股 34.0% 与 BDC 信用杠杆。", "content": "# 美股杠杆率研究与跟踪（核心支柱四）\n\n> 更新日期：2026-12-07 22:55（北京时间）  \n> 核心定位：跟踪美股显性融资杠杆、居民持股集中度、表外私募信用杠杆与宏观债务约束，判断**“泡沫脆弱度（见顶风险）”**与**“杠杆出清进度（见底条件）”**。  \n> 关联看板：[股市：纳指周期位置](cycle.html)（第三章《杠杆与资金》） · [AI & 半导体融资链仪表盘](ai-financing.html)\n\n---\n\n## 一、 四层杠杆率核心仪表盘（截至 2026-12-07 最新披露）\n\n| 层级 | 核心指标 | 最新读数 | 危险/见底阈值 | 历史对比与当前状态 | 下次更新日历 |\n|---|---|---|---|---|---|\n| **1. 月频显性股市杠杆** | **FINRA 融资余额（名义）** | **$1.448T**（2026-10） | 见底信号：**YoY 转负** | 距 6 月历史峰值 `$1.502T` 仅 **-3.6%**，同比仍 **+22% YoY**，杠杆尚未实质去化 | **12 月第 3 周**（11 月数据） |\n| **1. 月频相对杠杆率** | **FINRA 融资余额 / 美国名义 GDP** | **~4.38%–4.4%**（峰值 ~4.5%） | 极度高危：**> 3.5%** | 处于历史 **99 分位**，大幅超越 2000 年（~3.0%）与 2021 年（~3.6%）峰值 | 同上（月度跟踪） |\n| **2. 季频券商融资增速** | **美联储 Z.1 券商对客户融资 YoY** (`BOGZ1FL663067003Q`) | **+46.6%**（2026-Q2，余额 `$742.3B`） | 危险线：**≥ 30%** | 连续两季突破 30% 危险线（Q1 +30.5% → Q2 +46.6%），历史上对应高回撤风险区 | **2026-12-10**（美东 12:00 发布 Q3） |\n| **2. 季频居民风险暴露** | **家庭直接持股 / 家庭金融资产** (`HNOCEA / TFAABSHNO`) | **34.0%**（2026-Q2） | 危险线：**≥ 21%** | 远超 21% 历史危险线，表明美国家庭资产负债表对股市下跌极度敏感 | **2026-12-10**（发布 Q3） |\n| **3. 表外/私募信用杠杆** | **非交易型 BDC 赎回 & AI 算力 CDS** | BDC Q3 积压 `$8.2B`（7/10 限流）；**ORCL CDS 385bp** / **CRWV 1200–1530bp** | ORCL CDS >400bp / HYG 破位 | **高危预警**：Blue Owl OTIC 仅兑付 12.8%，HYG 跌至 `76.31` 贴近 52 周低点 `76.19` | 每周（CDS/HYG）+ 季报（BDC） |\n| **4. 宏观主权杠杆约束** | **全球总债务 & 美国净利息 / GDP** | 全球 `>$365T`；美国净利息占 GDP **~3.2%** | 约束财政/央行救市空间 | 叠加 10Y 收益率 **5.02%**、DFII10 **2.95%**，一旦出事救市空间小于 2000/2008 | 季度跟踪 |\n\n---\n\n## 二、 杠杆率指标的核心研究逻辑\n\n### 1. 为什么杠杆率决定“跌多深”和“跌多久”？\n- **高杠杆放大下行弹性**：当 `FINRA 融资/GDP` 处于 4.4% 历史极值、券商融资同比增速超过 46%、家庭直接持股占比高达 34% 时，市场并不缺基本面触发点，缺的只是流动性收紧；一旦下跌触及保证金追缴（Margin Call）与私募信贷赎回线，会触发被动去杠杆螺旋。\n- **对比 2025-04 与 2022 的核心差异**：2025 年 4 月关税冲击前，美股杠杆虽高但冲击是“政策开关型”，迅速撤回后未触发持续去杠杆；而在当前 5% 利率 + 加息周期下，杠杆很难靠“政策反转”一键化解，大概率需要通过**时间与跌幅（情景 B / C）**把融资盘洗干净。\n\n### 2. 杠杆率如何接入“阶段性触底”判断？\n- **第一批（恐慌交易窗口）**：不强制等待 FINRA 同比转负，只看日频 **`VIX ≥ 35`** 捕捉急跌恐慌溢价（如卖 1 张 QQQ ~580P）。\n- **第二批（结构性大底确认）**：**必须看到显性杠杆实质出清**——即 **FINRA 融资余额同比转负（YoY < 0）** 或累计回撤达到熊市去杠杆区间（通常相对峰值回落 20%–35%+），配合信用利差（HYG / ORCL & CRWV CDS）见顶收敛，才算真正完成去杠杆出清。\n- **空窗期估算规则**：在官方 FINRA 月度数据公布前，可按美股总市值月度涨跌幅 × `0.8–1.0` 弹性系数预先估算当月融资余额变动。\n\n---\n\n## 三、 近期杠杆率更新日历与刷新动作\n\n1. **2026-12-10（本周四美东 12:00 / 北京时间 12-11 01:00）**：\n   - 美联储发布 **2026 Q3 Z.1 资金流量表**（`BOGZ1FL663067003Q`、`HNOCEA`、`TFAABSHNO`）。\n   - **刷新动作**：提取 Q3 最新值，同步写入 [股市：纳指周期位置/本地查看.html](cycle.html) 的 `leverage` 数据集及本报告表格。\n2. **2026 年 12 月第 3 周**：\n   - FINRA 公布 **2026 年 11 月融资余额**（检验 11-20 纳指暴跌近 20% 到底打掉了多少杠杆，是否跌破 `$1.40T`、同比增速从 `+22%` 降至多少）。\n3. **每周五收盘**：\n   - 核对 **HYG**（是否有效跌破 `76.19` 52 周低点）、**甲骨文 5Y CDS**（是否突破 `400bp` 警报线）与 **CoreWeave 债息/CDS**，判断表外 AI 信用杠杆是否向高收益债全面传染。"}, {"id": "bottom", "tag": "支柱三 · 触底指标", "title": "阶段性触底 6 指标清单与策略纪律", "desc": "VIX/VXN、10Y TIPS 实际利率、$NDTH、HYG、FINRA 融资 YoY、BofA FMS 现金比例实时对照。", "content": "Agreed in chat on 2026-11-29. This is the user's own plan; Claude only does research and never places orders.\n\n**Put-selling plan**\n- Trigger: VIX closes at or above 35. In this selloff VXN runs about 1.25–1.4× VIX, so VIX 35 ≈ VXN 44–45.\n- Then the user sells a QQQ put at about the 580 strike and accepts assignment.\n- Second tranche: QQQ in 460–530 (the leverage-cleanup zone), VIX ≥ 40, or FINRA margin debt turning negative YoY.\n- Backtest: on the first VIX close ≥ 35, a 1-month put 5% OTM won 84% (n=25) and an ATM put won 72%.\n- If the trigger comes as QQQ breaks the 608 low, history says the next low is a median 15% lower, about 517. The 580 put would then likely be assigned and be underwater about $6k per contract net of premium.\n\n**Bottom watchlist (from Gemini, adopted by the user — updated 2026-12-07)**\n\n| Frequency | Indicator | Signal | Latest (2026-12-07 / latest release) | Baseline (late Nov 2026) |\n|---|---|---|---|---|\n| Daily | VIX / VXN | VIX ≥ 35 / VXN ≥ 40 | **VIX 22.49** (12-07 intraday) / **VXN 30.33** (12-04 close) | VXN 33.3 (11-27); 45.2 (11-20) |\n| Daily | 10y TIPS real yield (FRED DFII10) | Turning clearly down from about 2.90% | **2.95%** (12-03 FRED; 10Y nominal 5.02% on 12-07) | 2.903% at 11-19 auction |\n| Weekly (Fri) | $NDTH (% of NDX stocks above 200-day MA) | Below 20% | **48.51%** (12-04 close) | — |\n| Weekly (Fri) | HYG | Starting to fall with AI borrowers | **76.31** (12-07 intraday; **−5.92%** off 52w high 81.11, hugging 52w low 76.19 — **warning**) | −2.7% below 1y high |\n| Monthly | FINRA margin debt YoY | Turns negative | **+22% YoY** (Oct $1.448T; Nov due 3rd week of Dec) | +22% YoY (−3.6% off June peak) |\n| Monthly | BofA FMS cash | Above 5% | **3.6%** (Nov survey; sell signal ≤4.0%) | 3.6% (Nov survey) |\n\n**Notes**\n- If FINRA data is not out yet, Claude estimates it from the month's market move. Margin debt roughly tracks US market cap, with elasticity of about 0.8–1.0.\n- Other context: QQQ peaked at 759.7 on 2026-10-06. The low was 608.5 on 11-20.\n- Scheduled task `qqq-bottom-watch` produces the reminders.\n\n**Why:** The user asked Claude to remember the plan and remind them from time to time.\n\n**How to apply:** Use the plan when the user asks about selling puts or about the bottom. Compare against these baselines. Never place orders or give personalized advice.\n\n**Update 2026-12-05 (after November NFP):**\n- November payrolls were −6k against a forecast of about +82k. September and October were revised down a combined 78k.\n- Unemployment was 4.0%, down only because the labor force shrank. Wages were +3.0% YoY.\n- On 12-04 the 10-year fell to about 5.01%, but the Nasdaq fell 1.6–2.3% and NVDA about 7%. Bad news was treated as bad news.\n- A 25bp hike on Dec 9 was still about 94% priced. The narrative is that this is the last hike.\n- Backtest, NDX 12 months after the first cut or last hike:\n  - No-recession cases: +22% to +73% (1995, 1998, 2019, 2024, 2006, 2023).\n  - Recession or bubble cases: −20% to −48%, with max drawdown down to −62% (2000 last hike, 2001, 2007).\n- Takeaway: \"the Fed stops hiking\" is not enough on its own to bet on a bull market. The second tranche needs both the Fed stopping and no recession: unemployment not rising per the Sahm rule, and jobless claims stable.\n\n**Update 2026-12-06 — user's thesis:** AI revenue can't catch up and the debt problem is hard to fix, but AI won't cause mass unemployment. This maps to the 2000 telecom/fiber bust.\n\nExtra things to watch:\n- DRAM contract price QoQ turning negative (TrendForce). Q1 2026 was +90–95%; Q4 is +10–15%.\n- Hyperscaler 2027 capex guidance, due late Jan to early Feb. Goldman estimates $1.1–1.3T.\n- OpenAI revenue vs its targets: about $50B annualized, 20% below its own Q4 target; it projects $105B for 2027.\n- Neocloud and Oracle CDS.\n\nSupplier vs spender divergence: META rose 298% after its 2022 capex cut. In 2000–02, suppliers fell 84–99% (MU −93%, CSCO −89%, GLW −99%).\n\n**Correction 2026-12-06 (the user pushed back, correctly):** the \"2000 telecom\" mapping was too strong. The user's view is that revenue is *limited* relative to capex, not near zero as in 2000.\n\nThe better template is a capex digestion phase (2018/2022) combined with a shale-style shakeout among debt-funded marginal players (2014–16):\n\n| Episode | Sector / suppliers | Index |\n|---|---|---|\n| 2014–16 shale | XOP −71% | NDX −16% |\n| 2018 | MU −54%, NVDA −56% | NDX −23% |\n| 2022 | NVDA −66%, SOXX −46% | NDX −36% |\n\nCash-rich hyperscalers can cut capex and recover; META rose 298% after its 2022 cut.\n\nRevised subjective odds: A 20%, B 50%, C 25%.\n\n**AI revenue quality (2026-12-06):**\n- Anthropic Q3 2026 (S-1/A): revenue $16.96B, +47% QoQ, about 12x YoY. Operating loss $567M. Top 5 customers ≈ 25% of revenue. Compute commitments about $895B, roughly 13x the annualized revenue.\n- ChatGPT: more than 100M paying users (consumer + business), up about 70% since Feb. Paid penetration is only about 4.5% of people; Europe spending is flat since May 2025 (Deutsche Bank).\n- Distillation (Anthropic's Feb 2026 post): about 24k fraudulent accounts. This is economically negligible next to revenue.\n- Watch: the Anthropic QoQ growth trend in its next report (decelerating from 47%?) and top-5 concentration; ChatGPT ARPU; token prices.\n\n**See also:** market-outlook-2026-12-06.md. It holds the scenario odds, base-case timeline and switch signals. When reporting, note which switch signals have fired.\n\n**Update 2026-12-07 (22:45 HKT US intraday):**\n- QQQ `646.31` (−14.92% from 759.66 high), ^NDX `26,533.23` (−15.02% from 31,224.47 high), ^IXIC `23,910.03`.\n- VIX rose to `22.49` (still far below 35 trigger); 10Y Treasury `5.02%`; HYG `76.31` (hugging 52-week low `76.19`).\n- Bottom checklist score: **0/6 triggered** (HYG approaching credit stress warning; Oracle 5Y CDS surged to record `384.87bp`).\n- Action boundary unchanged: wait for Dec 9 FOMC & Dec 10 CPI; hold cash/MMF until VIX close ≥ 35 before first 580P tranche."}, {"id": "outlook", "tag": "支柱二 · 宏观情景", "title": "半导体 / AI 融资链与市场情景展望", "desc": "B(50%)/A(20%)/C(25%) 情景权重、切换信号、芯片供应商与云巨头分化跟踪及 2027 时间轴。", "content": "Written 2026-12-06 at the user's request. This is research framing, not advice. Levels at the 12-04 close: QQQ 654.4 (−13.9% from the 759.7 high on 10-06), VIX 21.7, VXN 30.3, 10-year 5.02%. See [[qqq-put-plan-and-bottom-watch]].\n\n**Core judgments from the 12-06 discussion**\n1. AI demand is real but returns fall short. Cloud is accelerating (Q3: Azure +48%, AWS +39%, GCP +103%) and Anthropic revenue is about 12x YoY. But end-user AI revenue is only about $100–200B against capex of about $820B in 2026 and $1.1–1.3T in 2027.\n2. Revenue quality is weak in several layers:\n   - Consumer subscriptions are saturating in rich markets; the next lever is ads.\n   - Enterprise spend is still in the pilot phase; 58% of CIOs say ROI is below their hurdle.\n   - Intermediaries are training their own models (Cursor Composer on a Kimi base).\n   - Chinese open models are 60–90% cheaper.\n   - Frontier labs are on a treadmill: keeping the price premium requires ever more training capex.\n3. There is no mass unemployment; substitution is \"silent\", through less hiring. Q3 productivity was +3.6% and labor share hit a record low of 53%. The user's view: big AI revenue would need mass job substitution, which is hard, so revenue lags capex.\n4. Debt risk sits at the edge: neoclouds, Oracle and the OpenAI-backlog chain. Cash-rich hyperscalers can self-correct by cutting capex.\n5. Macro: the Dec 9 hike is likely the last, after NFP −6k. Core PCE is 3.3%, so no fast cuts. Margin debt is only −3.6% from its peak.\n\n**Scenarios (subjective)**\n\n| Path | Odds | Analog | QQQ |\n|---|---|---|---|\n| B: capex digestion + edge shakeout | ~50% | 2018/2022 + 2014–16 shale | First 530–580; 460–530 by the 2027 cleanup |\n| A: soft landing, quick recovery | ~20% | 1998/2019/2023 | 608 held as the low; back to the high mid-2027 |\n| C: recession + credit contagion | ~25% | 2001-lite | 340–420 |\n\n**Base-case timeline**\n- Now to mid-January: chop and supply pressure. Dec 9 FOMC; Anthropic lockups 12-15 to 2-2; FINRA November data in late December. A retest of the 608 low is plausible.\n- Late January to March 2027: the key test. Hyperscaler 2027 capex guidance, Anthropic's next quarter, DRAM contract prices. Suppliers (NVDA/AVGO/MU) come under pressure either way, so QQQ likely breaks 608 into 530–580. The user's 580P plan most likely triggers here.\n- Mid to late 2027: the shakeout. Neocloud refinancing stress, credit spreads peak, Fed eases once inflation allows, margin debt goes negative YoY. Bottom around Aug–Dec 2027 (2022 analog: 10–14 months from the peak).\n- Next leaders: AI users (software/apps, whose compute costs fall) and capex-cutting hyperscalers (META +298% after its 2022 cut). Not this cycle's suppliers.\n\n**Switch signals**\n- Toward A: Anthropic/OpenAI QoQ growth stays ≥30–40%; Nasdaq rises on bad macro data; productivity stays ≥3% with stable unemployment.\n- Toward C: unemployment rises (Sahm rule); credit spreads spread to HYG and hyperscaler bonds; capex cuts too sharp and drag the economy.\n\n**Plan implications**\n- Put plan unchanged: VIX ≥35 → about 580P, one contract; second tranche needs margin debt negative YoY + a credit peak + a Fed turn, without recession.\n- Analogs give shape and order, not exact levels or dates; act on signals.\n\n**Why:** The user asked to record this outlook for later reference.\n**How to apply:** Compare new data against these scenarios and switch signals. Update the odds when signals fire, and note the date when you do.\n\n**Live market tracking — 2026-12-07 (22:45 HKT US intraday):**\n- Index levels: QQQ `646.31` (−14.92% off peak), ^NDX `26,533.23` (−15.02%), ^IXIC `23,910.03`, VIX `22.49`, 10Y Treasury `5.02%`, Shiller CAPE ~`38.0`.\n- AI & semiconductor financing chain stress intensifying (aligning with Scenario B):\n  - **Oracle 5Y CDS** hit a record **`384.87bp`** (vs 316bp in Nov; 2031 bond yield `8.47%`, 2036/2050 >`8.9%`), ORCL stock dropped to `$94.15` (3-month low, −37.5% off 60d high).\n  - **CoreWeave**: 5Y CDS `1,200–1,500+ bp` (late-Nov peak >1,530bp), bond yields `15–16%`, CRWV `$46.43` (−49.4% off 60d high).\n  - **Suppliers vs cash-rich hyperscalers divergence**: NVDA `$129.22` (−6.9%, nearing 11-20 low `$125.53`), MU `$662.43` (−8.9%), AVGO `$305.69` (−3.6%), while GOOG rose +1.1% to `$284.92`.\n- Scenario odds unchanged (`B 50% / A 20% / C 25%`); watch Dec 9 FOMC (25bp hike ~94–100% priced), Dec 10 Nov CPI (Cleveland Fed Nowcast `3.73%`), and HYG (`76.31`, testing 52w low `76.19`) for C-scenario contagion."}, {"id": "dip20", "tag": "支柱一 · 形态对比", "title": "纳指跌满 20%：和历史哪几次最像", "desc": "1985 年以来 11 次跌满 19.8% 的 9 维特征相似度对比（最像 2025 / 1998 / 2022）。", "content": "# 纳指跌满20%：和历史哪几次最像\n\n2026-11-21 （**2026-12-07 实时跟踪更新**）\n\n> **2026-12-07 22:45 实时进度跟踪**：11-20 触及前低 QQQ `608.45`（^NDX `25,029`，-19.8%）后，11-23 因黄仁勋复职单日暴涨，此后进入震荡回踩；截至 `2026-12-07` 美股盘中，QQQ 回落至 **`646.31`**（距高点 `-14.92%`），^NDX 跌至 **`26,533.23`**（`-15.02%`），VIX **`22.49`**，10Y 美债 **`5.02%`**。AI 融资链信用端继续恶化（甲骨文 5Y CDS 飙至新高 **`384.87bp`**，ORCL 跌至 `$94.15` 创 3 月新低，NVDA `$129.22`、MU `$662.43`）。接下来核心分水岭不变：**12-09 FOMC 议息（加息 25bp 已充分定价）**、**12-10 11 月 CPI**、**12-15 Anthropic 解禁**与 **1 月底云厂商 2027 Capex 指引**。\n\n\n## 结论\n\n**走势形态上****和现在最像的是 2025 年 4 月，其次是 199****8**** 年 8 月和 ****2022**** 年 ****3**** 月；但最像的 6 次里，****3 次****停在 23% 左右，****3 次跌到 33%–54%。** 大环境——通胀在升、美联储在加息、政府债务和 AI 融资杠杆都很高——比 2025、1998 年更不利，更接近 2022 年。\n\n- **现在的位置**：纳指 100 在 2026 年 11 月 20 日收盘 25,029，距 10 月 6 日高点 31,224 跌了 19.8%（QQQ 约 610）。用时 33 个交易日，最后 5 天跌了 10.4%，VIX 35.9。\n- **见顶前的涨幅**：3 年 +112%、1 年 +26%、半年 +29%、3 个月 +6.7%。属于普通牛市，不是 2000 年（3 年 +475%、1 年 +119%）那种泡沫末期冲刺。\n- **最像的 6 次**：2025（22.9%）、1998（23.0%）、2022（35.5%）、1990（32.9%）、2018（22.8%）、2008（53.7%）。浅的 3 次都在跌满 20% 后 1–27 天内见底。\n- **最不像的**：2000 年和 2001 年。\n- **债务和杠杆**：全球债务超 365 万亿美元，美国净利息支出约占 GDP 3.2%，融资融券余额占 GDP 创纪录。最大的不确定性是一旦出事，政府和央行救市的空间比 2000、2008 年小。\n- **AI 循环融资**：更可能是算力公司等弱环节的局部暴雷加上投资周期断裂（像 2000–2002 年电信泡沫），而不是 2008 年那样的银行危机；但表外和私募部分看不清，尾部风险算不准。\n- **怎么分辨**：未来 1–2 周看 QQQ 收盘能否守住 575–586；之后看 12 月 9 日加息幅度、12 月 10 日 CPI、算力公司债券和 1 月底云厂商的资本开支指引。\n\n\n## 一张图看相似：高点前后的走势叠加\n\n把每次的高点都对齐到 100，可以同时看到见顶前涨了多少、见顶后怎么跌。红线在高点后继续往下，绿线在高点后 2–3 个月内就回到 100 附近；现在的蓝线刚到分叉的位置。\n\n\n> [图表/嵌入式组件 `node/fae67746-f1fb`]：Yahoo Finance ^NDX 日收盘计算 · 7 次历史下跌波 + 现在，高点前 750 到后 300 个交易日\n\n- **过去 3 年涨幅**：这次见顶前 3 年涨了 112%（从 2023 年 10 月算起）。比 2025 年的 56%、2018 年的 83% 高，低于 1998 年的 168%、2022 年的 165%，远低于 2000 年的 475%。\n- **3 年涨幅是很弱的信号**：见顶前 3 年涨超过 100% 的有 1998、2000、2022 三段行情（2001 年属于 2000 年同一段泡沫），结局是 23%、71%、36%，浅深都有。涨得多说明有更多浮盈可以吐回去，但不决定一定会吐。\n- **和 2000 年差得最远**：2000 年那条线在见顶前一年里从约 45 涨到 100，是典型的泡沫末期冲刺；现在的蓝线见顶前一年从约 79 涨到 100，更像 2018、2022 年的普通牛市。\n- **涨势集中在最后半年**：见顶前半年涨了 29%，比前一年的 26% 还高，说明 2025 年 10 月到 2026 年 4 月基本没涨，涨幅集中在 2026 年 4–10 月。这一点和 1998 年（半年 46%）最像。\n\n\n## 口径与数据\n\n样本是 1985 年以来纳指 100 每一次收盘跌到距 60 日高点 19.8% 的时刻，共 11 次，加上现在。用 19.8% 而不是 20%，是为了和现在的跌幅对齐。\n\n- **数据**：纳指 100（^NDX）和 VIX 日收盘价，来自 Yahoo Finance，截至 2026-11-20。VIX 从 1990 年才有，所以 1987 年那次没有 VIX。\n- **高点**：跌到 19.8% 那天之前 60 个交易日内的最高收盘。一波涨回高点，或过了 252 个交易日还没涨回，就算结束。所以 2022 年那次的高点是 2021-12-27，不是 2021-11-19 的历史高点。\n- **见顶前的涨幅**：高点那天收盘，分别比 756、252、126、63 个交易日前（约三年、一年、半年、三个月）涨了多少。\n- **下跌过程**：从高点跌到 19.8% 用了多少天、途中从低点反弹过最多多少、跌到 19.8% 前 5 天跌了多少、当天 VIX、高点是不是历史新高。\n- **结局**：这一波的最终跌幅（从高点算到最低收盘）、跌到 19.8% 后几天见底、之后 1 年的涨跌。\n- 所有数字都是指数价格，不含分红。\n\n\n## 下跌过程对比\n\n这次的下跌节奏很\"典型\"：33 天、途中反弹 6.6%，都在历史的中间位置；特别的是最后 5 天跌了 10.4%，属于急跌收尾。各次的具体数字见下一节的指纹图。\n\n- **用时**：10–16 天的是闪崩（1987、2000、2020），50 天以上的是慢跌（2008、2018、2022）。现在的 33 天和 2025、1998、2002 最接近。\n- **VIX**：现在的 35.9 和 2022 年几乎一样，低于 2025、1998 和 2020，高于 2000–2002 和 2008。一个值得注意的规律：最终只跌到 23% 左右的 2025、1998 年，VIX 都在 44 以上；最后跌过 45% 的 2000–2002、2008 年，VIX 都在 31 以下。恐慌程度高，反而更像快速见底的形态；但 2018 年 VIX 只有 30.1 也很快见底了，所以不是硬规则。\n- **是不是历史新高**：高点不是历史新高的 5 次（2001、2002、2008、2018、2022）里，有 4 次已经身处熊市，最后都跌过了 35%，只有 2018 年停在 22.8%。高点是历史新高的 6 次里，2 次停在 23% 左右（1998、2025），4 次跌到 28% 以上。现在的高点是历史新高，只说明还不是\"熊市里再跌一段\"，并不意味着会跌得浅。\n\n\n## 相似度排名\n\n加入见顶前 3 年的涨幅后，和现在最像的仍是 2025 年（距离 0.37），其次是 1998 年和 2022 年；前 6 名里 3 次停在 23% 左右、3 次跌到 33%–54%。\n\n方法：9 项特征——见顶前 3 年、1 年、半年、3 个月的涨幅（取对数，避免 2000 年把尺度拉偏），从高点跌到 19.8% 的用时，途中最大反弹，最后 5 天跌幅，VIX（取对数），高点是不是历史新高——每项按各次之间的标准差换算成差距，再取平方平均的根，越小越像。权重相同，是主观选择。\n\n\n> [图表/嵌入式组件 `node/7769fa33-29db`]：Yahoo Finance ^NDX、^VIX 日收盘计算 · 11 次跌到距 60 日高点 19.8% 的下跌波 + 现在；1987 年无 VIX 和 3 年数据\n\n- **加入 3 年涨幅后的变化**：1998 和 2022 年前移（它们见顶前 3 年也涨了 165% 左右），1990 年后移（3 年只涨了 27%）。\n- **2025 年为什么最像**：除了 VIX 更高、3 年涨幅更小，其余 7 项几乎一样。\n- **排名靠后的结局更差**：第 7 名以后的 5 次里，有 3 次跌过 48%（2000、2001、2002）。但只有十几个样本，不能理解成\"像什么就会怎么走\"。\n- 各次之后 1 年的涨跌：2025 +43%、1998 +110%、2022 −10%、1990 +42%、2018 +44%、2008 −34%。\n\n\n## 最像的 6 次逐一细看\n\n决定它们结局的，不是下跌的形态，而是引发下跌的原因能不能很快解除：政策能转向的（2025、1998、2018）很快见底，转不了或变成衰退的（2022、2008、1990）跌得更深。\n\n\n### 2025 年 4 月：关税冲击，22.9%\n\n- 4 月 2 日美国宣布大规模关税，纳指 100 两天跌了约 11%，4 月 8 日收盘见底。\n- 4 月 9 日宣布暂缓 90 天，当天大涨。跌满 19.8% 后只用 2 天见底，6 月 24 日收回高点。\n- 和现在的共同点：历史新高后一个多月的急跌、最后一周加速。不同点：那次是一个政策决定引发的，也能被一个政策决定收回；现在的原因（加息、AI 资本开支）没有一个开关。\n\n\n### 1990 年 8 月：海湾战争和衰退，32.9%\n\n- 8 月 2 日伊拉克入侵科威特，油价急涨，美国经济当时已经进入衰退。\n- 跌满 19.8% 后又跌了 38 天，10 月 11 日见底，1991 年 2 月收回高点。\n- 与现在的关联：油价和通胀压力，现在中东局势也在推高油价。不同的是，当时美联储已在降息。\n\n\n### 1998 年 8 月：俄罗斯违约和 LTCM，23.0%\n\n- 8 月 17 日俄罗斯债务违约，对冲基金 LTCM 随后崩溃，市场担心金融系统风险。\n- 美联储 9–11 月连续降息 3 次，纳指 10 月 8 日见底，11 月就收回高点，之后一年涨了 110%。\n- 关键差别：当时通胀低，美联储可以放心降息；现在通胀 3.8%，美联储在加息。\n\n\n### 2022 年 3 月：通胀和加息，35.5%\n\n- 通胀升到 8%–9%，美联储一年内从 0 加到 4.5%。跌满 19.8% 后还先反弹了一段，然后一直跌到 12 月 28 日。\n- 之后 1 年跌了 9.6%。\n- 和现在最像的宏观背景：通胀迫使美联储一直加，市场等不到救市。区别是那次加了 450 个基点，这次目前只加了 25 个，但 10 年期美债已经比那时高。\n\n\n### 2008 年 1 月：次贷和金融危机，53.7%\n\n- 房地产和信用崩塌，变成全球衰退。跌满 19.8% 后还有 212 天才见底（2008 年 11 月 20 日）。\n- 与现在的关联：精华在信用。如果 AI 相关公司的债券开始大跌、融资变难，就是往这个方向走的信号。\n\n\n### 2018 年 12 月：加息、缩表和贸易战，22.8%\n\n- 美联储一年加息 4 次并缩表，12 月 19 日还在加。纳指 12 月 24 日见底，跌满 19.8% 后只用 1 天。\n- 2019 年 1 月 4 日鲍威尔转向\"耐心\"，4 月收回高点。\n- 和现在一样是加息引发；但当时通胀约 2%，美联储可以转向，现在很难。\n\n\n## 大环境：债务和杠杆\n\n高杠杆本身不会引发下跌，它决定的是两件事：下跌时会不会被强平放大，以及政府和央行还有没有空间救市。这两点现在都比 2000 和 2008 年更不利。\n\n\n| 指标 | 现在 | 2000 年 | 2008 年 | 意味着什么 |\n| --- | --- | --- | --- | --- |\n| 全球债务 | 365 万亿美元以上（2026 上半年，创纪录） | — | — | 上半年又增加 10 万亿；发达经济体一年付息超过 3.3 万亿 |\n| 美国财政赤字 | 1.99 万亿（FY2026，约占 GDP 6%） | 财政盈余 | 赤字较小，危机后才扩大 | 危机前已经很大，将来再财政刺激的空间小 |\n| 美国净利息支出 | 1.05 万亿，约 GDP 3.2%（创纪录） | — | — | 利率越高，赤字越大，反过来推高长期利率 |\n| 10 年期美债 | 约 5%，一度是 24 年来最高 | 约 6%–6.5%（近似） | 约 3.5%–4%（近似） | 科技股估值和企业再融资都受压 |\n| 融资融券余额 | 1.45 万亿（2026 年 10 月），约 GDP 4.5% | GDP 3.0%（2000 年 3 月高点） | 股市市值 2.3%（2008 年 2 月高点） | 占 GDP 创纪录；占市值 1.55%，低于 2008 |\n| 美联储能否降息救市 | 通胀 3.8%，正在加息 | 从 6.5% 降到 1.75%（2001 年底） | 从 5.25% 降到 0 | 这次最大的不同：救市工具受限 |\n\n**三个要点：**\n\n1. **救市空间小是最大的不确定性。** 2000–2002 年和 2008 年，美联储都把利率降了 400–500 个基点，2008 年还有大规模财政刺激。现在通胀偏高、赤字已经很大，如果市场崩了，政策大概率来得更慢、更少。\n2. **长期利率可能不跟着降。** 布鲁金斯学会的罗宾·布鲁克斯认为，美债收益率上升主要是因为财政压力，而不是 AI。这意味着即使美联储将来降息，10 年期收益率也未必会降，对科技股的支撑有限。全球还有超过 30 万亿的债务快要到期，要按高利率再融资。\n3. **股市里的杠杆在往下减。** 融资融券余额 10 月比 9 月少了 2.1%，比 6 月的 1.50 万亿也少了。强平和主动去杠杆是这一波跌得快的原因之一；11 月的数字要到 12 月中才公布。\n\n和 2008 年不同的是，这次的高杠杆主要在政府、股市和 AI 公司里，不在居民房贷和银行里。银行本身的问题要看下一节的 AI 融资链条。\n\n\n## AI 循环融资：局部暴雷，还是金融危机\n\n从目前公开的数字看，更可能是局部暴雷加上 2000–2002 年那样的投资周期断裂，而不是 2008 年那样的金融危机。但表外的担保和私募信贷不透明，尾部风险算不清。\n\n\n> [图表/嵌入式组件 `node/a20ea8c7-07f4`]：AI 循环融资的资金流向 · 数字来自 IMF、英伟达财报及美联储财务稳定报告的二手转述，截至 2026 年 11 月\n\n问题在于钱绕了一圈：英伟达投资和担保的公司，用借来的钱买英伟达的芯片，变成英伟达的收入。只要最终用户对 AI 的付费跟不上，这一圈里最弱的一环——算力公司和项目公司——会先断。\n\n\n| 情形 | 会发生什么 | 谁亏钱 | 历史类比 | 我的粗略估计 | 已经看到的信号 |\n| --- | --- | --- | --- | --- | --- |\n| 局部暴雷 | 个别算力公司或项目公司违约，股债大跌 | 它们的股东、高收益债和私募信贷 | 2001–2002 年部分电信公司破产 | 未来一两年内可能性较高 | CoreWeave 债券收益率 14.5%–16%；路透估算其 5 年内违约概率约 63%；甲骨文相关的 380 亿贷款几个月都没卖出去 |\n| 投资周期断裂 | 云厂商削减资本开支，芯片商收入大跌，科技股深度熊市，经济温和衰退 | 主要是科技股的股东 | 2000–2002 年电信泡沫 | 中等 | 全球 AI 融资从一季度 2,391 亿降到三季度 1,033 亿 |\n| 金融危机 | 私募信贷、保险和养老金的损失扩散，对冲基金被迫抛售，银行收缩信贷 | 整个金融体系 | 2008 年 | 较低，但不是零 | IMF 压力情景下，占全球银行资产 22% 的银行资本不达标，一年前是 18% |\n\n**为什么更像电信泡沫，不像 2008：**\n\n- 2008 年的风险压在银行和居民身上。现在美国大银行对 AI 相关的敏口约占总资产 0.8%，损失主要落在股东和私募信贷上。\n- 美联储理事巴尔也说，他不太担心银行的直接损失，更担心对冲基金的杠杆和被迫抛售。\n\n**为什么不能排除更坏的情况：**\n\n- 按巴尔的说法，七家最大 AI 公司的表内债务年底预计超过 8,000 亿，表外义务的名义上限超过 3 万亿。表外和私募部分外面看不清。\n- 私募信贷的钱很多来自保险和养老金，IMF 把它们列为放大渠道。\n- 政策空间小（上一节）：如果暴雷和经济衰退叠加，政府和央行救市会比 2008 年更慢。\n\n**接下来值得盯的信号：** CoreWeave 等算力公司的债券收益率是否继续上升或出现违约；云厂商 1 月底财报是否下调 2027 年资本开支；私募信贷基金是否出现赎回限制。\n\n\n## 这次的不同之处，和对持仓的含义\n\n形态上最像 2025，宏观背景却更像 2022：通胀在升、美联储在加息，像 2025、1998、2018 那样靠政策转向快速见底的路，这次不好走。\n\n\n| 方面 | 现在 | 更像哪几次 |\n| --- | --- | --- |\n| 下跌形态 | 33 天、反弹 6.6%、最后一周 −10.4% | 2025、1998 |\n| 美联储 | 9 月加息 25 个基点到 3.75%–4%，12 月大概率再加 | 2022、2018、2000 |\n| 通胀 | 整体 3.8%，核心 3.4%，还在升 | 2022 |\n| 长期利率 | 10 年期美债约 5.05% | 高于 2022 年底 |\n| 估值 | 纳指 100 预期市盈率约 18–22 倍 | 2018、2022，远低于 2000 |\n| 投资热潮 | 云厂商资本开支 2026 年约 7,200 亿–7,450 亿美元，越来越多借债 | 2000–2002 的电信泡沫 |\n\n**对你卖出的 12-18 到期、行权价 605 的 put（盈亏平衡 593.7）：**\n\n- 如果走 2025、1998、2018 的路，最低大约在 QQQ 585 附近，并在几天到一个月内见底。到期时有不小机会回到 605 以上。\n- 如果走 1990 的路，最低约 510，要一个多月才见底，大概率被行权。\n- 如果走 2022 或 2008 的路，最低约 490 或 350，要半年以上才见底。\n- 未来 1–2 周值得盯的：**收盘能不能守住 QQQ 575–586**（浅的那组的底部区间）；12 月 9 日的议息会是加 25 还是 50 个基点；12 月 10 日的 CPI；AI 相关公司债券的利差。\n\n\n## 局限与来源\n\n- 只有 11 次样本，其中 3 次在 2000–2002 年同一段熊市里。相似度的权重是主观选的，换一组指标排名会变。\n- 只比较了价格和 VIX，没有把利率、通胀、盈利放进打分；这些在上一节单独对比。\n- 2026-11-20 的收盘是我在收盘后不久读取的，可能和最终公布的数字有细微差别。\n- QQQ 价位是按 QQQ 自己的高点 759.66 换算的近似值。\n- 我不是持牌顾问，这是历史统计和公开报道的整理，不构成投资建议。\n- 债务、杠杆和 AI 融资的数字多数来自二手报道（美联储财务稳定报告、英伟达财报的转述），没有逐一核对原文；2000、2008 年的 10 年期美债收益率为近似值。\n\n**来源**\n\n- [Yahoo Finance – ^NDX 历史数据](https://finance.yahoo.com/quote/%5ENDX/history/) · [^VIX 历史数据](https://finance.yahoo.com/quote/%5EVIX/history/)\n- [CNBC – Fed approves interest rate hike (2026-09-16)](https://www.cnbc.com/2026/09/16/fed-rate-decision-september-2026.html)\n- [Federal Reserve – FOMC statement, 2026-10-28](https://www.federalreserve.gov/monetarypolicy/files/monetary20261028a1.pdf)\n- [Forbes – What to expect from interest rates for the rest of 2026](https://www.forbes.com/sites/simonmoore/2026/09/29/what-to-expect-from-interest-rates-for-the-rest-of-2026/)\n- [Journal Arta – Nasdaq futures slide as AI selloff deepens (2026-11-20)](https://journalarta.com/en/2026/11/20/stock-market-today-nasdaq-sp-500-futures-slide-as-ai-selloff-deepens/)\n- [TMT Finance – 2026 hyperscaler capex tops US$700bn](https://www.tmtfinance.com/intel/2026-hyperscaler-capex-tops-us700bn-analysis)\n- [History of Market – Nasdaq 100 forward P/E](https://historyofmarket.com/nasdaq/ndx-forward-pe/)\n- [StockAnalysis – IIF：全球债务超过 365 万亿美元](https://stockanalysis.com/news/global-debt-hits-365-trillion/)\n- [Fortune – 美国债务、美债收益率与市场抛售（2026-11-08）](https://fortune.com/2026/11/08/us-debt-ai-stock-market-selloff-bond-yields-treasury-risk-premium/)\n- [The Trading Tools – 融资融券余额（FINRA 2026 年 10 月）](https://www.thetrading.tools/manuals/margin-debt)\n- [IMF 博客 – AI、债券收益率和网络攻击带来的金融风险（2026-10）](https://www.imf.org/en/blogs/articles/2026/10/12/global-financial-markets-face-rising-risks-from-ai-bond-yields-and-cyberattacks)\n- [Fortune – AI 泡沫融资与循环交易（2026-11-18）](https://fortune.com/2026/11/18/ai-bubble-financing-nvidia-coreweave-circular-deals-credit-mark-minevich/)\n- [Dave Manuel – 英伟达与循环融资（2026-11-14）](https://www.davemanuel.com/2026/11/14/nvidia-and-circular-financing-explained/)\n- [explainx – 美联储 2026 年 11 月财务稳定报告中的 AI 敏口（转述）](https://explainx.ai/blog/fed-november-2026-financial-stability-report-ai-bank-exposure-trillion-2026)\n- [Startup Fortune – 银行想卖出数据中心贷款](https://startupfortune.com/banks-that-financed-the-ai-data-center-boom-now-want-out-of-that-debt/)\n- [Wall Street Times – IMF 谈 AI 循环融资](https://wallstreettimes.com/imf-flags-ai-circular-financing-as-a-market-correction-risk-with-950-billion-in-equity-and-debt-tied-to-1-4-trillion-in-revenue-promises/)"}]}</script>
+<script id="cockpit-data" type="application/json">{"updated": "2026-12-07 23:48", "stage_code": "STAGE_0", "stage_title": "阶段 0：高利率去杠杆消化期 · 防守观望（保持 80%+ 现金/货基）", "stage_action": "当前左侧 0/6 触发、ERP 仍为 -0.95% 负溢价、VIX9D 短端倒挂未退烧。禁用 8% 浅跌买现货规则！耐心等待 12-09 议息与 12-10 CPI 落地。下一步唯一合法买点：① 急跌轨 VIX≥35（还差 +12.4）卖 ~580P；② 慢熊轨 QQQ 跌入 525–560（20x PE）且宽度<20% + 实际利率掉头。", "stage_tone": "warn", "kpis": [{"label": "QQQ 实时 / 距高点", "val": "$644.92", "sub": "-15.10% (日内 -1.45%) · 前低 608.5", "tone": "warn"}, {"label": "第一层 · 纳指周期综合分", "val": "-25.5%", "sub": "阶段：中性（<-30% 过冷）· CAPE 38.0", "tone": "neutral"}, {"label": "第一层 · FINRA 杠杆 / GDP", "val": "4.40%", "sub": "历史 99 分位 · Z.1 融资 +46.6%", "tone": "bad"}, {"label": "第二层 · NDX 远期 PE / ERP", "val": "24.5x", "sub": "ERP -0.95%（相对 10Y 5.02% 负溢价）", "tone": "bad"}, {"label": "第三层 · 甲骨文 5Y CDS", "val": "385 bp", "sub": "历史新高 · SOXX -33.1% vs IGV -11.7%", "tone": "bad"}, {"label": "第四层 · 触底计分 (左/右)", "val": "0/6 · 1/3", "sub": "VIX 22.60 (9D 24.8) · 萨姆 0.00", "tone": "warn"}], "cycle": {"month": "2026-12", "asof": "2026-12-07", "close": 23863.22, "score": -25.5, "score_adj": -20.3, "d24": -17.4, "d36": -1.5, "d60": -57.5, "cum24": 23.6, "cum36": 59.0, "cum60": 52.5, "cape": 38.0, "dd_high": -11.5, "phase": "中性"}, "baselines": {"updated_note": "2026-12-07 宏观与低频基准（每次议息/CPI/Z.1/FINRA更新时修改此处即可）", "qqq_cycle_peak": 759.66, "qqq_cycle_peak_date": "2026-10-06", "qqq_recent_low": 608.45, "qqq_recent_low_date": "2026-11-20", "ndx_cycle_peak": 31224.47, "cape": 38.0, "cape_note": "2026-12初（10月末 40.13）", "ndx_fwd_pe_ref": 24.6, "ndx_fwd_pe_ref_qqq": 646.37, "dfii10_real_yield": 2.95, "dfii10_peak_ref": 2.95, "dfii10_date": "2026-12-03", "ndth_pct": 48.51, "ndth_date": "2026-12-04", "hyg_52w_high": 81.11, "hyg_52w_low": 76.19, "finra_margin_t": 1.448, "finra_peak_t": 1.502, "finra_yoy_pct": 22.0, "finra_gdp_pct": 4.4, "finra_month": "2026-10（11月数据12月第3周出）", "z1_margin_yoy_pct": 46.6, "z1_hh_equity_pct": 34.0, "z1_quarter": "2026-Q2（12-10发布Q3）", "bofa_fms_cash_pct": 3.6, "bofa_month": "2026-11", "orcl_cds_bp": 384.87, "orcl_bond_yield_pct": 8.47, "crwv_cds_text": "1,200–1,530 bp", "crwv_bond_yield_text": "15%–16%", "bdc_note": "Q3赎回积压 $8.2B（10家7家限流，OTIC仅兑付12.8%）", "sahm_rule": 0.0, "jobless_claims_k": 189, "ftd_confirmed": false, "semi_divergence_stabilized": false, "hyg_stabilized": false, "scenarios": {"B_base": {"name": "情景 B：Capex 消化 + 边缘债务出清（基准）", "odds": "50%", "target": "先探 530–580，2027下半年出清区 460–530", "analog": "2018/2022 + 2014–16 页岩气"}, "C_bear": {"name": "情景 C：经济衰退 + 信用全面传染", "odds": "25%", "target": "QQQ 340–420（16x 衰退PE）", "analog": "2001-lite"}, "A_bull": {"name": "情景 A：软着陆快修复", "odds": "20%", "target": "608 前低守住，2027年中重回前高", "analog": "1998 / 2019 / 2023"}}, "upcoming_events": [{"date": "2026-12-09", "event": "FOMC 议息会议", "focus": "市场 94–100% 定价加息 25bp 至 4.00–4.25%，重点看是否暗示末次加息"}, {"date": "2026-12-10", "event": "美国 11 月 CPI + 美联储 Q3 Z.1 杠杆报告", "focus": "克利夫兰联储预估同比 3.73%；同日刷新 Z.1 券商融资与居民持股占比"}, {"date": "2026-12-15 ~ 02-02", "event": "Anthropic 限售解禁期", "focus": "检验一级/二级 AI 估值承接力与软件算力情绪"}, {"date": "12 月第 3 周", "event": "FINRA 11 月融资余额公布", "focus": "检验 11 月中旬大跌实际洗掉了多少显性杠杆"}, {"date": "2027-01 末 ~ 02 初", "event": "四大云巨头财报与 2027 Capex 指引", "focus": "决定 QQQ 是否跌破 608 进入 525–580 主跌段的核心胜负手"}]}, "val_levels": [{"tier": "当前实时位置", "eps_adj": "0%", "pe": "24.5x", "qqq": 644.9, "dd": "-15.1%", "action": "阶段 0：防守观望（负 ERP 缺乏安全垫）"}, {"tier": "温和消化锚（580P 行权区）", "eps_adj": "0%", "pe": "22.0x", "qqq": 578.0, "dd": "-23.9%", "action": "阶段 1A：VIX≥35 卖 1 张 ~580P 接货点"}, {"tier": "标准杀估值锚（ERP 归零）", "eps_adj": "-2%", "pe": "20.0x", "qqq": 515.0, "dd": "-32.2%", "action": "阶段 1B：低 VIX 慢熊估值轨触发区"}, {"tier": "Capex 下修出清底（情景 B 基准）", "eps_adj": "-8%", "pe": "19.0x", "qqq": 459.0, "dd": "-39.5%", "action": "阶段 2：杠杆出清后主力战略重仓区"}, {"tier": "硬衰退传染极值底（情景 C）", "eps_adj": "-18%", "pe": "16.0x", "qqq": 345.0, "dd": "-54.6%", "action": "阶段 3：萨姆规则触发后的终极预备队"}], "ai_chain": [{"item": "甲骨文 (ORCL) 信用与股价", "val": "5Y CDS 385bp · $93.81", "chg": "60日 -37.7%", "status": "高危逼近 (>400bp 警报)", "tone": "bad"}, {"item": "CoreWeave (CRWV) 算力债", "val": "CDS 1,200–1,530 bp · $46.17", "chg": "60日 -49.7%", "status": "债息 15%–16% 困境定价", "tone": "bad"}, {"item": "高收益债传染 (HYG / BDC)", "val": "HYG $76.20 (52w低 76.19)", "chg": "距高点 -6.0%", "status": "Q3赎回积压 $8.2B（10家7家限流，OTIC仅兑付12.8%）", "tone": "warn"}, {"item": "芯片卖铲人 (NVDA / MU / SOXX)", "val": "SOXX $131.38 · NVDA $130.64", "chg": "SOXX 60日 -33.1%", "status": "MU $673.12 (-7.4%) 硬件深跌", "tone": "warn"}, {"item": "软件应用 vs 芯片轮动 (IGV/SOXX)", "val": "IGV $99.52 vs SOXX $131.38", "chg": "IGV 60日仅 -11.7%", "status": "应用/现金流巨头(GOOG)显著抗跌，印证下轮切换方向", "tone": "ok"}, {"item": "利率与长债对冲开关 (10Y / TLT)", "val": "10Y 5.02% · DFII10 2.95%", "chg": "TLT $80.36 (-0.2%)", "status": "10Y>5% 压制估值；跌破 4.75% 才开启顺畅股债对冲", "tone": "warn"}], "left_signals": [{"name": "1. 恐慌波动率极值", "freq": "日频", "rule": "VIX ≥ 35 或 VXN ≥ 40", "val": "VIX 22.60 / VXN 30.33", "ok": false, "note": "距 VIX 35 触发还差 +12.4"}, {"name": "2. 10Y 实际利率见顶回落", "freq": "日频", "rule": "DFII10 自 ~2.95% 明确下行(≥20bp)", "val": "DFII10 2.95% (10Y 5.02%)", "ok": false, "note": "仍处 24 年极值高位，盯 12-10 CPI"}, {"name": "3. 纳指个股宽度冰点", "freq": "周频", "rule": "$NDTH (200日线上占比) < 20%", "val": "48.51%", "ok": false, "note": "近半成分股仍在年线上方，未彻底出清"}, {"name": "4. 高收益债风险释放企稳", "freq": "周频", "rule": "HYG 抛售释放后止跌收敛", "val": "HYG 76.20 (距高点 -6.0%)", "ok": false, "note": "紧贴 52 周低点 76.19，信用预警中", "warn": true}, {"name": "5. 显性融资杠杆去化", "freq": "月频", "rule": "FINRA 融资 YoY < 0 (或去化≥15%)", "val": "$1.448T (+22% YoY)", "ok": false, "note": "占 GDP 4.40% (99分位)，仅去化 3.6%"}, {"name": "6. 机构现金悲观极值", "freq": "月频", "rule": "BofA FMS 现金比例 > 5.0%", "val": "3.6%", "ok": false, "note": "≤4.0% 属机构偏满仓乐观区"}], "right_signals": [{"name": "7. VIX 期限结构退烧", "freq": "日频", "rule": "VIX9D < VIX < VIX3M 正向结构", "val": "9D 24.8 / VIX 22.6 / 3M 23.1", "ok": false, "note": "短端 VIX9D 倒挂未解除（议息/CPI 事件前警戒）"}, {"name": "8. 芯片/信用止跌 + FTD 跟随日", "freq": "日频", "rule": "SOXX 不创新低 + 放量涨≥1.7%跟随日", "val": "SOXX -33.1% vs QQQ -15.1%", "ok": false, "note": "芯片今日仍领跌，尚无右侧反转确认"}, {"name": "9. 硬着陆衰退排雷（总阀门）", "freq": "月/周", "rule": "萨姆规则 < 0.50 且初请 < 250k", "val": "萨姆 0.00 / 初请 189k", "ok": true, "note": "就业仍稳，暂排除 2008 式危机（若触发则熔断阶段2）"}], "left_cnt": 0, "right_cnt": 1, "erp": -0.95, "fwd_pe": 24.54, "tnx": 5.02, "md_content": "# 美股五层闭环决策总纲（重构定稿版）\n\n> 核心架构：**1 个五层决策主驾驶舱** + **1 个必留长周期战略罗盘（`股市：纳指周期位置`）** + **1 个 AI 信用链深潜专题**。  \n> 已剔除冲突：正式废除紧缩期「跌 8% 机械五档买现货」执行卡（仅保留反弹概率统计备查），补齐**状态门控、利率-估值锚（Forward PE & ERP）、低 VIX 慢熊双轨触发、右侧反转排雷、接盘后止盈/备兑退出、跨账户长债与家庭现金流隔离**五大盲区。\n\n---\n\n## 零、 当前总判断与操作指令摘要（2026-12-07 实时）\n\n- **当前市场主状态（Regime）**：**【模式 B：高利率紧缩 + 高杠杆 + AI 资本开支消化期】**（禁用牛市 -8%/-12% 机械抄底规则）\n- **当前所处执行阶段**：**【阶段 0：防守观望期】**（左侧触底 **0/6** 亮灯；右侧短期 VIX 期限结构 `VIX9D 24.72 > VIX 22.44` 仍处事件前倒挂，萨姆规则 `0.00` 未触发硬衰退）\n- **当下具体操作指导**：\n  3. **下一步唯一合法首次出手点（阶段 1 双轨触发器，二满足一才动第 1 批）**：\n     - **轨道 B（低 VIX 慢熊估值轨，防阴跌失灵）**：若 VIX 迟迟不到 35，但 **QQQ 跌入 `525–560` 估值回归区（NDX 远期 PE 杀回 ~20x、ERP 归零）且 `$NDTH < 20%` + `DFII10` 明确掉头下行** → 分批买入等额 QQQ 现货或卖 5% 虚值 Put。\n\n---\n\n## 第一层：大周期与四维杠杆定性（战略罗盘 —— 必留《股市：纳指周期位置》）\n\n> **核心作用**：用慢变量决定**“现在是顺风牛市回调，还是逆风去杠杆周期”**，从根源上防止在熊市初期用牛市抄底法打光子弹。  \n> **关联看板**：`股市：纳指周期位置`（`cycle.html`）\n\n| 维度 | 核心指标 | 最新读数（2026-12-07） | 关键阈值 | 定性结论 |\n|---|---|---|---|---|\n| **长期趋势冷热度** | **纳指 2/3/5 年差值综合分** | **`-25.2%`**（基线修正后 `-20.1%`） | `> +30%` 过热 / `< -30%` 过冷 | 刚从持续过热退烧，处「中性偏冷」，**尚未进入 `<-30%` 历史级过冷长线击球区** |\n| **长期估值水位** | **标普 500 Shiller CAPE** | **`~38.0`**（10月末 40.13） | 历史均值 `17.5` / 2000 顶 `44` | 仍处历史前 5% 昂贵分位，估值消化远未结束 |\n| **月频显性杠杆** | **FINRA 融资余额 & 占 GDP 比** | **`$1.448T`**（+22% YoY）/ **`~4.4% GDP`** | `> 3.5% GDP` 极高危；见底需 `YoY < 0` | **历史 99 分位**（远超 2000 年 3.0% 与 2021 年 3.6%），距 6 月峰值仅 `-3.6%`，去杠杆刚开始 |\n| **季频券商与居民** | **美联储 Z.1 融资 YoY / 居民持股占比** | 融资 **`+46.6%`** / 居民持股 **`34.0%`**（Q2） | 危险线：融资 `≥ 30%`、持股 `≥ 21%` | 双双大幅突破历史危险线（**本周四 `12-10` 发布 Q3 Z.1 报告**） |\n\n- **第一层门控规则（Regime Switch）**：\n  - 只要 **「杠杆指标处于危险线以上且未出清」或「实际利率 DFII10 > 2.0% 紧缩」** → 强制锁定 **【逆风去杠杆模式】**（关闭 8% 浅跌买开关）；\n  - 只有当 **「周期综合分跌破 `-30%` 过冷」或「FINRA 杠杆同比转负 + 美联储顺畅降息」** 后，才允许切回顺风重仓模式。\n\n---\n\n## 第二层：利率-估值锚与 QQQ 目标点位矩阵（新补齐核心盲区）\n\n\n### 1. 当前利率与估值读数（2026-12-07）\n- **10 年期美债名义收益率**：**`5.02%`** ｜ **10 年期 TIPS 实际利率（DFII10）**：**`2.95%`**（24 年极值区）\n- **纳指 100（NDX / QQQ）远期市盈率（Forward P/E）**：**`~24.6x`**（隐含远期盈利收益率 `1/PE = 4.07%`）\n- **纳指股权风险溢价（`ERP = 4.07% - 5.02%`）**：**`-0.95%`（约 -95bp 负溢价）** —— 持有纳指的预期盈利回报仍比无风险美债低近 1 个百分点，说明当前 `-14.9%` 的回调尚未跌出估值安全垫。\n\n### 2. QQQ 估值 × 盈利情景锚点矩阵（以当前 QQQ `646.4` / Fwd PE `24.6x` 推演）\n\n| 市场阶段与定性 | 假设远期 EPS 变动 | 目标远期 PE | 对应 10Y 利率 / ERP 环境 | **对应 QQQ 锚定点位** | 对应距高点(`759.7`)回撤 | 操作策略映射 |\n|---|---|---|---|---:|---:|---|\n| **当前位置（12-07）** | `0%`（未下修） | `24.6x` | 10Y `5.02%` / ERP `-0.95%` | **`~646`** | `-14.9%` | **阶段 0：观望不动** |\n| **温和估值消化底** | `0%`（盈利稳健） | **`22.0x`** | 10Y 回落至 `4.5%` / ERP `~0%` | **`~578`** | **`-23.9%`** | **阶段 1A：580P 行权接货区** |\n| **标准紧缩杀估值底（2018 类比）** | `0%` ~ `-3%` | **`20.0x`** | 10Y `4.5%–5.0%` / ERP 转正 | **`~510 – 525`** | **`-31% ~ -33%`** | **阶段 1B / 阶段 2 上沿** |\n| **Capex 削减杀盈利底（2022 基准 B）** | **`-8%`**（算力硬件下修） | **`19.0x`** | 利率下行 / 杠杆去化完成 | **`~460 – 480`** | **`-37% ~ -39%`** | **阶段 2：战略重仓大底区** |\n| **衰退与信用传染底（情景 C）** | **`-15% ~ -20%`** | **`16.0x`** | 萨姆规则触发 / 美联储救市降息 | **`~340 – 415`** | **`-45% ~ -55%`** | **阶段 3：危机最后预备队** |\n\n\n---\n\n## 第三层：半导体 / AI 融资链与板块轮动雷达（主矛盾跟踪）\n\n> **核心作用**：紧盯本轮调整的产业震中（AI 资本开支回报差 + 边缘债务链），判断行情停留在 **情景 B（50%）**，还是转向 **A（20%）** 或恶化为 **C（25%）**，并提前锁定下一轮领涨方向。  \n> **关联看板**：`AI & 半导体融资链仪表盘`（`ai-financing.html`）\n\n| 监测节点 | 最新读数（2026-12-07） | 恶化警报线（向 B 深水区 / C 演化） | 修复信号（向 A 切换） | 当前灯号 |\n|---|---|---|---|---|\n| **1. 甲骨文 5Y CDS & 债息** | **`384.87 bp`**（新高，2031 债 `8.47%`），股价 `$94.15` | CDS 突破 **`400–500 bp`** 或评级降至垃圾级 | CDS 回落至 `<250 bp` | 🔴 **高危逼近** |\n| **2. CoreWeave 信用定价** | 5Y CDS **`1,200–1,530 bp`**，债息 `15–16%`，股价 `$46.4` | 债息 `>18–20%` 或再融资失败/违约 | 成功低息再融资 | 🔴 **困境定价** |\n| **3. 高收益债与私募 BDC** | **HYG `76.31`**（52w 低 `76.19`）；BDC 7/10 限流（积压 `$8.2B`） | HYG 放量跌破 `76`、大型 BDC 暂停赎回 | HYG 企稳回升、利差收敛 | 🟡 **传染边缘** |\n| **4. 芯片 vs 软件轮动比** | **`SOXX -32.7%`**（`$132.4`） vs **`IGV -11.2%`**（`$100.0`） | 芯片继续领跌且拖累巨头削减指引 | 指数新低但 `SOXX` 不再新低 | 🟡 **硬件深跌 / 应用抗跌** |\n| **5. 云巨头 2027 Capex 指引** | 2026 约 `$820B`；市场预期 2027 `$1.1–1.3T` | **1 月底财报季任一巨头下调 2027 Capex** | 维持高指引且云 ROI 改善 | ⚪ **1 月底大考** |\n| **6. AI 龙头收入与解禁** | Anthropic Q3 `+47% QoQ`（`12-15~2-2` 解禁）；OpenAI 低于目标 20% | 头部实验室环比增速跌破 `25–30%`、DRAM 合约价环比转负 | 环比维持 `≥35%` 消化算力承诺 | 🟡 **12-15 解禁测试** |\n\n- **下一轮领涨方向结论（已被 `SOXX -32.7% vs IGV -11.2%` 实时验证）**：\n  - 本轮下跌重灾区在**硬件卖铲人与高负债算力商**；未来见底反转时，主力资金应优先买 **QQQ 宽基指数 + 率先削减 Capex 的现金流巨头（如 2022 年后的 META / 当前抗跌的 GOOG）+ 算力降本受益的软件应用（IGV 方向）**，不单押高估值纯硬件周期股。\n\n---\n\n## 第四层：阶段性触底「6 左 + 3 右」双轨计分板\n\n> **核心作用**：**左侧 6 指标定“赔率够不够便宜/恐慌”**，**右侧 3 信号定“抛压有没有衰竭、是不是硬衰退陷阱”**。\n\n### A. 左侧恐慌与出清赔率清单（当前 `0 / 6` 触发）\n1. **[日频] 隐含波动率极值**：`VIX 收盘 ≥ 35` 或 `VXN ≥ 40` —— 当前 `VIX 22.44` / `VXN 30.33` ❌\n2. **[日频] 实际利率见顶拐点**：`10Y TIPS (DFII10)` 自 `~2.95%` 明确掉头向下 —— 当前 `2.95%` ❌\n3. **[周频] 纳指宽度冰点**：`$NDTH`（NDX 成分股站上 200 日线占比）`< 20%` —— 当前 `48.51%` ❌\n4. **[周频] 信用风险释放企稳**：`HYG` 经历恐慌抛售后止跌不创新低 —— 当前 `76.31` 仍在贴底试探 ⚠️\n5. **[月频] 显性融资杠杆去化**：`FINRA 融资余额 YoY < 0`（或较峰值去化 ≥15%） —— 当前 `+22% YoY`（`-3.6%`） ❌\n6. **[月频] 机构现金仓位悲观极值**：`BofA FMS 基金经理现金比例 > 5.0%` —— 当前 `3.6%` ❌\n\n### B. 右侧反转确认与衰退排雷清单（新补齐！）\n7. **[日频] VIX 期限结构退烧**：由恐慌倒挂恢复为正常正向结构（`VIX9D < VIX < VIX3M`）且 VIX 自峰值回落 `≥15%` —— 当前 **`VIX9D (24.72) > VIX (22.44) < VIX3M (23.07)` 短端倒挂未解除** ❌\n8. **[日频] 结构背离与跟随日（FTD）**：指数探底时 `SOXX`/边缘信用不再恶化，且反弹第 4 天后出现放量涨 `≥1.7%` 跟随日 —— 当前未出现 ❌\n9. **[月/周频] 硬着陆衰退排雷（决定能否下重注的总阀门）**：**萨姆规则 `< 0.50` 且初请失业金 `< 250k`** —— 当前 **萨姆规则 `0.00`、初请 `~189k`（就业稳定，暂未触发情景 C 衰退熔断）** ✅\n\n---\n\n## 第五层：全周期攻防操作手册（买、卖、止盈、对冲闭环）\n\n\n| 执行阶段 | 触发条件（必须满足才解锁） | 允许目标美股风险仓位 | 具体操作指导（进入动作） | 买后退出 / 止盈 / 防二次探底规则（闭环！） |\n|---|---|---|---|---|\n| **阶段 0：防守观望**<br>*(当前所处阶段)* | 左侧 `< 2` 项触发，且未达双轨任一门槛（当前 QQQ `646`，VIX `22.4`） | **维持现有极轻底仓**<br>*(80%+ 现金/货基)* | 不买 QQQ、不提前卖 Put；存量腾讯仅在反弹阻力位评估轻度虚值备兑 Call；等待 `12-09/12-10` 落地 | 若突发利好直接 V 型反转站稳前高颈线且右侧全亮，宁可少赚踏空前段，绝不追高被套 |\n| **阶段 1：战术恐慌第一击**<br>*(试探建仓)* | **双轨二选一**：<br>① **急跌轨**：`VIX 收盘 ≥ 35`<br>② **慢跌轨**：QQQ 跌入 `525–560`（Fwd PE `~20x`）且 `$NDTH < 20%` + `DFII10` 下行 | **动用风险池 ~35%–45%**<br>*(若 10Y 仍 >5.1% 则减半)* | 轨道①：卖 **1 张 30–45 DTE QQQ ~580P** 准备接货；<br>轨道②：分批买入等额 QQQ 现货（或卖 5% 虚值 Put） | **防熊市腰部被套规则**：若接货后左侧杠杆仍未出清（仅属熊市途中死猫跳），当 **QQQ 收复本轮跌幅 `30%–40%`**（历史中位反弹上限）时，**减仓 1/3~1/2 或卖出 ATM/微虚值 Covered Call** 锁利防破新低！ |\n| **阶段 2：战略出清第二击**<br>*(主力大底)* | QQQ 进入 **`460–530`**（Fwd PE `18–19x`） + **左侧满足 ≥ 4/6 项（含 FINRA 去杠杆 + 利率下行）** + **右侧萨姆规则 `<0.50` 无硬衰退** | **提升至风险池 ~75%–85%** | 打入主力第 2 批资金（买入 QQQ 现货 + 率先砍 Capex 的现金流巨头/软件 ETF，或卖第 2 张 Put），配合右侧 FTD 确认锁仓 | **转入牛市右侧长持**：不再做短波段止盈，持有至下一轮周期综合分重新突破 **`+30%` 持续过热** 再分批撤退 |\n\n---\n\n## 附：日常更新指令说明（你以后怎么用）\n每次你想看最新情况并获取操作建议时，只需在本对话发一句：\n- **「更新看板并给操作建议」**（或开启 Futu OpenD 后说 **「连 OpenD 更新看板并给操作建议」**）\n\n我将自动执行 `refresh_cockpit.py` 完成：\n1. 拉取全套最新行情、估值、VIX 期限结构、板块轮动、信用与杠杆读数（及 OpenD 最新实盘持仓）；\n2. 自动重算五层灯号、`股市：纳指周期位置` 综合分与目标点位距离；\n3. 一键同步刷新 **本地看板 + Google Drive 随身看（含 PDF） + GitHub 云端驾驶舱（`https://lizhuting9229.github.io/market-watch/`）**，并在对话里直接告诉你当前处于哪个阶段、哪些灯变了、按规则该动还是该等。", "cycle_href": "cycle.html", "aifin_href": "ai-financing.html"}</script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
-const D = JSON.parse(document.getElementById('site-data').textContent);
+const S = JSON.parse(document.getElementById('cockpit-data').textContent);
+document.getElementById('updTime').textContent = '实时基准：' + S.updated;
+document.getElementById('linkCycle').href = S.cycle_href;
+document.getElementById('linkAifin').href = S.aifin_href;
 
-document.getElementById('kpis').innerHTML = D.kpis.map(k => `
+const bn = document.getElementById('banner');
+bn.className = 'banner ' + S.stage_tone;
+bn.innerHTML = `
+  <div class="banner-tag">当前系统总指令 · 自动规则判定</div>
+  <div class="banner-title">${S.stage_title}</div>
+  <p class="banner-desc">${S.stage_action}</p>
+`;
+
+document.getElementById('kpis').innerHTML = S.kpis.map(k => `
   <div class="kpi ${k.tone}">
     <div class="kl">${k.label}</div>
     <div class="kv">${k.val}</div>
@@ -100,43 +187,94 @@ document.getElementById('kpis').innerHTML = D.kpis.map(k => `
   </div>
 `).join('');
 
-document.getElementById('dashGrid').innerHTML = D.dashboards.map(d => `
-  <div class="card">
-    <div>
-      <span class="pill">${d.tag}</span>
-      <h3>${d.title}</h3>
-      <div class="metric">${d.metric}</div>
-      <p>${d.desc}</p>
-    </div>
-    <div class="actions">
-      <a class="btn primary" href="${d.file}">打开交互看板 →</a>
-    </div>
+const B = S.baselines, C = S.cycle;
+document.getElementById('layer1Cards').innerHTML = [
+  {
+    t: '纳指 2/3/5 年差值综合分',
+    badge: C.phase, tone: C.score < -30 ? 'ok' : 'warn',
+    v: `${C.score > 0 ? '+' : ''}${C.score}%（修正后 ${C.score_adj}%）`,
+    p: `^IXIC ${C.close}（距月度高点 ${C.dd_high}%）。<-30% 才进历史级过冷长线区，当前刚脱离过热进入降温段。`
+  },
+  {
+    t: 'FINRA 显性融资杠杆',
+    badge: '99% 极值分位', tone: 'bad',
+    v: `$${B.finra_margin_t}T（占 GDP ${B.finra_gdp_pct}%）`,
+    p: `同比 +${B.finra_yoy_pct}%（远超 2000 年 3.0% / 2021 年 3.6% 峰值），仅较峰值去化 3.6%，锁定【逆风去杠杆模式】。`
+  },
+  {
+    t: '美联储 Z.1 券商与居民杠杆',
+    badge: '双破危险线', tone: 'bad',
+    v: `融资 YoY +${B.z1_margin_yoy_pct}% · 居民持股 ${B.z1_hh_equity_pct}%`,
+    p: `双双高于历史危险线（融资 ≥30%、持股 ≥21%），家庭资产对下跌高度敏感。数据期：${B.z1_quarter}。`
+  }
+].map(x => `
+  <div class="mini-card">
+    <h4><span>${x.t}</span><span class="tag ${x.tone}">${x.badge}</span></h4>
+    <div class="mv">${x.v}</div>
+    <p>${x.p}</p>
   </div>
 `).join('');
 
-document.getElementById('docGrid').innerHTML = D.docs.map((doc, i) => `
-  <div class="card">
-    <div>
-      <span class="pill">${doc.tag}</span>
-      <h3>${doc.title}</h3>
-      <p>${doc.desc}</p>
-    </div>
-    <div class="actions">
-      <button class="btn primary" onclick="openDoc(${i})">页内阅读</button>
-    </div>
+document.getElementById('valTable').innerHTML = `
+  <thead><tr><th>估值锚档位</th><th>远期 EPS 假设</th><th>目标远期 PE</th><th>对应 QQQ 点位</th><th>距高点(759.7)回撤</th><th>阶段与操作映射</th></tr></thead>
+  <tbody>${S.val_levels.map((r, idx) => `
+    <tr class="${idx===0 ? 'cur' : ''}">
+      <td>${r.tier}</td><td>${r.eps_adj}</td><td>${r.pe}</td>
+      <td><strong>$${r.qqq}</strong></td><td>${r.dd}</td><td>${r.action}</td>
+    </tr>`).join('')}
+  </tbody>
+`;
+
+document.getElementById('aiGrid').innerHTML = S.ai_chain.map(a => `
+  <div class="mini-card">
+    <h4><span>${a.item}</span><span class="tag ${a.tone}">${a.chg}</span></h4>
+    <div class="mv">${a.val}</div>
+    <p>${a.status}</p>
   </div>
 `).join('');
 
-function openDoc(i) {
-  const doc = D.docs[i];
-  document.getElementById('mTitle').textContent = doc.title;
+document.getElementById('scnBar').innerHTML = Object.values(B.scenarios).map(sc => `
+  <div class="scn">
+    <strong>${sc.name}（权重 ${sc.odds}）</strong><br>
+    <span style="color:var(--muted)">参考路径：${sc.target} · 历史类比：${sc.analog}</span>
+  </div>
+`).join('');
+
+function sigRows(list, title) {
+  return `<thead><tr><th colspan="4">${title}</th></tr><tr><th>指标</th><th>触发条件</th><th>最新读数</th><th>状态</th></tr></thead><tbody>` +
+    list.map(s => {
+      const cls = s.ok ? 'ok' : (s.warn ? 'warn' : 'bad');
+      const txt = s.ok ? '✅ 已触发' : (s.warn ? '⚠️ 预警中' : '❌ 未触发');
+      return `<tr><td><strong>${s.name}</strong><br><span style="font-size:.74rem;color:var(--muted)">${s.note}</span></td><td>${s.rule}</td><td>${s.val}</td><td><span class="tag ${cls}">${txt}</span></td></tr>`;
+    }).join('') + `</tbody>`;
+}
+document.getElementById('leftSigTable').innerHTML = sigRows(S.left_signals, `A. 左侧恐慌与出清赔率清单（已触发 ${S.left_cnt} / 6）`);
+document.getElementById('rightSigTable').innerHTML = sigRows(S.right_signals, `B. 右侧企稳胜率与衰退排雷（已满足 ${S.right_cnt} / 3）`);
+
+const stages = [
+  ['STAGE_0', '阶段 0：防守观望', '左侧 <2 项且未触发双轨门槛', '维持极轻底仓（80%+ 现金等价物）', '不买 QQQ、不提前卖 Put；耐心等待关键宏观事件落地', '宁可右侧确认后少赚前段，绝不在紧缩初期抢跑被套'],
+  ['STAGE_1', '阶段 1：战术第一击', '① 急跌 VIX≥35；或 ② 慢熊 QQQ 525–560 (20x PE) + $NDTH<20% + DFII10掉头', '风险池 35%–45%（若 10Y>5.1% 减半）', '轨①卖 1 张 30–45DTE ~580P；轨②分批买等额现货或 5% 虚值 Put', '若接货后杠杆未出清，反弹收复本轮跌幅 30–40% 时减仓 1/3~1/2 或卖 Covered Call 防二次探底'],
+  ['STAGE_2', '阶段 2：战略第二击', 'QQQ 460–530 + 左侧 ≥4/6（含 FINRA 去杠杆+利率下行）+ 萨姆 <0.50', '风险池 75%–85%', '打入主力仓位：优先 QQQ + 率先砍 Capex 现金流巨头 / 软件应用', '转入中长线持有，直至下一轮周期综合分重返 +30% 过热区'],
+  ['STAGE_3', '阶段 3：衰退熔断预案', '途中萨姆规则 ≥0.50 或信用违约传染爆发', '暂停阶段 2，留 20%+ 终极弹药', '冻结左侧加仓，等待美联储大幅降息 + QQQ 340–415 (16x PE) 右侧 FTD', '危机极值大底入场后按 3–5 年完整周期持有']
+];
+document.getElementById('playbookRows').innerHTML = stages.map(r => `
+  <tr class="${S.stage_code === r[0] ? 'cur' : ''}">
+    <td><strong>${r[1]}</strong>${S.stage_code === r[0] ? ' <span class="tag warn">当前所处</span>' : ''}</td>
+    <td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td>
+  </tr>
+`).join('');
+
+document.getElementById('eventTable').innerHTML = `
+  <thead><tr><th>关键时间节点</th><th>核心催化事件</th><th>盯盘与操作判定焦点</th></tr></thead>
+  <tbody>${B.upcoming_events.map(e => `<tr><td><strong>${e.date}</strong></td><td>${e.event}</td><td>${e.focus}</td></tr>`).join('')}</tbody>
+`;
+
+function openFullDoc() {
   const body = document.getElementById('mBody');
-  body.innerHTML = window.marked ? marked.parse(doc.content) : '<pre>' + doc.content.replace(/</g,'&lt;') + '</pre>';
+  body.innerHTML = window.marked ? marked.parse(S.md_content) : '<pre>' + S.md_content + '</pre>';
   document.getElementById('modal').classList.add('open');
 }
-document.getElementById('mClose').onclick = () => document.getElementById('modal').classList.remove('open');
-document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') e.target.classList.remove('open'); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modal').classList.remove('open'); });
+document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') document.getElementById('modal').classList.remove('open'); };
 </script>
 </body>
 </html>
